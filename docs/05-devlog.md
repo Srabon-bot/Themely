@@ -124,6 +124,7 @@ this becomes the spine of `06-interview-notes.md` and the README
   basic storefront skeleton (polished in Slice 5).
 - Verified: typecheck/lint/31 tests/build pass; production server
   smoke test HTTP 200 with shell content; lint-driven refactor
-  from effect-setState to useSyncExternalStore.
+  from effect-setState to useSyncExternalStore. Deployed:
+  https://themely-steel.vercel.app (public HTTP 200 checked).
 - Next: STOP for Slice 3 verification, then Slice 4 (dynamic form
   renderer + all five tab forms). Slice 5 preview polish follows.
