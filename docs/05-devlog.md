@@ -151,3 +151,26 @@ this becomes the spine of `06-interview-notes.md` and the README
 - Next: STOP for Slice 4 verification, then Slice 5 (preview
   sections polish + container-query layouts) and Slice 6 (device
   animation — width transition already wired in shell).
+
+## 2026-12-14 — Phase 4 Slice 5: storefront preview sections (STOP pending)
+
+- Changed: replaced the skeleton preview with real sections —
+  AnnouncementBar (secondary ground), Header (sticky, logo image
+  or initials fallback, scrollable nav), HeroSection (split
+  copy/photo, photo never under text: contrast-safe for any image,
+  solid fallback tile), FeaturedProducts + ProductCard (tag
+  badges, image fallback tiles, ৳ tabular prices, compare-at
+  strike, empty state, `min(count, selected)` rule), Footer
+  (dark ink ground, social text-pill links since Lucide v1 has
+  no brand icons, copyright). Frame order fixed-frame →
+  movable hero/featured → footer (ADR-010); disabled sections
+  absent from DOM. Layout responds to the frame via
+  `[container-type:inline-size]` + `@sm/@md/@lg` container
+  variants (ADR-009); preview links are inert (safe URLs only).
+  `data-preview-section` hooks added for Slice 7 click-to-edit.
+- Verified: typecheck/lint/33 tests/build pass; HTTP smoke test
+  shows announcement, hero CTA, product, and copyright in SSR;
+  built CSS contains `container-type:inline-size`.
+- Next: STOP for Slice 5 verification, then Slice 6 (device-mode
+  animation polish/reduced-motion check) and Slice 7 bonuses in
+  plan order (shortcuts, drag reorder, export/import).

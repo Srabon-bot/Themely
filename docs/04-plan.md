@@ -71,10 +71,10 @@ Load skills: `frontend-design`, `emil-design-eng`,
 
 ## Milestone 6 — Preview (15 Dec)
 
-- [ ] StorefrontPreview: scoped vars, container, device widths (≤45m)
-- [ ] Announcement + Header (logo fallback, nav) (≤45m)
-- [ ] Hero (BG fallback, button) + Featured (min-count, empty) (≤45m)
-- [ ] Footer (social icons, copyright) (≤30m)
+- [x] StorefrontPreview: scoped vars, container, device widths (≤45m)
+- [x] Announcement + Header (logo fallback, nav) (≤45m)
+- [x] Hero (BG fallback, button) + Featured (min-count, empty) (≤45m)
+- [x] Footer (social icons, copyright) (≤30m)
 - [ ] **Must freeze (15 Dec evening):** every §0.1 field verified
       in browser; disabled sections vanish; reload persistence,
       save/discard cycle checked
