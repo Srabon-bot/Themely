@@ -201,3 +201,25 @@ approved conditionally on DOCX compatibility (verified in
 - **Rejected:** web-scraping qubegrid.com to rebuild tokens
   (time cost, and copying a real brand's look against the brief's
   spirit); blocking Phase 3 on missing files.
+
+## ADR-017 — Neutral palette aligned to live-site cues; teal kept (Option A)
+
+- **Decision:** after inspecting qubegrid.com on 14 Dec 2026
+  (homepage HTML/CSS only), editor neutrals moved from warm-tinted
+  to pure greys (`#FAFAF9` app, `#141414` ink, `#5E5E5E` secondary,
+  `#E8E8E4` hairlines), Geist headings to 500 weight with
+  −0.02…−0.025em tracking, frame shadow to ring-plus-soft-long
+  values, and input focus gained a 4px accent halo token. The
+  accent stays Themely teal `#0E7C66` — the company blue `#2F5BFF`
+  was measured (white text 5.17:1) but not adopted.
+- **Why:** the evaluator's own product language is calm white/grey
+  with hairlines and tight Geist tracking; aligning neutrals makes
+  the submission feel native to their dashboard without copying
+  brand assets. Teal preserves our own identity per ADR-016 and
+  the brief ("own identity", do not copy QubeGrid).
+- **Rejected:** switching accent to `#2F5BFF` (offered as Option B;
+  reads as copying the company system; reversible later via the
+  single semantic token if ever wanted); copying their muted
+  `#9A9A96` / border `#E2E2DE` values (fail AA text / 1.4.11 —
+  ours stay stricter); glass-blur header, gradients, uppercase
+  labels (against our lint rules in `docs/07-design-system.md`).

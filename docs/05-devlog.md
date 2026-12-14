@@ -73,3 +73,17 @@ this becomes the spine of `06-interview-notes.md` and the README
   before shipping. Typecheck/lint/build pass after tokens, fonts,
   and styleguide commits.
 - Next: STOP — Gate 3 approval, then Phase 4 Slice 2 (state).
+
+## 2026-12-14 — Option A style-guide alignment (post-Gate-3)
+
+- Changed: inspected qubegrid.com (HTML/CSS, read-only); adopted
+  neutral greys, Geist 500 tighter tracking, ring+soft frame
+  shadow, `cubic-bezier(.2,.7,.2,1)` ease-out, and a teal
+  input-focus halo token. Teal accent kept (ADR-017); no company
+  logo/copy/assets taken. Updated `app/globals.css`,
+  `app/styleguide/page.tsx`, `docs/07-design-system.md`.
+- Verified: contrast recomputed (ink 18.42:1, secondary 6.48:1,
+  muted 5.12:1, input-border 3.53:1 on white, white-on-teal
+  5.13:1); typecheck/lint/build pass.
+- Next: Phase 4 Slice 2 — types, zod schema, reducer/history,
+  persistence, mock data, tests.

@@ -1,6 +1,10 @@
 # 07 — Design system (Phase 3)
 
-Status: Phase 3 draft for STOP-gate approval. Inputs:
+Status: Phase 3 draft for STOP-gate approval. Revised 14 Dec 2026
+(Option A): neutral palette aligned to system cues observed on
+qubegrid.com (live-site inspection; no logo, copy, or assets taken),
+deep-teal accent retained as Themely's own identity (ADR-017).
+Inputs:
 `opencode-design-prompt.md` (local, never committed), approved
 `docs/02-architecture.md` / `docs/03-decisions.md`, `requirements.md`.
 Skills loaded: `frontend-design`, `emil-design-eng`,
@@ -30,23 +34,23 @@ hue-named token such as `--color-primary`.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--color-app` | `#FAF8F4` | App background behind panel/canvas |
-| `--color-canvas` | `#ECE7DC` | Preview canvas well |
+| `--color-app` | `#FAFAF9` | App background behind panel/canvas |
+| `--color-canvas` | `#F2F2F0` | Preview canvas well |
 | `--color-surface` | `#FFFFFF` | Panel, cards, popovers, inputs |
-| `--color-surface-subtle` | `#F4F1EA` | Grouped rows, hover wash |
-| `--color-surface-hover` | `#EFEAE1` | Hover on subtle rows |
-| `--color-ink` | `#211D18` | Primary text |
-| `--color-ink-secondary` | `#60584C` | Secondary text, help text |
-| `--color-ink-muted` | `#756E61` | Captions, placeholders |
+| `--color-surface-subtle` | `#F7F7F5` | Grouped rows, hover wash |
+| `--color-surface-hover` | `#F2F2F0` | Hover on subtle rows |
+| `--color-ink` | `#141414` | Primary text |
+| `--color-ink-secondary` | `#5E5E5E` | Secondary text, help text |
+| `--color-ink-muted` | `#6E6E6A` | Captions, placeholders |
 | `--color-accent` | `#0E7C66` | The one accent: primary action, active tab, focus ring |
 | `--color-accent-hover` | `#0A5F4F` | Accent hover |
 | `--color-accent-active` | `#084C3F` | Accent pressed |
 | `--color-accent-strong` | `#0B5C4B` | Accent text on `--color-accent-soft` |
 | `--color-accent-soft` | `#E4F0EB` | Active-tab fill, selected rows, badges |
-| `--color-border` | `#E4DDCF` | Hairline dividers (decorative separation) |
-| `--color-border-strong` | `#CFC7B4` | Card boundaries on tinted grounds |
-| `--color-input-border` | `#9A927E` | Input boundaries (meaningful, ≥3:1) |
-| `--color-input-border-hover` | `#857E6D` | Input hover boundary |
+| `--color-border` | `#E8E8E4` | Hairline dividers (decorative separation) |
+| `--color-border-strong` | `#D8D8D2` | Card boundaries on tinted grounds |
+| `--color-input-border` | `#8F8875` | Input boundaries (meaningful, ≥3:1) |
+| `--color-input-border-hover` | `#7C7663` | Input hover boundary |
 | `--color-danger` | `#B3261E` | Destructive solid, error icon/border |
 | `--color-danger-strong` | `#9E2018` | Error text |
 | `--color-danger-bg` | `#FEF3F2` | Error tint background |
@@ -57,7 +61,7 @@ hue-named token such as `--color-primary`.
 | `--color-success` | `#146C43` | Saved/status solid |
 | `--color-success-strong` | `#125C39` | Success text |
 | `--color-success-bg` | `#EAF4EE` | Success tint background |
-| `--color-overlay` | `rgb(28 24 18 / 0.44)` | Dialog scrim (never behind text) |
+| `--color-overlay` | `rgb(10 10 10 / 0.44)` | Dialog scrim (never behind text) |
 
 Exactly one filled action per view carries the accent (Save in the
 top bar; confirm in dialogs). Peers stay neutral. Status is never
@@ -68,9 +72,9 @@ color-alone: dirty always pairs the warning tint with dot + text
 
 | Pair | Ratio | Requirement |
 |---|---|---|
-| ink on surface/app | 16.75 / 15.79 : 1 | 4.5:1 text ✅ |
-| ink-secondary on surface/app | 7.01 / 6.60 : 1 | 4.5:1 ✅ |
-| ink-muted on surface/app | 5.05 / 4.76 : 1 | 4.5:1 ✅ |
+| ink on surface/app | 18.42 / 17.64 : 1 | 4.5:1 text ✅ |
+| ink-secondary on surface/app | 6.48 / 6.21 : 1 | 4.5:1 ✅ |
+| ink-muted on surface/subtle | 5.12 / 4.77 : 1 | 4.5:1 ✅ |
 | white on accent (`#0E7C66`) | 5.13 : 1 | 4.5:1 button text ✅ |
 | white on accent-hover | 7.60 : 1 | ✅ |
 | accent-strong on accent-soft | 6.79 : 1 | ✅ |
@@ -78,8 +82,8 @@ color-alone: dirty always pairs the warning tint with dot + text
 | danger-strong on danger-bg | 7.22 : 1 | ✅ |
 | warning-text on warning-bg / white | 6.35 / 6.85 : 1 | ✅ |
 | white on success | 6.45 : 1 | ✅ |
-| input-border on surface | 3.09 : 1 | 3:1 UI boundary (1.4.11) ✅ |
-| accent ring on app | 4.84 : 1 | 3:1 focus (1.4.11) ✅ |
+| input-border on surface/app | 3.53 / 3.38 : 1 | 3:1 UI boundary (1.4.11) ✅ |
+| accent ring on app | 4.91 : 1 | 3:1 focus (1.4.11) ✅ |
 | border hairline on surface | 1.35 : 1 | Decorative only — never the sole cue for a control |
 
 ### Store defaults and presets
@@ -88,7 +92,7 @@ Store colors are separate from editor tokens. At runtime they exist
 only as `--store-primary`, `--store-secondary`,
 `--store-on-primary` (computed), `--store-font-heading`,
 `--store-font-body` on the preview wrapper (ADR-007). The fixed
-storefront base (paper `#FFFBF4`, surface `#FFFFFF`, ink `#211D18`)
+storefront base (paper `#FFFBF4`, surface `#FFFFFF`, ink `#141414`)
 is part of the sample-brand design, not user tokens.
 `on-primary`/`on-secondary` below is whichever of white/ink the
 Phase 4 luminance helper computes — measured here to prove a
@@ -110,8 +114,8 @@ Editor (loaded via `next/font`, variables on `<html>`):
 
 | Role | Family | Size / line-height | Weight | Tracking |
 |---|---|---|---|---|
-| Top bar / panel title | Geist | 15px / 1.35 | 600 | −0.01em |
-| Display (styleguide, empty states) | Geist | 20px / 1.25 | 600 | −0.015em |
+| Top bar / panel title | Geist | 15px / 1.35 | 500 | −0.02em |
+| Display (styleguide, empty states) | Geist | 20px / 1.25 | 500 | −0.025em |
 | Body, labels | DM Sans | 14px / 1.5 | 400 (labels 500) | 0 |
 | Body sm / help text | DM Sans | 13px / 1.45 | 400 | 0 |
 | Caption | DM Sans | 12px / 1.4 | 400 | 0 |
@@ -155,12 +159,14 @@ Store type scale by preview-frame container width:
   badges full (`rounded-full`). Storefront CTA may be pill-shaped
   as brand design; editor controls never are.
 - **Shadows (depth = hairline + soft long shadow):**
-  `--shadow-panel`: `0 1px 2px rgb(33 29 24 / .04), 0 8px 24px rgb(33 29 24 / .06)`;
-  `--shadow-popover`: `0 4px 8px rgb(33 29 24 / .06), 0 16px 40px rgb(33 29 24 / .12)`;
+  `--shadow-panel`: `0 0 0 1px rgb(10 10 10 / .07), 0 2px 4px rgb(10 10 10 / .03), 0 16px 40px -20px rgb(10 10 10 / .12)`;
+  `--shadow-popover`: `0 0 0 1px rgb(10 10 10 / .07), 0 4px 8px rgb(10 10 10 / .04), 0 16px 40px -12px rgb(10 10 10 / .16)`;
   `--shadow-dialog`: popover values at 1.2× alpha;
-  `--shadow-frame`: `0 2px 4px rgb(33 29 24 / .06), 0 24px 64px rgb(33 29 24 / .14)`.
+  `--shadow-frame`: `0 0 0 1px rgb(10 10 10 / .07), 0 2px 4px rgb(10 10 10 / .03), 0 30px 70px -20px rgb(10 10 10 / .14)`.
+  Input focus halo: `--shadow-input-focus`: `0 0 0 4px rgb(14 124 102 / .12)`
+  (teal at 12%, supplementing border + outline — never replacing them).
   Cards at rest: border only, no shadow.
-- **Motion tokens:** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`,
+- **Motion tokens:** `--ease-out: cubic-bezier(0.2, 0.7, 0.2, 1)`,
   `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`.
   Durations: press 120ms, hover/fade 150ms, popover/tab-select
   180ms, dialog 220ms, device-frame morph 320ms ease-in-out
@@ -226,7 +232,7 @@ high on desktop rows.
 - **Inputs / textarea / select / number:** surface bg,
   input-border, radius-control, height 36px (textarea auto,
   min 72px), px-2.5; hover border-input-hover; focus border-accent
-  + ring; error: danger border + `aria-invalid` + described-by
+  + `shadow-input-focus` halo + ring; error: danger border + `aria-invalid` + described-by
   message in danger-strong 13px with icon (never color alone);
   disabled: surface-subtle bg, ink-muted text. Labels 13px/500 ink
   above, help 12px ink-secondary below, gap 6px. Placeholder is
