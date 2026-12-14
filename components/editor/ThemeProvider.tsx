@@ -140,16 +140,30 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   // Debounced draft autosave. Guarded by isLoaded so first-paint
   // defaults can never overwrite stored state before the load runs.
+  // pagehide/visibility flush: a reload or tab close inside the
+  // 300ms debounce window must not lose the last edit (QA finding).
   useEffect(() => {
     if (!isLoaded) return;
-    persistTimer.current = window.setTimeout(() => {
+    const flush = () => {
+      if (persistTimer.current !== null) {
+        window.clearTimeout(persistTimer.current);
+        persistTimer.current = null;
+      }
       const ok = saveThemeConfig(window.localStorage, DRAFT_STORAGE_KEY, config);
       setStorageError(!ok);
-    }, 300);
+    };
+    persistTimer.current = window.setTimeout(flush, 300);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       if (persistTimer.current !== null) {
         window.clearTimeout(persistTimer.current);
       }
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [config, isLoaded]);
 
