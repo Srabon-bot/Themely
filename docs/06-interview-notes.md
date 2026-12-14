@@ -84,13 +84,51 @@ test, or commit.
 - **Defend it with:** keyboard-only reorder walk at the a11y pass;
   ADR-010/014.
 
-## To fill during the build
+## Primitives: shadcn/ui (Radix) copy-in components
 
-- [ ] Primitives: why shadcn/Radix (copy-in ownership vs runtime lib)
-- [ ] Color input: native picker + hex sync (validation states)
-- [ ] Image uploads: downscale→data-URL (quota reasoning, ADR-011)
-- [ ] Fonts: next/font variables, preview-only pairings (ADR-008)
-- [ ] Tests: what reducer/history tests prove, what they cannot
-- [ ] Deployment: early Vercel shell, then final; public checks
-- [ ] AI use: what was generated, what was reviewed/changed by me,
-      key architecture decisions I can defend (README mirror)
+- **What:** Button/Tabs/Badge/AlertDialog/Input/Label/Textarea/Switch/Select/Checkbox/Popover/Field are vendored source in `components/ui/`, restyled to our tokens.
+- **Why:** Radix gives APG keyboard/focus behaviour (tabs arrows, dialog trap/restore, popover origin) that hand-rolled widgets get wrong; copied source means the evaluator reads our code, not a black-box lib.
+- **Trade-off:** we own upgrades and restyling (e.g. checked-state variants had to match Radix's actual `data-state` attributes — QA-12).
+- **Defend it with:** `components/ui/*` variants mapped to docs/07 tokens; ADR-003.
+
+## Color input: native picker + hex sync
+
+- **What:** swatch popover (presets + native `<input type=color>`) beside a mono hex field; local draft state, commits only valid hex.
+- **Why:** native picker is keyboard/screen-reader correct for free; the hex field gives precision; invalid text shows an announced error and leaves the preview untouched.
+- **Trade-off:** OS picker UI varies; draft-vs-committed sync on external changes (preset/undo) needs the render-time resync pattern.
+- **Defend it with:** invalid-hex spec step + screenshot (`docs/screenshots/color-popover.png`); ADR-003.
+
+## Image uploads: downscale → data-URL
+
+- **What:** file → immediate object-URL preview → canvas downscale (≤1600px, JPEG/PNG) → data-URL stored in the draft when ≤~400KB encoded, else session-only with a notice.
+- **Why:** localStorage quota (~5MB) is shared with the whole config; raw FileReader data-URLs blow it and silently break all persistence.
+- **Trade-off:** large photos don't survive reload (preview still works); canvas re-encode costs a moment per upload.
+- **Defend it with:** spec upload step (draft contains `data:image` after reload); ADR-011.
+
+## Fonts: next/font variables, preview-only pairings
+
+- **What:** editor Geist + DM Sans; store pairings (Playfair/Inter, Manrope/Inter, Poppins/Inter, Quicksand/DM Sans) loaded once as CSS variables, applied via `--store-font-*` on the preview wrapper.
+- **Why:** the picker visibly changes the shop (a DOCX Must) without touching editor typography or injecting runtime stylesheet hacks.
+- **Trade-off:** all pairings download up front (weights trimmed to what we render); switching is a variable swap, not a reload.
+- **Defend it with:** FontSelect live sample + spec font-switch screenshots; ADR-008.
+
+## Tests: what they prove, what they cannot
+
+- **What:** 38 Vitest unit tests (reducer/history/coalescing/discard semantics, persistence parse-fallback + quota tolerance, contrast, URL safety, shortcuts, image validation) plus a Playwright dogfood/axe pass during QA (external harness, findings in `docs/08-qa-report.md`).
+- **Why:** pure-logic bugs (undo semantics, quota, contrast) are exactly what unit tests catch deterministically; browser journeys catch what units cannot (focus, drag, dialogs, layout).
+- **Trade-off:** browser specs were kept outside the repo (ADR-015/018) — the committed proof is the unit suite + verify skill + QA report, not a runnable e2e suite. Honest limitation.
+- **Defend it with:** `npm test` (38 pass); QA-01…11 regression stories in docs/08.
+
+## Deployment: early shell, then final
+
+- **What:** Vercel project `themely` created at Slice 3, shell deployed and curl-verified public before features existed; GitHub-connected for auto-deploy on push to `main`.
+- **Why:** de-risks the two deliverables (repo + live link) on day one; every later slice is a redeploy, never a big-bang launch.
+- **Trade-off:** early public shell was a placeholder — acceptable because final submission is graded at the deadline state, and each push since has been verified.
+- **Defend it with:** live URL + commit history (small conventional commits per slice); devlog deploy entries.
+
+## AI use: generated vs reviewed/changed by me
+
+- **What:** an AI coding agent (OpenCode) generated most code, docs, and copy inside a gated phase workflow I directed: I set the architecture constraints (hooks reducer, draft/saved model, config-driven forms, scoped theming), approved each gate, and browser-reviewed every slice.
+- **Why:** speed with verifiability — each slice ended in a check I could see (screenshots, specs, builds), and the QA gate existed precisely to catch agent mistakes (it found 11, incl. a dead add-button and a state-variant bug the agent initially shipped).
+- **Trade-off:** I own the judgment calls and the fixes; “the AI wrote it” is never the defence for a design choice — docs/03 ADRs record the reasoning per decision.
+- **Defend it with:** README “How I built this”, ADR log, devlog per-slice entries, QA report with before/fix evidence.

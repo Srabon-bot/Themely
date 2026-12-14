@@ -306,7 +306,8 @@ high on desktop rows.
 - Runtime store variables (`--store-*`) are set inline by
   `StorefrontPreview` only (ADR-007) — they are never defined in
   `globals.css` and never on `:root`.
-- `/styleguide` (throwaway, removed before shipping) renders these
-  tokens, type scale, buttons/inputs/toggle/color, badges, dialogs
-  trigger sample, empty/error states, and one sample store card.
-  It is the only place preset hex literals may appear inline.
+- The throwaway `/styleguide` review page rendered these tokens,
+  type scale, and component states during Phase 3; it was removed
+  in Milestone 8 after review (evidence screenshots now live in
+  `docs/screenshots/`). It was the only place preset hex literals
+  appeared inline.

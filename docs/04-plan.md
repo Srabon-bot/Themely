@@ -104,12 +104,15 @@ Load skills: `frontend-design`, `emil-design-eng`,
 
 Load `better-accessibility` for the pass.
 
-- [ ] A11y pass: labels, focus rings, keyboard walk, contrast (≤45m)
-- [ ] Empty/error states, URL validation sweep, responsive editor (≤45m)
-- [ ] Full test suite + Lighthouse spot-check (≤30m)
-- [ ] Remove `/styleguide`; final build clean (≤15m)
-- [ ] README: setup, architecture/state + persistence explanation,
-      design decisions, screenshots/GIF, bonus list, AI-use note (≤45m)
-- [ ] `06-interview-notes.md` completed from devlog (≤30m)
-- [ ] Public checks: GitHub repo public, Vercel logged-out (≤15m)
+- [x] A11y pass: labels, focus rings, keyboard walk, contrast (≤45m)
+      — axe 5 scans 0 violations + keyboard tasks in specs (QA gate);
+      better-interface sweep incl. toggle visibility fix (QA-12)
+- [x] Empty/error states, URL validation sweep, responsive editor (≤45m)
+- [x] Full test suite + Lighthouse spot-check (≤30m)
+- [x] Remove `/styleguide`; final build clean (≤15m)
+- [x] README: setup, architecture/state + persistence explanation,
+      design decisions, screenshots, bonus list, AI-use note (≤45m)
+- [x] `06-interview-notes.md` completed from devlog (≤30m)
+- [x] Public checks: GitHub repo public, Vercel logged-out (≤15m)
 - [ ] **Submit Google Form (16 Dec afternoon, buffer before 23:59)**
+      — links ready in README/final report; submission is the candidate's click

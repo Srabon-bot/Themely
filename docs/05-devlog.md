@@ -251,3 +251,23 @@ this becomes the spine of `06-interview-notes.md` and the README
 - Next: STOP for QA-gate verification, then Milestone 8:
   polish (better-interface review, full tab walk if time),
   remove /styleguide, README + interview notes, submit.
+
+## 2026-12-14 — Milestone 8 polish + ship prep (STOP pending)
+
+- Changed: user-reported toggle invisibility fixed at the root —
+  Radix emits `data-state`, not `data-checked`, so checked
+  switch/checkbox styles never matched (QA-12, `9f88b35`:
+  state variants + group-data thumb positioning verified by
+  computed style in both states, off-state knob delineated).
+  Interface sweep (better-interface + layout/ui domains;
+  better-writing unavailable → writing marked not reviewed):
+  overscroll containment, reduced-motion-safe card hover,
+  icon-only device labels <420px. Removed `/styleguide`.
+  Wrote the full README (setup, architecture/state/persistence,
+  screenshots from the QA gate, honest AI-use section),
+  completed interview notes, ticked the requirements checklist
+  (form submission intentionally left open for the candidate).
+- Verified: specs 3/3 on the toggle-fix build (run5), toggle
+  crops in both states, unit suite 38/38.
+- Next: final build/public checks + Lighthouse spot-check, push,
+  then the candidate submits the Google Form (16 Dec afternoon).
