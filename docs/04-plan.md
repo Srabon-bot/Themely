@@ -62,12 +62,12 @@ Load skills: `frontend-design`, `emil-design-eng`,
 
 ## Milestone 5 — Forms + tabs (15 Dec)
 
-- [ ] `lib/form-config.ts` for all 5 tabs per §0.1 (≤45m)
-- [ ] DynamicField + text/textarea/number/toggle/select (≤45m)
-- [ ] ColorField (native picker + hex + swatches) (≤45m)
-- [ ] ImageField (URL + upload, ADR-011) (≤45m)
-- [ ] ListField (nav + social rows, add/edit/delete) (≤45m)
-- [ ] ProductPickerField + fontSelect + presets UI (≤45m)
+- [x] `lib/form-config.ts` for all 5 tabs per §0.1 (≤45m)
+- [x] DynamicField + text/textarea/number/toggle/select (≤45m)
+- [x] ColorField (native picker + hex + swatches) (≤45m)
+- [x] ImageField (URL + upload, ADR-011) (≤45m)
+- [x] ListField (nav + social rows, add/edit/delete) (≤45m)
+- [x] ProductPickerField + fontSelect + presets UI (≤45m)
 
 ## Milestone 6 — Preview (15 Dec)
 

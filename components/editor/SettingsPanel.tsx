@@ -9,8 +9,22 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { ComponentType } from "react";
 import type { TabId } from "@/lib/theme/types";
+import { FeaturedTab } from "./tabs/FeaturedTab";
+import { FooterTab } from "./tabs/FooterTab";
+import { GeneralTab } from "./tabs/GeneralTab";
+import { HeaderTab } from "./tabs/HeaderTab";
+import { HeroTab } from "./tabs/HeroTab";
 import { useTheme } from "./ThemeProvider";
+
+const TAB_COMPONENTS: Record<TabId, ComponentType> = {
+  general: GeneralTab,
+  header: HeaderTab,
+  hero: HeroTab,
+  featured: FeaturedTab,
+  footer: FooterTab,
+};
 
 const TABS: { id: TabId; label: string; Icon: LucideIcon }[] = [
   { id: "general", label: "General", Icon: SlidersHorizontal },
@@ -21,39 +35,12 @@ const TABS: { id: TabId; label: string; Icon: LucideIcon }[] = [
 ];
 
 /**
- * Editor shell panel (Slice 3): Radix tabs as a 64px icon rail on
- * desktop, horizontal strip on narrow screens. Field forms arrive
- * in Slice 4 through the dynamic renderer — until then each tab
- * summarises the live config it will edit, proving context wiring.
+ * Editor panel: Radix tabs as a 64px icon rail on desktop,
+ * horizontal strip on narrow screens. Each tab renders its forms
+ * from lib/form-config.ts through the dynamic renderer (Slice 4).
  */
 export function SettingsPanel() {
-  const { config, activeTab, setActiveTab } = useTheme();
-
-  const summaries: Record<TabId, string[]> = {
-    general: [
-      `Store name: ${config.storeName}`,
-      `Primary: ${config.colors.primary} · Secondary: ${config.colors.secondary}`,
-      `Font: ${config.fontId}`,
-    ],
-    header: [
-      `Announcement: ${config.announcement.enabled ? "shown" : "hidden"}`,
-      `Nav items: ${config.header.navItems.length}`,
-      `Logo URL: ${config.header.logoUrl || "(none)"}`,
-    ],
-    hero: [
-      `Section: ${config.hero.enabled ? "enabled" : "disabled"}`,
-      `Heading: ${config.hero.heading}`,
-      `Button: ${config.hero.buttonText} → ${config.hero.buttonUrl}`,
-    ],
-    featured: [
-      `Section: ${config.featured.enabled ? "enabled" : "disabled"}`,
-      `Showing: ${config.featured.selectedProductIds.length} selected, up to ${config.featured.productCount}`,
-    ],
-    footer: [
-      `Social links: ${config.footer.socialLinks.length}`,
-      `Copyright: ${config.footer.copyrightText}`,
-    ],
-  };
+  const { activeTab, setActiveTab } = useTheme();
 
   return (
     <Tabs
@@ -81,27 +68,17 @@ export function SettingsPanel() {
       </TabsList>
 
       <div className="editor-scroll min-w-0 flex-1 p-4 lg:overflow-y-auto">
-        {TABS.map(({ id, label }) => (
-          <TabsContent key={id} value={id}>
-            <h2 className="font-display text-[15px] leading-[1.35] font-medium tracking-[-0.02em] text-ink">
-              {label}
-            </h2>
-            <p className="mt-1 text-[13px] leading-[1.45] text-ink-secondary">
-              Settings for this section arrive in Slice 4. Live values:
-            </p>
-            <ul className="mt-3 flex flex-col gap-2">
-              {summaries[id].map((line) => (
-                <li
-                  key={line}
-                  className="truncate rounded-control border border-border bg-surface-subtle px-2.5 py-2 text-[13px] text-ink"
-                  title={line}
-                >
-                  {line}
-                </li>
-              ))}
-            </ul>
-          </TabsContent>
-        ))}
+        {TABS.map(({ id, label }) => {
+          const Panel = TAB_COMPONENTS[id];
+          return (
+            <TabsContent key={id} value={id}>
+              <h2 className="mb-4 font-display text-[15px] leading-[1.35] font-medium tracking-[-0.02em] text-ink">
+                {label}
+              </h2>
+              <Panel />
+            </TabsContent>
+          );
+        })}
       </div>
     </Tabs>
   );

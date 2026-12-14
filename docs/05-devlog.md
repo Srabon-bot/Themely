@@ -128,3 +128,26 @@ this becomes the spine of `06-interview-notes.md` and the README
   https://themely-steel.vercel.app (public HTTP 200 checked).
 - Next: STOP for Slice 3 verification, then Slice 4 (dynamic form
   renderer + all five tab forms). Slice 5 preview polish follows.
+
+## 2026-12-14 — Phase 4 Slice 4: dynamic forms for all tabs (STOP pending)
+
+- Commits: `292890a` feat(ui) form primitives, then this commit.
+- Changed: declarative `types/form.ts` + `lib/form-config.ts`
+  covering every §0.1 field (one config entry per field);
+  DynamicField renderer with Text/Textarea/Number/Toggle/Select,
+  ColorField (swatch popover + native picker + validated hex with
+  error state), ImageField (URL + upload: object-URL preview,
+  downscaled data-URL persistence, session-only fallback notice,
+  ADR-011), ListField (nav label/URL and social platform/URL
+  add-edit-delete), ProductPickerField (checkbox rows, selection
+  order), FontSelectField (live sample), PresetGallery (undoable
+  color+font apply). Remaining shadcn primitives (Input, Label,
+  Textarea, Switch, Select, Checkbox, Popover, Field) restyled
+  to tokens. Image validation unit tests added (33 total).
+- Verified: typecheck/lint/33 tests/build pass; production smoke
+  test HTTP 200 with General-tab fields (store name, colors,
+  font, presets) present in SSR HTML. Browser interaction (edit →
+  preview → save/discard) is the gate check.
+- Next: STOP for Slice 4 verification, then Slice 5 (preview
+  sections polish + container-query layouts) and Slice 6 (device
+  animation — width transition already wired in shell).
