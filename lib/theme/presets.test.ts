@@ -44,7 +44,8 @@ describe("THEME_PRESETS v2", () => {
   });
 
   it("migrates pre-v2 configs without style to the heritage defaults", () => {
-    const { style: _removed, ...legacy } = createDefaultThemeConfig();
+    const legacy: Record<string, unknown> = { ...createDefaultThemeConfig() };
+    delete legacy.style;
     const parsed = parseThemeConfig(legacy);
     expect(parsed).not.toBeNull();
     expect(parsed?.style).toEqual(THEME_PRESETS[0]?.style);
