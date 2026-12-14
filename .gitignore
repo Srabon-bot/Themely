@@ -4,6 +4,7 @@
 /opencode-master-prompt.md
 
 # Dependencies and build output
+next-env.d.ts
 node_modules/
 .next/
 out/
