@@ -91,6 +91,15 @@ Load skills: `frontend-design`, `emil-design-eng`,
       — presets in Slice 4, export/import in Slice 7
 - [x] Click-preview-to-edit (≤45m, cuttable)
 
+## Milestone 7.5 — QA gate (done 14 Dec, before polish)
+
+- [x] Selective pstack install (verification skills + principles, global)
+- [x] Generate `.opencode/skills/verify-themely/` + feature map; prove on persistence journey
+- [x] Playwright harness (pinned 1.65.1, cached Chromium) — desktop dogfood journey
+- [x] Responsive (390/768) + axe WCAG scans per state (5 scans, 0 violations)
+- [x] Findings QA-01…11 fixed (see `docs/08-qa-report.md`); specs 3/3 + unit 38/38 green
+- [x] Maintain pass: feature-map Gotchas updated with proven lessons
+
 ## Milestone 8 — Polish + ship (16 Dec)
 
 Load `better-accessibility` for the pass.

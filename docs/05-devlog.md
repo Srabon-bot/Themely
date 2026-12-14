@@ -226,3 +226,28 @@ this becomes the spine of `06-interview-notes.md` and the README
 - Next: STOP for Slice 7 verification, then Milestone 8:
   polish (a11y pass, states sweep), README + interview notes,
   remove /styleguide, final public checks, submit form.
+
+## 2026-12-14 — QA gate: pstack verification skill + dogfood runs (STOP pending)
+
+- Changed: installed selective pstack skills (backnotprop mirror,
+  global for OpenCode) and generated `.opencode/skills/verify-themely/`
+  (Launch/Doctor/Drive/Evidence/Cleanup + 8 feature files),
+  proved it end-to-end on the persistence journey via
+  playwright-cli. Built an external Playwright harness
+  (`/tmp/opencode/qa`, @playwright/test 1.65.1 pinned to cached
+  Chromium 1255) and ran 4 iterations to green: desktop dogfood
+  journey (all tabs/fields/devices/reorder/export-import/uploads/
+  shortcuts), persistence spec, responsive spec, axe WCAG scans.
+  11 findings fixed (4 major: dead social-add seed, debounce
+  draft-loss race, Tailwind container-breakpoint scale, dead
+  keyboard grip) — full table in `docs/08-qa-report.md` with
+  committed evidence screenshots in `docs/screenshots/`.
+  ADR-018 records the selective adoption. Final state: harness
+  specs 3/3, unit tests 38/38, axe 5 scans 0 violations, console
+  clean except deliberate invalid-image probes.
+- Verified: run4 specs pass (18.9s); screenshots reviewed for
+  loaded/color-popover/devices/dialog/mobile states; feature-map
+  Gotchas updated with proven lessons (maintain pass).
+- Next: STOP for QA-gate verification, then Milestone 8:
+  polish (better-interface review, full tab walk if time),
+  remove /styleguide, README + interview notes, submit.

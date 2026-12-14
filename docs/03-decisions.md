@@ -223,3 +223,33 @@ approved conditionally on DOCX compatibility (verified in
   `#9A9A96` / border `#E2E2DE` values (fail AA text / 1.4.11 —
   ours stay stricter); glass-blur header, gradients, uppercase
   labels (against our lint rules in `docs/07-design-system.md`).
+
+## ADR-018 — Selective pstack verification skills; Playwright 1.65.1 harness
+
+- **Decision:** adopted pstack (backnotprop mirror, installed
+  globally for OpenCode via the skills CLI) **selectively**:
+  `create-verification-skill` + `maintain-verification-skill` and
+  the prove-it-works / fix-root-causes / test-behavior principles.
+  Generated `.opencode/skills/verify-themely/` (Launch/Doctor/
+  Drive/Evidence/Cleanup + 8-file feature map), proved it on the
+  persistence journey, then ran the QA gate (`docs/08-qa-report.md`)
+  driven by Microsoft `playwright-cli` from @playwright/test
+  **1.65.1 pinned in an external `/tmp` harness** (matches cached
+  Chromium 1255 exactly — no browser download, zero repo deps),
+  plus @axe-core/playwright scans.
+- **Why:** pstack's generated-skill discipline (real user paths,
+  evidence standards, prove-before-handover, maintain pass)
+  caught 11 real findings (4 major) that builds/unit tests could
+  not — see QA report. The mirror is harness-agnostic and
+  installs into OpenCode; the official Cursor pstack's
+  poteto-mode/model-panel machinery does not fit this session.
+- **Rejected:** wholesale pstack (47 skills, Cursor model routing,
+  context bloat against our AGENTS workflow); no-session/pstack's
+  bundled `browse` binary (needs Bun — absent here — plus a
+  `curl|bash` install and Claude-hardcoded paths, duplicating
+  playwright-cli/agent-browser); Playwright MCP / Chrome DevTools
+  MCP (token-heavy persistent servers for a shell-capable agent;
+  Lighthouse via CLI if needed); Anthropic webapp-testing
+  (Python-only, no assertion suite); committing the QA harness
+  into the repo (test-only deps and artifacts stay in `/tmp`;
+  selected screenshots live in `docs/screenshots/`).

@@ -1,0 +1,83 @@
+# 08 — QA report (pre-Milestone-8 gate)
+
+Date: 14 Dec 2026. Method: selective pstack verification skill
+(generated + proven, ADR-018) → Microsoft `playwright-cli`
+(@playwright/test 1.65.1, cached Chromium 1255) exploratory
+journeys with step screenshots → repeatable Playwright Test specs
+in an external harness (`/tmp/opencode/qa`, not committed) →
+axe-core scans per state → dogfood-style repro discipline
+(retry-verify before documenting). Local skills used as review
+lenses: better-accessibility (loaded), better-interface/-layout/
+-colors/-typography criteria via specs and screenshots.
+
+Runs: **prove** (CLI persistence journey) → **run1** (journey
+timeouts at footer; responsive passed) → **run2** (keyboard
+reorder + persistence-race discoveries) → **run3** (journey +
+responsive passed; persistence spec locator bug) → **run4**
+(3/3 specs passed, 18.9s). Unit suite: 38/38. Axe (WCAG 2.0/2.1
+A+AA tags): **0 violations** in 5 scans (initial, color popover,
+footer tab, discard dialog, mobile editor). Console in final run:
+only the 2 deliberate `invalid.example` DNS failures from
+broken-image steps; no page errors, no favicon 404.
+
+Selected evidence screenshots are committed in
+[`docs/screenshots/`](./screenshots/) (desktop-loaded,
+color-popover, device-mobile, device-tablet, discard-dialog,
+editor-mobile). Full step screenshots/videos/traces live in
+`/tmp/opencode/qa/output/run4/` (28 PNGs) during the session.
+
+## Findings (all fixed unless marked accepted)
+
+| ID | Sev | Finding | Evidence | Fix |
+|---|---|---|---|---|
+| QA-01 | Major | "Add social link" silently did nothing: new row seeded `url: "https://"` (no host) which fails the safe-URL schema, rejecting the whole array. Nav add worked (`"#"` is valid), masking it. | CLI probe: DOM click + spec timeout at Social link 3 | Seed `url: ""`; regression test (`53ab468`) |
+| QA-02 | Major | Reload/close within the 300ms debounce lost the last edit (draft never written). Human-paced CLI proof passed; machine-speed spec reload exposed it. | Persistence spec run2: value reverted after reload | Flush on `pagehide` + visibility-hidden (`7f1ac2d`) |
+| QA-03 | Major | Tablet frame (768px) showed desktop layout: Tailwind v4 named container variants are a compact scale (@md=28rem, @lg=32rem), not viewport breakpoints → 4 product columns + 52px hero at tablet. | Measured: cols `160px×4` at frameW 768; built CSS `@container (min-width:32rem)` for `@lg` | Explicit `@min-[48rem]`/`@min-[64rem]` variants; spec asserts tablet cols=3 (`41012fe`) |
+| QA-04 | Major (a11y) | Keyboard grip reorder never engaged: dnd-kit KeyboardSensor doesn't bind to handle-only activators (Space did nothing). Buttons worked, hiding it. | CLI probe screenshots + spec keyboard step | Custom lift/arrow/drop on grip with sr status (`a0d0c29`) |
+| QA-05 | Minor | Console error on every load: `favicon.ico` 404. | playwright-cli console | `app/icon.svg` (`6029b27`) |
+| QA-06 | Minor | Default hero photo was an abstract paint texture (off-brand); first replacement (saree) cropped to an unrelated detail in the tall hero panel. | Screenshots run1 `01`, prove `01` | Apparel-rack photo; judged by screenshot (`6029b27`, `18be78f`) |
+| QA-07 | Minor | Icon-rail tab labels truncated ("Hero S…", "Featur…") desktop + mobile. | Screenshots run1/prove | 76px rail, wrapping labels overturning base `whitespace-nowrap` (`6029b27`, `18be78f`) |
+| QA-08 | Minor | Invalid fields kept a teal focus border — danger state indistinguishable at a glance. | Screenshot run1 `03` | Stacked `aria-invalid:focus-visible` danger border (`6029b27`) |
+| QA-09 | Minor | Hero image-fallback tile was a stark block with one small letter. | Screenshot run1 `09` | Initial + store-name tile (`6029b27`) |
+| QA-10 | Minor | Store name truncated in mobile preview header (nav row squeezed it). | Screenshot run1 `16` | Header stacks name above nav below 48rem (`41012fe`) |
+| QA-11 | Minor | Save-status region had no accessible name and shares `role=status` with dnd-kit's live region (spec strict-mode collision; SR ambiguity). | Spec run2 strict-mode error | `aria-label="Save status"` (`6029b27`) |
+
+Spec-side bugs found and fixed in the harness (not app): status
+locator strictness, footer text ambiguity (textarea vs preview),
+Radix `alertdialog` vs `dialog` role, invalid-import message
+expectation, missing action timeouts. The generated verification
+skill's feature-map Gotchas were updated with QA-01/02/03/06
+lessons (maintain pass).
+
+## Accepted nits (deferred to Milestone 8 polish, if time)
+
+- Mobile editor top bar wraps to ~4 rows (undo/redo, badge,
+  Discard, Save, device control): functional and labelled, but
+  tall. Candidate: icon-only device control under 420px.
+- Disabled primary buttons at 50% opacity read pale-mint; the
+  adjacent status text carries the reason (by design, docs/07).
+- Product 4 image (white pillow on mustard) reads as bedding —
+  plausible home textile, not changed.
+- Axe is a floor, not a certificate: keyboard tasks (tabs, grip
+  lift/arrows, shortcuts, dialog focus/Escape) were exercised by
+  spec/CLI, but no full tab-order recording or real screen-reader
+  pass was performed. Full-tab-order walk is a Milestone 8
+  candidate if time allows.
+
+## Verified working (spec-evidence)
+
+Presets + font switching restyle preview instantly; invalid hex
+rejected with error and preview stability; announcement
+toggle/text; logo broken-URL initials fallback + upload
+persistence (data-URL in draft after reload); nav CRUD; hero
+toggle/copy/upload/button-URL safety; featured count clamp,
+picker order, empty state; footer social CRUD incl. platform
+select; device frames 390/768/fluid with mid-morph retargeting;
+click-to-edit (hero/footer/header mapping); button + keyboard
+reorder (mouse drag specs pass); undo/redo buttons + shortcuts
+(outside fields) vs native undo (inside fields); discard dialog
+(focus on Keep editing, Escape cancels, confirm reverts + clears
+history); Save/draft reload cycle; export download parses and
+matches state, import round-trips, invalid import leaves state
+untouched with an error notice; responsive editor 390/768 with
+no horizontal overflow (asserted).
