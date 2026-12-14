@@ -131,6 +131,19 @@
     }
   }
 
+  /*
+   * Device frame morph (Slice 6): width is the semantic change —
+   * a transform scale would blur storefront text and could not
+   * drive container queries. Occasional action, 320ms morph on
+   * the existing ease-in-out token; transitions retarget cleanly
+   * when switching devices rapidly. Reduced motion: instant snap.
+   */
+  .device-frame {
+    transition:
+      width 320ms var(--ease-in-out),
+      border-radius 320ms var(--ease-in-out);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .device-frame,
     [data-slot="alert-dialog-content"],

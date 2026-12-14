@@ -81,7 +81,8 @@ Load skills: `frontend-design`, `emil-design-eng`,
 
 ## Milestone 7 — Bonus, in order (15–16 Dec)
 
-- [ ] Device-mode animation (motion, reduced-motion-safe) (≤30m)
+- [x] Device-mode animation (motion, reduced-motion-safe) (≤30m)
+      — CSS width/border-radius morph on existing tokens (see devlog)
 - [ ] Undo/redo UI buttons + Ctrl/Cmd+Z / Shift+Redo (≤30m)
 - [ ] Discard AlertDialog wired to saved snapshot (≤30m)
 - [ ] SectionOrderList: dnd-kit + up/down buttons (≤45m)

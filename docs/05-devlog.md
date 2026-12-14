@@ -179,3 +179,26 @@ this becomes the spine of `06-interview-notes.md` and the README
 - Next: STOP for Slice 5 verification, then Slice 6 (device-mode
   animation polish/reduced-motion check) and Slice 7 bonuses in
   plan order (shortcuts, drag reorder, export/import).
+
+## 2026-12-14 — Phase 4 Slice 6: device frame morph (STOP pending)
+
+- Changed: `.device-frame` transition in globals.css — width +
+  border-radius over 320ms on the existing `--ease-in-out` token
+  (animate-skill gate: occasional action, purpose = preventing a
+  jarring teleport; CSS transition is the cheapest tool and
+  retargets mid-flight; width is the semantic change because a
+  transform scale cannot drive container queries and would blur
+  text). Removed the hardcoded Tailwind duration/easing from
+  ThemeEditor; preview section aria-label now names the active
+  frame; a quiet mono caption under the frame reads e.g.
+  "Tablet frame · 768px". Reduced motion: instant snap (existing
+  guard). No motion library added — no fade-only need justifies it.
+- Verified: typecheck/lint/34 tests/build pass; built CSS emits
+  `.device-frame{transition:width .32s var(--ease-in-out),...}`;
+  no `transition-all` anywhere in components.
+- Feel-check (gate): toggle devices rapidly (Desktop→Mobile→Tablet)
+  — morph should retarget smoothly; with OS reduced-motion on it
+  should snap instantly. Storefront reflow during the morph is
+  expected (container breakpoints flip mid-animation).
+- Next: STOP for Slice 6 verification, then Slice 7 bonuses:
+  undo/redo shortcuts, drag reorder, export/import, click-to-edit.
