@@ -57,7 +57,7 @@ export function PresetGallery() {
                 history: "push",
               })
             }
-            style={{ backgroundColor: preset.style.paper }}
+            style={{ backgroundColor: preset.style.paper, color: preset.style.ink }}
             className={cn(
               "flex flex-col gap-2 overflow-hidden p-3 text-left transition-shadow duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               index === THEME_PRESETS.length - 1 && "col-span-2",
@@ -93,7 +93,7 @@ export function PresetGallery() {
             >
               Aa
             </span>
-            <span className="text-[13px] font-medium text-ink">{preset.label}</span>
+            <span className="text-[13px] font-medium">{preset.label}</span>
             <span className="flex w-full items-center justify-between gap-2">
               <span
                 aria-hidden="true"
@@ -107,7 +107,10 @@ export function PresetGallery() {
               >
                 Shop
               </span>
-              <span className="font-mono text-[11px] text-ink-muted">
+              <span
+                className="font-mono text-[11px]"
+                style={{ color: "color-mix(in srgb, currentColor 65%, transparent)" }}
+              >
                 {preset.fontId}
               </span>
             </span>
