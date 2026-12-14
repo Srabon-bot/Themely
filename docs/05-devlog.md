@@ -106,3 +106,24 @@ this becomes the spine of `06-interview-notes.md` and the README
   Slice 3 with the shell that mounts it.
 - Next: STOP for verification, then Slice 3 (shadcn primitives,
   editor shell, provider, early Vercel deploy).
+
+## 2026-12-14 — Phase 4 Slice 3: editor shell + early deploy (STOP pending)
+
+- Commits: `26295b3` feat(ui) primitives, then this shell commit.
+- Changed: shadcn radix-nova Button/Tabs/Badge/AlertDialog
+  (components.json; radix-ui + cva installed manually — CLI
+  skipped them; @types/node raised to ^24 for the Vitest peer),
+  restyled to Themely tokens. ThemeProvider: useSyncExternalStore
+  localStorage snapshot (server=snapshot empty), one-time draft
+  apply, 300ms debounced draft autosave, Save/Discard + dirty via
+  deep-equal, undo/redo. TopBar with permanent role=status badge,
+  confirmed Discard dialog, device segmented control. Settings
+  panel as icon rail (vertical tabs desktop / horizontal narrow)
+  with per-tab live summaries (forms in Slice 4). Preview frame
+  resizes Desktop/Tablet/Mobile with scoped store variables and a
+  basic storefront skeleton (polished in Slice 5).
+- Verified: typecheck/lint/31 tests/build pass; production server
+  smoke test HTTP 200 with shell content; lint-driven refactor
+  from effect-setState to useSyncExternalStore.
+- Next: STOP for Slice 3 verification, then Slice 4 (dynamic form
+  renderer + all five tab forms). Slice 5 preview polish follows.

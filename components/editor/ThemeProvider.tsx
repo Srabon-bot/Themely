@@ -1,0 +1,214 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type Dispatch,
+  type ReactNode,
+} from "react";
+import { createDefaultThemeConfig } from "@/lib/theme/defaults";
+import { deepEqual } from "@/lib/theme/equality";
+import {
+  DRAFT_STORAGE_KEY,
+  SAVED_STORAGE_KEY,
+  loadThemeConfig,
+  saveThemeConfig,
+} from "@/lib/theme/persistence";
+import {
+  createHistoryState,
+  themeHistoryReducer,
+  type ThemeAction,
+} from "@/lib/theme/reducer";
+import type { TabId, ThemeConfig } from "@/lib/theme/types";
+
+/**
+ * Client state owner (Slice 3): reducer + history, hydration-safe
+ * mount load, debounced draft persistence, saved snapshot,
+ * Save/Discard (ADR-005/006). Field components dispatch through
+ * `dispatchField`, which stamps coalescing metadata.
+ */
+export interface ThemeContextValue {
+  config: ThemeConfig;
+  savedConfig: ThemeConfig;
+  isLoaded: boolean;
+  isDirty: boolean;
+  storageError: boolean;
+  activeTab: TabId;
+  setActiveTab: (tab: TabId) => void;
+  dispatchTheme: Dispatch<ThemeAction>;
+  dispatchField: (
+    tab: TabId,
+    field: string,
+    value: unknown,
+    coalesceKey?: string,
+  ) => void;
+  undo: () => void;
+  redo: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
+  save: () => void;
+  discard: () => void;
+}
+
+const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+export function useTheme(): ThemeContextValue {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error("useTheme must be used within ThemeProvider");
+  return ctx;
+}
+
+/*
+ * One-time localStorage snapshot via useSyncExternalStore: the
+ * server/hydration snapshot is empty (defaults render first, no
+ * mismatch), then React swaps in the parsed client snapshot.
+ * Cached at module scope so getSnapshot identity stays stable;
+ * our own writes go through save()/the persist effect, not this
+ * snapshot, and cross-tab storage events are out of scope.
+ */
+interface LoadSnapshot {
+  draft: ThemeConfig | null;
+  saved: ThemeConfig | null;
+}
+
+const EMPTY_LOAD: LoadSnapshot = { draft: null, saved: null };
+const DEFAULT_SAVED_FALLBACK: ThemeConfig = createDefaultThemeConfig();
+let loadCache: LoadSnapshot | null = null;
+
+function getLoadSnapshot(): LoadSnapshot {
+  if (!loadCache) {
+    const storage = window.localStorage;
+    loadCache = {
+      draft: loadThemeConfig(storage, DRAFT_STORAGE_KEY),
+      saved: loadThemeConfig(storage, SAVED_STORAGE_KEY),
+    };
+  }
+  return loadCache;
+}
+
+function getServerLoadSnapshot(): LoadSnapshot {
+  return EMPTY_LOAD;
+}
+
+function subscribeNoop(): () => void {
+  return () => {};
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [state, dispatch] = useReducer(
+    themeHistoryReducer,
+    null,
+    () => createHistoryState(createDefaultThemeConfig()),
+  );
+  const loadSnapshot = useSyncExternalStore(
+    subscribeNoop,
+    getLoadSnapshot,
+    getServerLoadSnapshot,
+  );
+  const [savedOverride, setSavedOverride] = useState<ThemeConfig | null>(null);
+  const [storageError, setStorageError] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabId>("general");
+  const persistTimer = useRef<number | null>(null);
+  const draftAppliedRef = useRef(false);
+
+  const config = state.present;
+  const isLoaded = loadSnapshot !== EMPTY_LOAD;
+  const savedConfig =
+    savedOverride ?? loadSnapshot.saved ?? DEFAULT_SAVED_FALLBACK;
+
+  // Apply the persisted draft once, without entering history.
+  // (Declared before the persist effect so the 300ms debounce
+  // always sees the loaded config first.)
+  useEffect(() => {
+    if (loadSnapshot.draft && !draftAppliedRef.current) {
+      draftAppliedRef.current = true;
+      dispatch({
+        type: "config/replace",
+        config: loadSnapshot.draft,
+        history: "clear",
+      });
+    }
+  }, [loadSnapshot]);
+
+  // Debounced draft autosave. Guarded by isLoaded so first-paint
+  // defaults can never overwrite stored state before the load runs.
+  useEffect(() => {
+    if (!isLoaded) return;
+    persistTimer.current = window.setTimeout(() => {
+      const ok = saveThemeConfig(window.localStorage, DRAFT_STORAGE_KEY, config);
+      setStorageError(!ok);
+    }, 300);
+    return () => {
+      if (persistTimer.current !== null) {
+        window.clearTimeout(persistTimer.current);
+      }
+    };
+  }, [config, isLoaded]);
+
+  const dispatchField = useCallback(
+    (tab: TabId, field: string, value: unknown, coalesceKey?: string) => {
+      dispatch({ type: "field/set", tab, field, value, coalesceKey, at: Date.now() });
+    },
+    [],
+  );
+
+  const undo = useCallback(() => dispatch({ type: "history/undo" }), []);
+  const redo = useCallback(() => dispatch({ type: "history/redo" }), []);
+
+  const save = useCallback(() => {
+    const ok = saveThemeConfig(window.localStorage, SAVED_STORAGE_KEY, config);
+    if (ok) {
+      setSavedOverride(structuredClone(config));
+      setStorageError(false);
+    } else {
+      setStorageError(true);
+    }
+  }, [config]);
+
+  const discard = useCallback(() => {
+    dispatch({ type: "config/replace", config: savedConfig, history: "clear" });
+  }, [savedConfig]);
+
+  const value = useMemo<ThemeContextValue>(
+    () => ({
+      config,
+      savedConfig,
+      isLoaded,
+      isDirty: !deepEqual(config, savedConfig),
+      storageError,
+      activeTab,
+      setActiveTab,
+      dispatchTheme: dispatch,
+      dispatchField,
+      undo,
+      redo,
+      canUndo: state.past.length > 0,
+      canRedo: state.future.length > 0,
+      save,
+      discard,
+    }),
+    [
+      config,
+      savedConfig,
+      isLoaded,
+      storageError,
+      activeTab,
+      dispatchField,
+      undo,
+      redo,
+      state.past.length,
+      state.future.length,
+      save,
+      discard,
+    ],
+  );
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}

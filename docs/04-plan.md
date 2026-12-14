@@ -43,8 +43,10 @@ Load skills: `frontend-design`, `emil-design-eng`,
 - [x] `create-next-app` (App Router, TS strict, Tailwind v4) (≤30m)
       — pulled forward into Phase 3, verified by build
 - [x] Lint/format config; scripts typecheck/lint/test/build (≤30m)
-- [ ] shadcn init + primitives: button/input/label/tabs/switch/
+- [x] shadcn init + primitives: button/input/label/tabs/switch/
       select/popover/alert-dialog/badge (≤45m) — Slice 3 shell
+      (button/tabs/badge/alert-dialog now; input/select/switch/
+      popover arrive with their Slice 4 fields)
 - [x] Types + zod schemas + defaults + mock products (≤45m)
 - [x] Reducer + history wrapper + coalescing, unit tests (≤45m)
 - [x] Persistence (draft/saved, dirty) + color/equality helpers,
@@ -53,10 +55,10 @@ Load skills: `frontend-design`, `emil-design-eng`,
 
 ## Milestone 4 — Editor shell + early deploy (15 Dec)
 
-- [ ] ThemeProvider wiring (load guard, save/discard API) (≤45m)
-- [ ] TopBar: Save/Discard/badge/`role=status`, device switch (≤45m)
-- [ ] SettingsPanel Radix Tabs shell + preview frame layout (≤30m)
-- [ ] **Deploy to Vercel + push `main`; verify live link (≤30m)**
+- [x] ThemeProvider wiring (load guard, save/discard API) (≤45m)
+- [x] TopBar: Save/Discard/badge/`role=status`, device switch (≤45m)
+- [x] SettingsPanel Radix Tabs shell + preview frame layout (≤30m)
+- [x] **Deploy to Vercel + push `main`; verify live link (≤30m)**
 
 ## Milestone 5 — Forms + tabs (15 Dec)
 
