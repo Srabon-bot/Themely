@@ -19,7 +19,7 @@ Preconditions:
 
 - Baseline state (4 products selected, count 4).
 
-- **Picker.** Untick `Jamdani three-piece, indigo` via its `Show …` checkbox — it leaves the preview grid. Re-tick it — it appends last (selection order), proving order semantics.
+- **Picker.** Untick `Essential crew-neck tees, 3-pack` via its `Show …` checkbox — it leaves the preview grid. Re-tick it — it appends last (selection order), proving order semantics.
 - **Count clamp.** Set `Number of products to display` to `2` — exactly 2 cards render. Set it above the selected count — display stops at the selected count.
 - **Empty state.** Set count `0` (or untick everything). The preview shows the dashed empty state ("No products to show yet") while the section heading remains.
 - **Toggle.** Disable `Enable featured products` — the whole section incl. heading leaves the preview DOM; re-enable restores it with settings intact.

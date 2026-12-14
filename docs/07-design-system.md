@@ -19,7 +19,7 @@ Design stance, in one line: a calm, light, warm-neutral merchant
 editor (Shopify-editor *behaviour*, own identity) with one deep-teal
 accent, hairline borders and soft long shadows; the preview
 storefront is a separate, believable fictional Bangladeshi
-handloom/tea shop (৳ prices) whose colors/fonts come only from the
+clothing & accessories shop (“Vestia”, ৳ prices) whose colors/fonts come only from the
 user's scoped store variables. No gradients, no glassmorphism, no
 emoji icons, Lucide only, sentence-case labels (no all-caps
 eyebrows), no numbered-marker decoration.

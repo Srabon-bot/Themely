@@ -14,7 +14,7 @@ feature file as the recipe.
 - Start each journey from the default config: clear both
   `themely-theme-*` localStorage keys, reload, confirm the save
   badge reads "All changes saved" and the preview store is
-  "Aranya Handloom".
+  "Vestia".
 - `/styleguide` is throwaway scaffolding — excluded from proof.
 
 ## Driving conventions

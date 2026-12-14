@@ -97,7 +97,7 @@ Full rationale lives in [`docs/02-architecture.md`](docs/02-architecture.md) and
 ## Design decisions
 
 - Calm light editor in the spirit of modern merchant dashboards: neutral greys (aligned after inspecting qubegrid.com's live system cues), one teal accent, Geist + DM Sans, hairline borders, soft long shadows, no gradients or glass.
-- The sample storefront is a separate design — a fictional Bangladeshi handloom & tea brand (“Aranya Handloom”, ৳ pricing) — so the preview reads as a real shop, not a wireframe. Five presets, each a different vibe (palette, paper, type, shapes, hero/header layouts, footer tone, density): Heritage Loom (default), Monochrome Gallery, Street Bold, Blush Soft, Midnight Jewel.
+- The sample storefront is a separate design — a fictional clothing & accessories brand (“Vestia”, ৳ pricing) — so the preview reads as a real shop, not a wireframe. Five presets, each a different vibe (palette, paper, type, shapes, hero/header layouts, footer tone, density, and its own hero photo): Heritage Loom (default), Monochrome Gallery, Street Bold, Blush Soft, Midnight Jewel (dark).
 - Accessibility is architectural, not patched on: Radix primitives for tabs/selects/dialogs/popovers, labelled controls, visible focus rings, keyboard alternatives for every drag, `role="status"` save announcements, reduced-motion support. See [`docs/07-design-system.md`](docs/07-design-system.md).
 
 ## Testing & QA

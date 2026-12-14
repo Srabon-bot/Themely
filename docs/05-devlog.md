@@ -341,5 +341,14 @@ this becomes the spine of `06-interview-notes.md` and the README
   contrast lock incl. dark pairs; contact sheet reviewed — five
   presets read as five different shops; stacked-hero order bug
   (desktop copy-first) found in review and fixed.
+- Candidate follow-up: rebranded the demo store from handloom/tea
+  to clothing & accessories ("Vestia"): new catalogue (4 clothing
+  + 4 accessories, screenshot-verified images), hero/footer copy,
+  and the Blush preset hero photo swapped to a fashion-shopping
+  image. Palettes separated further (Street acid lime, Blush
+  lilac, Jewel truly dark) with AA measured pairs; preview header
+  gained a burger menu under 48rem. Verified: unit 43/43,
+  harness run10 specs 4/4 (incl. burger flow + preset tour with
+  dark-paper/image asserts), axe clean per preset.
 - Next: STOP — candidate approves v2.1 screenshots/preview URL,
   then merge branch → main and re-verify production.
