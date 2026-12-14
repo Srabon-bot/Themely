@@ -5,6 +5,7 @@
 
 # Dependencies and build output
 next-env.d.ts
+tsconfig.tsbuildinfo
 node_modules/
 .next/
 out/

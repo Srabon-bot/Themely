@@ -81,10 +81,31 @@ record the resulting decisions.
 - Motion is opt-in under `prefers-reduced-motion: no-preference`.
   Editor reflows at 320px; inputs 16px; no `user-scalable=no`.
 
-## Design rules
+## Design rules (locked in `docs/07-design-system.md`, Phase 3)
 
-- Phase 3 only. Until `docs/07-design-system.md` is approved:
-  no visual decisions, no hardcoded hex in components — use
-  tokens. This section is extended at Phase 3 (editor vs store
-  tokens, one accent, hairline + soft-shadow depth, component
-  states for hover/focus/disabled/keyboard).
+- Tokens only in feature components: no hardcoded hex/rgb/oklch
+  literals. Editor colors are semantic Tailwind tokens
+  (`bg-app`, `text-ink`, `bg-accent`, …) from `app/globals.css`
+  `@theme`; the throwaway `/styleguide` is the sole exception and
+  is removed before shipping.
+- One accent: deep teal `--color-accent` `#0E7C66`. Exactly one
+  filled accent action per view; peers stay neutral. Editor
+  colors and store colors are separate systems — store
+  primary/secondary/fonts exist only as `--store-*` variables on
+  the preview wrapper, never `:root`, never editor tokens.
+- Depth = hairline border + soft long shadow (tokens in
+  `docs/07-design-system.md` §3). No gradients, no glassmorphism,
+  no emoji icons. Lucide icons only.
+- Every interactive element defines hover, `:focus-visible`
+  (2px accent ring, offset 2px), disabled, and keyboard
+  behaviour. Buttons get a 120ms `scale-[0.97]` press; popovers
+  are origin-aware; keyboard-initiated actions never animate.
+- Motion respects `prefers-reduced-motion` (movement opt-in,
+  opacity fades only), stays under 300ms except the 320ms
+  device-frame morph, and animates transform/opacity/width only.
+- Type: Geist (headings) + DM Sans (body/inputs 16px <sm, 14px
+  ≥sm) + Geist Mono (hex/prices, tabular). Sentence-case labels;
+  headings ≥24px take −0.01em…−0.02em tracking.
+- Status is never color-alone (dot + text + tint). Dialogs trap
+  and restore focus; the save/dirty status uses a permanent
+  `role="status"` region.

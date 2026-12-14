@@ -52,3 +52,21 @@ this becomes the spine of `06-interview-notes.md` and the README
 - Verified: every DOCX Must/Bonus item from `requirements.md`
   appears in `01-requirements.md`; ADRs cross-reference the plan.
 - Next: STOP — Gate 2 approval, then Phase 3 design system.
+
+## 2026-12-14 — Phase 3 design system (Gate 3 pending)
+
+- Commits: `aa85cc7` chore(scaffold) (pulled forward from Phase 4
+  Slice 1 so tokens/fonts/styleguide compile), then this docs
+  commit; token/font/styleguide commits follow.
+- Changed: `docs/07-design-system.md` — warm-neutral editor palette
+  with one teal accent (all text pairs measured ≥4.76:1, input
+  border 3.09:1, focus ring 4.84:1), 4 store presets with measured
+  on-primary/on-secondary pairs, Geist/DM Sans editor type +
+  4 store font pairings, spacing/radius/shadow/motion tokens,
+  380px panel with 64px icon rail + device frames via container
+  queries, full component state rules. Design block appended to
+  `AGENTS.md`. Loaded skills: frontend-design, emil-design-eng,
+  better-colors, better-typography.
+- Verified: contrast computed by script (14 Dec 2026); scaffold
+  typecheck/lint/build pass.
+- Next: STOP — Gate 3 approval, then Phase 4 Slice 2 (state).
