@@ -282,3 +282,35 @@ approved conditionally on DOCX compatibility (verified in
   without forking section components); new font families per
   preset (existing four loaded pairings reused — differentiation
   carried by case/tracking/shape/palette).
+
+## ADR-020 — Presets v2.1: separated hues, dark Jewel, per-preset hero photos, burger menu
+
+- **Decision:** after the v2 screenshot tour the candidate asked
+  for stronger separation (palettes felt similar), a burger menu
+  in the mobile preview, and a hero photo per preset matched to
+  its palette. Palettes were re-grounded (ui-ux-pro-max color
+  searches run; generic results rejected, hues instead taken
+  from researched sources and lightness adjusted until every
+  rendered pair measured AA): Heritage maroon/gold kept, Street
+  secondary butter→acid lime `#BEF264`, Blush rose-plum→lilac
+  `#6D5CA8`, and Midnight Jewel inverted to a true dark preset
+  (champagne primary on `#0D1526` paper, emerald secondary,
+  `--store-ink` token consumed across preview components,
+  product cards stay light surfaces). Each preset gained
+  `heroImageUrl` (applied like colors on preset apply, clearing
+  any uploaded photo) chosen by screenshot: knitwear rail,
+  boutique rack (grayscale-treated in Gallery), court sneakers,
+  pink brushes, pearl necklace. Header gained a burger
+  disclosure below 48rem (desktop nav row hidden there; Escape
+  closes from button or panel and refocuses the button).
+- **Why:** preset identity is the standout surface of this
+  submission; five vibes must read as five different shops in a
+  screenshot grid (verified: tour contact sheet), and a dark
+  preset is the single strongest separator available. Hero
+  photos that share the palette/material sell the vibe before
+  any copy is read.
+- **Rejected:** keeping all-light papers (the similarity problem);
+  another light navy/gold Jewel (gold secondary duplicated
+  Heritage's); CSS-filter-only differentiation without palette
+  separation; hiding the mobile nav row without a burger
+  (content reachable only past a scroll edge).

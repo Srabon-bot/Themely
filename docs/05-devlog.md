@@ -318,3 +318,28 @@ this becomes the spine of `06-interview-notes.md` and the README
 - Next: STOP — candidate approves vibe screenshots, then merge
   branch → main, push (Vercel prod redeploy), re-verify live,
   submit form.
+
+## 2026-12-14 — Presets v2.1: separated palettes, hero photos, burger menu (approval pending)
+
+- Changed: candidate feedback — palettes too similar, add mobile
+  burger menu, per-theme hero images. Re-grounded hues via
+  color-skill searches + researched sources, lightness-adjusted
+  to measured AA (better-colors): Street secondary→acid lime,
+  Blush→lilac `#6D5CA8`, Midnight Jewel inverted to a true dark
+  preset (champagne/emerald on `#0D1526`, new `--store-ink`
+  token threaded through preview, cards stay light). Each
+  preset now carries a screenshot-chosen hero photo (knitwear
+  rail, grayscale-treated boutique rack, court sneakers, pink
+  brushes, pearl necklace) applied on preset click. Preview
+  header gained a burger disclosure <48rem (Escape/link close,
+  focus restore, auto-close on widen). Run7 axe caught the
+  Jewel gallery card rendering editor-ink text on dark paper —
+  gallery cards now render in their preset ink.
+- Verified: specs 4/4 on run8 (tour computed asserts incl. dark
+  paper/hero-image per preset, burger open/Escape/focus/link-close
+  in dogfood, axe 0 across preset scans); unit 43/43 with
+  contrast lock incl. dark pairs; contact sheet reviewed — five
+  presets read as five different shops; stacked-hero order bug
+  (desktop copy-first) found in review and fixed.
+- Next: STOP — candidate approves v2.1 screenshots/preview URL,
+  then merge branch → main and re-verify production.

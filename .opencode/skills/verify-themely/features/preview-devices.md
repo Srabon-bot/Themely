@@ -32,3 +32,4 @@ Preconditions:
 - Scroll position inside the preview must survive device switches; assert scrollTop before/after.
 - Click-to-edit is a mouse enhancement only: sections are not focusable, and tabs remain the keyboard path — do not fail keyboard journeys for missing section focus.
 - Tailwind v4 named container variants are a compact scale (@md=28rem, @lg=32rem), NOT viewport breakpoints — preview code uses `@min-[48rem]` / `@min-[64rem]`. Assert tablet grid columns = 3 (QA-03).
+- Below 48rem the header nav collapses behind a burger button (`Open menu`/`Close menu`, `aria-expanded`): Escape closes from either the button or the panel and returns focus to the button; a link click closes too. The desktop nav row is hidden at narrow widths — assert the burger, not the row.

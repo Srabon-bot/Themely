@@ -128,13 +128,20 @@ layout, footer tone, and density together):
   uppercase wide-tracked Manrope, centered header, flipped
   split hero, navy footer. Signature: jewellery-case restraint.
 
-| Preset | Primary / Secondary / Paper | Font | Buttons / Cards (ratio) | Hero / Header / Footer / Case | White on primary · Ink on secondary |
+| Preset | Primary / Secondary / Paper | Font | Buttons / Cards (ratio) | Hero / Header / Footer / Case | Computed on-primary · Ink on secondary |
 |---|---|---|---|---|---|
-| **Heritage Loom** | `#7E1D3A` / `#C9A227` / `#FFFBF0` | editorial-serif | 10px / 4px (4:3) | split / split / primary / normal −0.01em | 9.89:1 ✅ · 7.62:1 ✅ |
-| **Monochrome Gallery** | `#111827` / `#E5E7EB` / `#FFFFFF` | minimal-sans | 2px / 0px (1:1) | centered / centered / light / normal −0.02em | 17.74:1 ✅ · 13.53:1 ✅ |
-| **Street Bold** | `#C2410C` / `#FACC15` / `#FFF6E5` | modern-geometric | pill / 18px (1:1) | stacked / split / dark / **uppercase** −0.01em | 5.18:1 ✅ · 12.03:1 ✅ |
-| **Blush Soft** | `#9D4E6B` / `#F9E8EE` / `#FFF9FB` | soft-rounded | pill / 24px (4:5) | centered / split / light / normal −0.01em | 5.62:1 ✅ · 15.62:1 ✅ |
-| **Midnight Jewel** | `#1E3A5F` / `#D4AF37` / `#F4F6FB` | minimal-sans | 6px / 8px (4:5) | flipped / centered / primary / **uppercase** +0.06em | 11.50:1 ✅ · 8.76:1 ✅ |
+| **Heritage Loom** | `#7E1D3A` / `#C9A227` / `#FFFBF0` | editorial-serif | 10px / 4px (4:3) | split / split / primary / normal −0.01em | white 9.89:1 ✅ · 7.62:1 ✅ |
+| **Monochrome Gallery** | `#111827` / `#E5E7EB` / `#FFFFFF` | minimal-sans | 2px / 0px (1:1) | centered / centered / light / normal −0.02em | white 17.74:1 ✅ · 13.53:1 ✅ |
+| **Street Bold** | `#C2410C` / `#BEF264` / `#FFF6E5` | modern-geometric | pill / 18px (1:1) | stacked / split / dark / **uppercase** −0.01em | white 5.18:1 ✅ · 14.10:1 ✅ |
+| **Blush Soft** | `#6D5CA8` / `#F3EAF7` / `#FBF8FF` | soft-rounded | pill / 24px (4:5) | centered / split / light / normal −0.01em | white 5.61:1 ✅ · 15.72:1 ✅ |
+| **Midnight Jewel** | `#D4AF37` / `#0F766E` / `#0D1526` (dark) | minimal-sans | 6px / 8px (4:5) | flipped / centered / primary / **uppercase** +0.06em | ink 8.76:1 ✅ · white-on-secondary 5.47:1 ✅ |
+
+V2.1 (ADR-020): hues separated (lime vs gold, lilac vs maroon),
+Jewel went truly dark (paper `#0D1526`, ink `#F5F0E6` via
+`--store-ink`), Gallery hero photo is grayscale-treated, and
+each preset carries its own hero photo whose material/palette
+matches the vibe (knitwear rail, monochrome rack, court
+sneakers, pink brushes, pearl necklace — chosen by screenshot).
 
 Density: Gallery/Blush = airy, Heritage/Midnight = normal,
 Street = dense. Presets apply colors + font + full style object
