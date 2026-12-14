@@ -5,21 +5,23 @@
  * Semantic tokens only — components never hardcode hex.
  * Storefront colors/fonts are NOT defined here; they exist only as
  * --store-* variables scoped to the preview wrapper (ADR-007).
+ * Neutral palette aligned to qubegrid.com system cues (Option A,
+ * 14 Dec 2026); teal accent retained as Themely's own identity.
  */
 @theme {
   /* Surfaces */
-  --color-app: #faf8f4;
-  --color-canvas: #ece7dc;
+  --color-app: #fafaf9;
+  --color-canvas: #f2f2f0;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f4f1ea;
-  --color-surface-hover: #efeae1;
+  --color-surface-subtle: #f7f7f5;
+  --color-surface-hover: #f2f2f0;
 
   /* Text */
-  --color-ink: #211d18;
-  --color-ink-secondary: #60584c;
-  --color-ink-muted: #756e61;
+  --color-ink: #141414;
+  --color-ink-secondary: #5e5e5e;
+  --color-ink-muted: #6e6e6a;
 
-  /* One accent: deep teal */
+  /* One accent: deep teal (Themely's own, not the company blue) */
   --color-accent: #0e7c66;
   --color-accent-hover: #0a5f4f;
   --color-accent-active: #084c3f;
@@ -27,10 +29,10 @@
   --color-accent-soft: #e4f0eb;
 
   /* Boundaries */
-  --color-border: #e4ddcf;
-  --color-border-strong: #cfc7b4;
-  --color-input-border: #9a927e;
-  --color-input-border-hover: #857e6d;
+  --color-border: #e8e8e4;
+  --color-border-strong: #d8d8d2;
+  --color-input-border: #8f8875;
+  --color-input-border-hover: #7c7663;
 
   /* Status (measured pairs documented in 07-design-system.md) */
   --color-danger: #b3261e;
@@ -43,7 +45,7 @@
   --color-success: #146c43;
   --color-success-strong: #125c39;
   --color-success-bg: #eaf4ee;
-  --color-overlay: rgb(28 24 18 / 0.44);
+  --color-overlay: rgb(10 10 10 / 0.44);
 
   /* Fonts (variables supplied by next/font in app/layout.tsx) */
   --font-sans: var(--font-dm-sans), var(--font-geist-sans),
@@ -60,11 +62,23 @@
   --radius-frame-tablet: 16px;
   --radius-frame-mobile: 20px;
 
-  /* Depth: hairline border + soft long shadow */
-  --shadow-panel: 0 1px 2px rgb(33 29 24 / 0.04), 0 8px 24px rgb(33 29 24 / 0.06);
-  --shadow-popover: 0 4px 8px rgb(33 29 24 / 0.06), 0 16px 40px rgb(33 29 24 / 0.12);
-  --shadow-dialog: 0 4px 8px rgb(33 29 24 / 0.07), 0 16px 40px rgb(33 29 24 / 0.14);
-  --shadow-frame: 0 2px 4px rgb(33 29 24 / 0.06), 0 24px 64px rgb(33 29 24 / 0.14);
+  /* Depth: hairline ring + soft long shadow (neutral, site-aligned) */
+  --shadow-panel: 0 0 0 1px rgb(10 10 10 / 0.07),
+    0 2px 4px rgb(10 10 10 / 0.03), 0 16px 40px -20px rgb(10 10 10 / 0.12);
+  --shadow-popover: 0 0 0 1px rgb(10 10 10 / 0.07),
+    0 4px 8px rgb(10 10 10 / 0.04), 0 16px 40px -12px rgb(10 10 10 / 0.16);
+  --shadow-dialog: 0 0 0 1px rgb(10 10 10 / 0.08),
+    0 4px 8px rgb(10 10 10 / 0.05), 0 24px 56px -16px rgb(10 10 10 / 0.2);
+  --shadow-frame: 0 0 0 1px rgb(10 10 10 / 0.07),
+    0 2px 4px rgb(10 10 10 / 0.03), 0 30px 70px -20px rgb(10 10 10 / 0.14);
+
+  /* Input focus halo (supplements border + outline; docs/07 §5) */
+  --shadow-input-focus: 0 0 0 4px rgb(14 124 102 / 0.12);
+}
+
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {

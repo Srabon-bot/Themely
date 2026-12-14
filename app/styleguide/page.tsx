@@ -17,14 +17,14 @@ import {
  */
 
 const palette = [
-  { name: "app", hex: "#FAF8F4", role: "App background" },
+  { name: "app", hex: "#FAFAF9", role: "App background" },
   { name: "surface", hex: "#FFFFFF", role: "Cards, inputs, panel" },
-  { name: "canvas", hex: "#ECE7DC", role: "Preview canvas well" },
-  { name: "ink", hex: "#211D18", role: "Primary text" },
-  { name: "ink-secondary", hex: "#60584C", role: "Secondary text" },
+  { name: "canvas", hex: "#F2F2F0", role: "Preview canvas well" },
+  { name: "ink", hex: "#141414", role: "Primary text" },
+  { name: "ink-secondary", hex: "#5E5E5E", role: "Secondary text" },
   { name: "accent", hex: "#0E7C66", role: "One accent / primary action" },
   { name: "accent-soft", hex: "#E4F0EB", role: "Active fills, badges" },
-  { name: "input-border", hex: "#9A927E", role: "Input boundaries 3.09:1" },
+  { name: "input-border", hex: "#8F8875", role: "Input boundaries 3.53:1" },
   { name: "danger", hex: "#B3261E", role: "Destructive, errors" },
   { name: "warning-bg", hex: "#FFF6DB", role: "Unsaved badge" },
   { name: "success", hex: "#146C43", role: "Saved status" },
@@ -97,7 +97,7 @@ function Section({
 }) {
   return (
     <section className="rounded-card border border-border bg-surface p-5 shadow-panel">
-      <h2 className="font-display text-[15px] leading-[1.35] font-semibold tracking-[-0.01em] text-ink">
+      <h2 className="font-display text-[15px] leading-[1.35] font-medium tracking-[-0.02em] text-ink">
         {title}
       </h2>
       <div className="mt-4">{children}</div>
@@ -110,7 +110,7 @@ export default function StyleGuidePage() {
     <main className="min-h-screen bg-app px-4 py-10 text-ink sm:px-8">
       <div className="mx-auto max-w-5xl space-y-6">
         <header>
-          <h1 className="font-display text-[20px] leading-[1.25] font-semibold tracking-[-0.015em]">
+          <h1 className="font-display text-[20px] leading-[1.25] font-medium tracking-[-0.025em]">
             Themely style guide
           </h1>
           <p className="mt-2 max-w-prose text-sm leading-[1.5] text-ink-secondary">
@@ -141,11 +141,11 @@ export default function StyleGuidePage() {
 
         <Section title="Type scale — editor">
           <div className="space-y-3">
-            <p className="font-display text-[20px] leading-[1.25] font-semibold tracking-[-0.015em]">
-              Display · Geist 20/600 — Settings that shape the shop
+            <p className="font-display text-[20px] leading-[1.25] font-medium tracking-[-0.025em]">
+              Display · Geist 20/500 — Settings that shape the shop
             </p>
-            <p className="font-display text-[15px] leading-[1.35] font-semibold tracking-[-0.01em]">
-              Title · Geist 15/600 — Featured products
+            <p className="font-display text-[15px] leading-[1.35] font-medium tracking-[-0.02em]">
+              Title · Geist 15/500 — Featured products
             </p>
             <p className="text-sm leading-[1.5]">
               Body · DM Sans 14/400 — Dyed, woven, and dried in small
@@ -291,7 +291,7 @@ export default function StyleGuidePage() {
                 id="sg-text"
                 type="text"
                 defaultValue="Aranya Handloom"
-                className="mt-1.5 h-9 w-full rounded-control border border-input-border bg-surface px-2.5 text-base text-ink placeholder:text-ink-muted hover:border-input-border-hover focus:border-accent sm:text-sm"
+                className="mt-1.5 h-9 w-full rounded-control border border-input-border bg-surface px-2.5 text-base text-ink placeholder:text-ink-muted hover:border-input-border-hover focus:border-accent focus:shadow-input-focus sm:text-sm"
               />
               <p className="mt-1 text-xs text-ink-secondary">
                 Shown in the header and footer.
@@ -304,7 +304,7 @@ export default function StyleGuidePage() {
               <select
                 id="sg-select"
                 defaultValue="editorial-serif"
-                className="mt-1.5 h-9 w-full rounded-control border border-input-border bg-surface px-2.5 text-base text-ink hover:border-input-border-hover focus:border-accent sm:text-sm"
+                className="mt-1.5 h-9 w-full rounded-control border border-input-border bg-surface px-2.5 text-base text-ink hover:border-input-border-hover focus:border-accent focus:shadow-input-focus sm:text-sm"
               >
                 <option value="editorial-serif">Editorial serif</option>
                 <option value="minimal-sans">Minimal sans</option>
@@ -328,7 +328,7 @@ export default function StyleGuidePage() {
                   type="text"
                   defaultValue="#0E7C66"
                   aria-label="Primary color hex value"
-                  className="h-9 w-full rounded-control border border-input-border bg-surface px-2.5 font-mono text-sm text-ink hover:border-input-border-hover focus:border-accent"
+                  className="h-9 w-full rounded-control border border-input-border bg-surface px-2.5 font-mono text-sm text-ink hover:border-input-border-hover focus:border-accent focus:shadow-input-focus"
                 />
               </div>
               <p className="mt-1 text-xs text-ink-secondary">
@@ -421,7 +421,7 @@ export default function StyleGuidePage() {
 
         <Section title="Sample store card (Editorial preset)">
           <article
-            className="overflow-hidden rounded-card border border-border bg-white text-[#262019]"
+            className="overflow-hidden rounded-card border border-border bg-white text-[#141414]"
             style={
               {
                 "--store-primary": "#1E4D3B",
@@ -434,7 +434,7 @@ export default function StyleGuidePage() {
               className="px-4 py-2 text-center text-[13px]"
               style={{
                 backgroundColor: "var(--store-secondary)",
-                color: "#262019",
+                color: "#141414",
                 fontFamily: "var(--font-inter), sans-serif",
               }}
             >
