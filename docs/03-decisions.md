@@ -253,3 +253,32 @@ approved conditionally on DOCX compatibility (verified in
   (Python-only, no assertion suite); committing the QA harness
   into the repo (test-only deps and artifacts stay in `/tmp`;
   selected screenshots live in `docs/screenshots/`).
+
+## ADR-019 — Presets v2: five vibes via a persisted style object
+
+- **Decision:** presets (Heritage Loom default, Monochrome
+  Gallery, Street Bold, Blush Soft, Midnight Jewel) each set
+  colors + font pairing + a full `style` object in `ThemeConfig`
+  (paper, button/card radii, card image ratio, heading
+  case/tracking, hero layout split/stacked/centered/flipped,
+  header layout split/centered, footer tone, density), consumed
+  as scoped `--store-*` variables. Schema-defaults the style for
+  pre-v2 drafts. Designed direction-first (docs/07 briefs) with
+  frontend-design, taste-skill dials, Impeccable critique, and
+  ui-ux-pro-max searches (rejected as too generic; palettes
+  grounded in QubeGrid niche templates + BD handloom references).
+  Built on branch `feat/style-presets-v2` for screenshot approval
+  before merge.
+- **Why:** v1 presets differed only in two colors + font, so all
+  four storefronts read as the same shop recolored. Modern preset
+  systems (Concourse/Masthead dimensions) vary layout, shapes,
+  ratios, and density — that variance is the standout, and each
+  preset now reads as a different store at a glance. Contrast is
+  locked by unit test (every preset ≥4.5:1 both pairs).
+- **Rejected:** recolor-only presets (the v1 problem); dark-paper
+  presets (would force a dual ink system through every preview
+  component for one vibe); per-preset section/layout rewiring
+  (layout variants via style fields give the visible difference
+  without forking section components); new font families per
+  preset (existing four loaded pairings reused — differentiation
+  carried by case/tracking/shape/palette).

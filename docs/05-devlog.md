@@ -294,3 +294,27 @@ this becomes the spine of `06-interview-notes.md` and the README
   screenshots reviewed (toggle on/off crops, mobile top bar).
 - Next: candidate submits the Google Form with repo + live links
   (deadline 16 Dec 23:59; target afternoon of 16th).
+
+## 2026-12-14 — Branch feat/style-presets-v2: five-vibe presets (approval pending)
+
+- Changed: installed Taste Skill + Impeccable globally for
+  OpenCode (ui-ux-pro-max searches run, generic palettes rejected
+  in favour of researched BD/QubeGrid/global preset sources).
+  Wrote per-preset direction briefs into `docs/07` first, then:
+  `ThemeConfig.style` (paper/radii/ratio/case/tracking/hero+header
+  layouts/footer tone/density) with schema-default migration;
+  five presets (Heritage Loom default maroon/gold, Monochrome
+  Gallery, Street Bold, Blush Soft, Midnight Jewel) applied as
+  colors+font+style; preview consumption (split/stacked/centered/
+  flipped heroes, centered headers, footer tones, card ratios,
+  density spacing); preset gallery rebuilt as mini-previews in
+  each preset's own paper/font/shapes. QA-12 also fixed en route:
+  Radix `data-state` (not `data-checked`) for switch/checkbox.
+- Verified: unit 43/43 (incl. preset contrast lock + migration);
+  harness preset tour passes computed-style asserts (button/card
+  radii, heading case) + axe per preset (5×0 violations);
+  five-vibe contact sheet reviewed — each preset reads as a
+  different shop; refreshed README screenshots on new default.
+- Next: STOP — candidate approves vibe screenshots, then merge
+  branch → main, push (Vercel prod redeploy), re-verify live,
+  submit form.
