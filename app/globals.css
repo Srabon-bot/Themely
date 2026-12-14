@@ -112,7 +112,15 @@
       transform 220ms var(--ease-out);
   }
 
+  [data-slot="popover-content"] {
+    transition: opacity 180ms var(--ease-out);
+  }
+
   @starting-style {
+    [data-slot="popover-content"] {
+      opacity: 0;
+    }
+
     [data-slot="alert-dialog-overlay"] {
       opacity: 0;
     }
@@ -125,7 +133,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .device-frame,
-    [data-slot="alert-dialog-content"] {
+    [data-slot="alert-dialog-content"],
+    [data-slot="popover-content"] {
       transition: none !important;
     }
   }
