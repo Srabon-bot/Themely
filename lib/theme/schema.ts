@@ -68,6 +68,7 @@ export const radiusSchema = z.string().regex(/^\d+px$/, "Expected a px radius");
 
 export const themeStyleSchema = z.object({
   paper: hexColorSchema,
+  ink: hexColorSchema,
   buttonRadius: radiusSchema,
   cardRadius: radiusSchema,
   cardImageRatio: z.enum(["4/3", "1/1", "4/5"]),
@@ -77,11 +78,13 @@ export const themeStyleSchema = z.object({
   headerLayout: z.enum(["split", "centered"]),
   footerTone: z.enum(["dark", "primary", "light"]),
   density: z.enum(["airy", "normal", "dense"]),
+  heroImageTreatment: z.enum(["none", "grayscale"]),
 });
 
 /** Heritage Loom style — fills in when a pre-v2 draft has no style. */
 export const DEFAULT_THEME_STYLE = {
   paper: "#fffbf0",
+  ink: "#141414",
   buttonRadius: "10px",
   cardRadius: "4px",
   cardImageRatio: "4/3",
@@ -91,6 +94,7 @@ export const DEFAULT_THEME_STYLE = {
   headerLayout: "split",
   footerTone: "primary",
   density: "normal",
+  heroImageTreatment: "none",
 } as const;
 
 export const themeConfigSchema = z.object({

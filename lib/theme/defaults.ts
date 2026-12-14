@@ -57,8 +57,11 @@ export const THEME_PRESETS: ThemePreset[] = [
     primary: "#7e1d3a",
     secondary: "#c9a227",
     fontId: "editorial-serif",
+    heroImageUrl:
+      "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1600&auto=format&fit=crop",
     style: {
       paper: "#fffbf0",
+      ink: "#141414",
       buttonRadius: "10px",
       cardRadius: "4px",
       cardImageRatio: "4/3",
@@ -68,6 +71,7 @@ export const THEME_PRESETS: ThemePreset[] = [
       headerLayout: "split",
       footerTone: "primary",
       density: "normal",
+      heroImageTreatment: "none",
     },
   },
   {
@@ -76,8 +80,11 @@ export const THEME_PRESETS: ThemePreset[] = [
     primary: "#111827",
     secondary: "#e5e7eb",
     fontId: "minimal-sans",
+    heroImageUrl:
+      "https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1600&auto=format&fit=crop",
     style: {
       paper: "#ffffff",
+      ink: "#141414",
       buttonRadius: "2px",
       cardRadius: "0px",
       cardImageRatio: "1/1",
@@ -87,16 +94,20 @@ export const THEME_PRESETS: ThemePreset[] = [
       headerLayout: "centered",
       footerTone: "light",
       density: "airy",
+      heroImageTreatment: "grayscale",
     },
   },
   {
     id: "street-bold",
     label: "Street Bold",
     primary: "#c2410c",
-    secondary: "#facc15",
+    secondary: "#bef264",
     fontId: "modern-geometric",
+    heroImageUrl:
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=1600&auto=format&fit=crop",
     style: {
       paper: "#fff6e5",
+      ink: "#141414",
       buttonRadius: "999px",
       cardRadius: "18px",
       cardImageRatio: "1/1",
@@ -106,16 +117,20 @@ export const THEME_PRESETS: ThemePreset[] = [
       headerLayout: "split",
       footerTone: "dark",
       density: "dense",
+      heroImageTreatment: "none",
     },
   },
   {
     id: "blush-soft",
     label: "Blush Soft",
-    primary: "#9d4e6b",
-    secondary: "#f9e8ee",
+    primary: "#6d5ca8",
+    secondary: "#f3eaf7",
     fontId: "soft-rounded",
+    heroImageUrl:
+      "https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1600&auto=format&fit=crop",
     style: {
-      paper: "#fff9fb",
+      paper: "#fbf8ff",
+      ink: "#141414",
       buttonRadius: "999px",
       cardRadius: "24px",
       cardImageRatio: "4/5",
@@ -125,16 +140,20 @@ export const THEME_PRESETS: ThemePreset[] = [
       headerLayout: "split",
       footerTone: "light",
       density: "airy",
+      heroImageTreatment: "none",
     },
   },
   {
     id: "midnight-jewel",
     label: "Midnight Jewel",
-    primary: "#1e3a5f",
-    secondary: "#d4af37",
+    primary: "#d4af37",
+    secondary: "#0f766e",
     fontId: "minimal-sans",
+    heroImageUrl:
+      "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1600&auto=format&fit=crop",
     style: {
-      paper: "#f4f6fb",
+      paper: "#0d1526",
+      ink: "#f5f0e6",
       buttonRadius: "6px",
       cardRadius: "8px",
       cardImageRatio: "4/5",
@@ -144,6 +163,7 @@ export const THEME_PRESETS: ThemePreset[] = [
       headerLayout: "centered",
       footerTone: "primary",
       density: "normal",
+      heroImageTreatment: "none",
     },
   },
 ];
@@ -178,8 +198,7 @@ export function createDefaultThemeConfig(): ThemeConfig {
       heading: "Woven stories, dyed by hand",
       subheading:
         "Jamdani and khadi from Narayanganj looms, in small batches — fair to weavers, made to last.",
-      backgroundImageUrl:
-        "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1600&auto=format&fit=crop",
+      backgroundImageUrl: editorial.heroImageUrl,
       buttonText: "Shop the weave",
       buttonUrl: "#featured",
     },
@@ -207,7 +226,11 @@ export function createDefaultThemeConfig(): ThemeConfig {
   };
 }
 
-/** Apply a preset's colors + font + style to a config (content preserved). */
+/**
+ * Apply a preset's colors + font + style + hero photo (content preserved).
+ * A previously uploaded hero photo is cleared: the preset photo is
+ * the starting image, editable afterwards like any other field.
+ */
 export function applyPreset(
   config: ThemeConfig,
   preset: ThemePreset,
@@ -217,5 +240,10 @@ export function applyPreset(
     colors: { primary: preset.primary, secondary: preset.secondary },
     fontId: preset.fontId,
     style: { ...preset.style },
+    hero: {
+      ...config.hero,
+      backgroundImageUrl: preset.heroImageUrl,
+      backgroundImageDataUrl: undefined,
+    },
   };
 }

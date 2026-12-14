@@ -35,10 +35,11 @@ describe("readableTextColor", () => {
     expect(readableTextColor("#e5e7eb")).toBe("#141414");
     expect(readableTextColor("#c08a3e")).toBe("#141414");
   });
-  it("every preset primary reads white at AA", () => {
+  it("every preset primary has an AA-readable text color", () => {
+    // Jewel's gold primary correctly picks ink text, not white.
     for (const preset of THEME_PRESETS) {
-      expect(readableTextColor(preset.primary)).toBe("#ffffff");
-      expect(contrastRatio("#ffffff", preset.primary)).toBeGreaterThanOrEqual(4.5);
+      const onPrimary = readableTextColor(preset.primary);
+      expect(contrastRatio(onPrimary, preset.primary)).toBeGreaterThanOrEqual(4.5);
     }
   });
 });

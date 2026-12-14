@@ -49,6 +49,8 @@ export interface SocialLink {
  */
 export interface PresetStyle {
   paper: string;
+  /** Storefront text ink (dark presets invert this; ADR-020). */
+  ink: string;
   buttonRadius: string;
   cardRadius: string;
   cardImageRatio: "4/3" | "1/1" | "4/5";
@@ -58,6 +60,8 @@ export interface PresetStyle {
   headerLayout: "split" | "centered";
   footerTone: "dark" | "primary" | "light";
   density: "airy" | "normal" | "dense";
+  /** CSS filter treatment for the hero photo (e.g. grayscale gallery). */
+  heroImageTreatment: "none" | "grayscale";
 }
 
 export interface ThemeConfig {
@@ -134,4 +138,6 @@ export interface ThemePreset {
   secondary: string;
   fontId: StoreFontId;
   style: PresetStyle;
+  /** Hero photo whose palette/material fits this vibe (ADR-020). */
+  heroImageUrl: string;
 }

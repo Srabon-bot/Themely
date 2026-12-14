@@ -39,6 +39,8 @@ describe("THEME_PRESETS v2", () => {
     });
     expect(applied.fontId).toBe(street.fontId);
     expect(applied.style).toEqual(street.style);
+    expect(applied.hero.backgroundImageUrl).toBe(street.heroImageUrl);
+    expect(applied.hero.backgroundImageDataUrl).toBeUndefined();
     expect(applied.storeName).toBe(base.storeName);
     expect(applied.hero.heading).toBe(base.hero.heading);
   });
