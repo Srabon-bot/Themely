@@ -74,16 +74,21 @@ export function HeroSection() {
         ) : (
           <div
             aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center"
             style={{
               backgroundColor:
                 "color-mix(in srgb, var(--store-primary) 72%, #141414)",
               color: "var(--store-on-primary)",
-              fontFamily: `var(${font.headingVar})`,
             }}
           >
-            <span className="text-4xl font-semibold">
+            <span
+              className="text-6xl leading-none font-semibold"
+              style={{ fontFamily: `var(${font.headingVar})` }}
+            >
               {config.storeName.trim().charAt(0)}
+            </span>
+            <span className="text-sm font-medium">
+              {config.storeName}
             </span>
           </div>
         )}

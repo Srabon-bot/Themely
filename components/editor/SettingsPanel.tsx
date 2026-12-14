@@ -52,17 +52,17 @@ export function SettingsPanel() {
       <TabsList
         variant="line"
         aria-label="Theme settings sections"
-        className="group-data-horizontal/tabs:h-14 h-14 w-full shrink-0 gap-1 overflow-x-auto border-b border-border bg-surface p-2 lg:h-auto lg:w-16 lg:flex-col lg:overflow-visible lg:border-r-0 lg:border-b-0"
+        className="group-data-horizontal/tabs:h-auto min-h-14 w-full shrink-0 gap-1 overflow-x-auto border-b border-border bg-surface p-2 lg:h-auto lg:w-[76px] lg:min-h-0 lg:flex-col lg:overflow-visible lg:border-r-0 lg:border-b-0"
       >
         {TABS.map(({ id, label, Icon }) => (
           <TabsTrigger
             key={id}
             value={id}
             aria-label={label}
-            className="group-data-vertical/tabs:justify-center min-h-11 min-w-14 flex-col gap-1 px-1 py-1.5 text-[11px] leading-tight data-active:bg-accent-soft data-active:text-accent-strong data-active:shadow-none lg:min-h-14 lg:w-full"
+            className="group-data-vertical/tabs:justify-center min-h-11 min-w-[68px] flex-col gap-1 px-1 py-2 text-center text-[11px] leading-[1.1] break-words data-active:bg-accent-soft data-active:text-accent-strong data-active:shadow-none lg:min-h-14 lg:w-full"
           >
             <Icon aria-hidden="true" />
-            <span className="max-w-full truncate">{label}</span>
+            <span className="max-w-full">{label}</span>
           </TabsTrigger>
         ))}
       </TabsList>

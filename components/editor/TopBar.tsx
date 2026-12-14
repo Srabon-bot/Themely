@@ -104,6 +104,7 @@ export function TopBar({
         <div
           role="status"
           aria-live="polite"
+          aria-label="Save status"
           className="flex min-w-36 items-center justify-end"
         >
           {storageError ? (
