@@ -1,12 +1,11 @@
 "use client";
 
-import type { Dispatch } from "react";
+import { useState, type Dispatch, type KeyboardEvent } from "react";
 import { useTheme } from "@/components/editor/ThemeProvider";
 import type { ThemeAction } from "@/lib/theme/reducer";
 import { Button } from "@/components/ui/button";
 import {
   DndContext,
-  KeyboardSensor,
   PointerSensor,
   closestCenter,
   useSensor,
@@ -16,7 +15,6 @@ import {
 import {
   SortableContext,
   arrayMove,
-  sortableKeyboardCoordinates,
   useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
@@ -35,13 +33,17 @@ function SortableRow({
   enabled,
   isFirst,
   isLast,
+  lifted,
   onMove,
+  onToggleLift,
 }: {
   id: MovableSectionId;
   enabled: boolean;
   isFirst: boolean;
   isLast: boolean;
+  lifted: boolean;
   onMove: (direction: 1 | -1) => void;
+  onToggleLift: () => void;
 }) {
   const {
     attributes,
@@ -53,6 +55,23 @@ function SortableRow({
   } = useSortable({ id });
   const label = SECTION_LABELS[id];
 
+  // Keyboard reorder on the grip (Lift / arrows / drop pattern).
+  // dnd-kit's KeyboardSensor does not bind to handle-only
+  // activators, so arrows commit moves directly while lifted;
+  // up/down buttons remain the plain guaranteed path.
+  function handleGripKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      onToggleLift();
+    } else if (lifted && event.key === "ArrowDown") {
+      event.preventDefault();
+      onMove(1);
+    } else if (lifted && event.key === "ArrowUp") {
+      event.preventDefault();
+      onMove(-1);
+    }
+  }
+
   return (
     <div
       ref={setNodeRef}
@@ -63,13 +82,16 @@ function SortableRow({
       className={cn(
         "flex items-center gap-1.5 rounded-control border border-border bg-surface px-2 py-1.5",
         isDragging && "z-10 bg-surface-subtle shadow-panel",
+        lifted && "ring-2 ring-accent ring-inset",
       )}
     >
       <button
         type="button"
         {...attributes}
         {...listeners}
+        aria-pressed={lifted}
         aria-label={`Drag to reorder ${label}`}
+        onKeyDown={handleGripKeyDown}
         className="flex size-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-control text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:cursor-grabbing"
       >
         <GripVertical aria-hidden="true" className="size-4" />
@@ -115,16 +137,17 @@ function commitReorder(dispatch: DispatchTheme, order: MovableSectionId[]) {
 
 /**
  * Movable-section order (ADR-010): hero/featured only — header,
- * announcement and footer are fixed frame. Drag with mouse/touch/
- * keyboard (dnd-kit sensors) or the up/down buttons (WCAG 2.5.7).
+ * announcement and footer are fixed frame. Drag with mouse/touch
+ * (dnd-kit PointerSensor), reorder from the grip with Space +
+ * arrow keys, or use the up/down buttons (WCAG 2.5.7).
  */
 export function SectionOrderList() {
   const { config, dispatchTheme } = useTheme();
   const order = config.sectionOrder;
+  const [liftedId, setLiftedId] = useState<MovableSectionId | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
   function commit(next: MovableSectionId[]) {
@@ -169,11 +192,20 @@ export function SectionOrderList() {
               enabled={enabled(id)}
               isFirst={index === 0}
               isLast={index === order.length - 1}
+              lifted={liftedId === id}
               onMove={(direction) => move(id, direction)}
+              onToggleLift={() =>
+                setLiftedId((prev) => (prev === id ? null : id))
+              }
             />
           ))}
         </div>
       </SortableContext>
+      <p role="status" className="sr-only">
+        {liftedId
+          ? `${SECTION_LABELS[liftedId]} lifted. Use the arrow keys to move it, Space to drop.`
+          : ""}
+      </p>
     </DndContext>
   );
 }
