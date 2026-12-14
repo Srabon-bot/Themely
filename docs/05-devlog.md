@@ -295,6 +295,21 @@ this becomes the spine of `06-interview-notes.md` and the README
 - Next: candidate submits the Google Form with repo + live links
   (deadline 16 Dec 23:59; target afternoon of 16th).
 
+## 2026-12-14 — README trimmed to brief essentials + fresh screenshots
+
+- Changed: per the assessment's deliverables wording (setup
+  instructions + brief architecture/state explanation), rewrote
+  README from 139 → 85 lines: dedicated Screenshots section
+  (3 fresh captures on the final build: desktop, mobile frame,
+  tablet frame), compact Features/Quick-start, condensed
+  Architecture paragraphs (state/persistence/forms/theming/
+  devices/images each tightened), shortened Design/FDE/QA
+  sections with run11 numbers. Removed stale
+  color-popover/discard-dialog screenshot files (pre-rebrand).
+- Verified: heading levels have no skips; all image/link paths
+  resolve; "interview" mentions 0 (file untracked earlier).
+- Next: candidate submits the Google Form (16 Dec afternoon).
+
 ## 2026-12-14 — Branch feat/style-presets-v2: five-vibe presets (approval pending)
 
 - Changed: installed Taste Skill + Impeccable globally for

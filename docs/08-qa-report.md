@@ -22,8 +22,7 @@ broken-image steps; no page errors, no favicon 404.
 
 Selected evidence screenshots are committed in
 [`docs/screenshots/`](./screenshots/) (desktop-loaded,
-color-popover, device-mobile, device-tablet, discard-dialog,
-editor-mobile). Full step screenshots/videos/traces live in
+device-mobile, device-tablet), recaptured on the final build. Full step screenshots/videos/traces live in
 `/tmp/opencode/qa/output/run4/` (28 PNGs) during the session.
 
 ## Findings (all fixed unless marked accepted)
