@@ -40,6 +40,26 @@ export interface SocialLink {
   url: string;
 }
 
+/**
+ * Structural style dimensions a preset controls beyond colors/font
+ * (ADR-019): paper ground, corner radii, image ratio, heading
+ * treatment, hero/header layouts, footer tone, spacing density.
+ * Stored resolved values (CSS strings) so preview components just
+ * consume variables; schema-defaulted for pre-v2 drafts.
+ */
+export interface PresetStyle {
+  paper: string;
+  buttonRadius: string;
+  cardRadius: string;
+  cardImageRatio: "4/3" | "1/1" | "4/5";
+  headingCase: "none" | "uppercase";
+  headingTracking: string;
+  heroLayout: "split" | "stacked" | "centered" | "flipped";
+  headerLayout: "split" | "centered";
+  footerTone: "dark" | "primary" | "light";
+  density: "airy" | "normal" | "dense";
+}
+
 export interface ThemeConfig {
   storeName: string;
   colors: {
@@ -47,6 +67,7 @@ export interface ThemeConfig {
     secondary: string;
   };
   fontId: StoreFontId;
+  style: PresetStyle;
   announcement: {
     enabled: boolean;
     text: string;
@@ -102,9 +123,15 @@ export interface StoreFont {
 }
 
 export interface ThemePreset {
-  id: "editorial" | "minimal" | "bold" | "soft-pastel";
+  id:
+    | "heritage-loom"
+    | "monochrome-gallery"
+    | "street-bold"
+    | "blush-soft"
+    | "midnight-jewel";
   label: string;
   primary: string;
   secondary: string;
   fontId: StoreFontId;
+  style: PresetStyle;
 }

@@ -176,8 +176,8 @@ describe("history + coalescing", () => {
 describe("config/replace + reorder", () => {
   it("preset replace is undoable (push)", () => {
     let s = setup();
-    const bold = THEME_PRESETS.find((p) => p.id === "bold");
-    if (!bold) throw new Error("bold preset missing");
+    const bold = THEME_PRESETS.find((p) => p.id === "street-bold");
+    if (!bold) throw new Error("street-bold preset missing");
     const applied = applyPreset(s.present, bold);
     s = themeHistoryReducer(s, { type: "config/replace", config: applied, history: "push" });
     expect(s.present.colors.primary).toBe(bold.primary);

@@ -64,6 +64,35 @@ export const storeFontIdSchema = z.enum([
 
 export const movableSectionSchema = z.enum(["hero", "featured"]);
 
+export const radiusSchema = z.string().regex(/^\d+px$/, "Expected a px radius");
+
+export const themeStyleSchema = z.object({
+  paper: hexColorSchema,
+  buttonRadius: radiusSchema,
+  cardRadius: radiusSchema,
+  cardImageRatio: z.enum(["4/3", "1/1", "4/5"]),
+  headingCase: z.enum(["none", "uppercase"]),
+  headingTracking: z.string().max(8),
+  heroLayout: z.enum(["split", "stacked", "centered", "flipped"]),
+  headerLayout: z.enum(["split", "centered"]),
+  footerTone: z.enum(["dark", "primary", "light"]),
+  density: z.enum(["airy", "normal", "dense"]),
+});
+
+/** Heritage Loom style — fills in when a pre-v2 draft has no style. */
+export const DEFAULT_THEME_STYLE = {
+  paper: "#fffbf0",
+  buttonRadius: "10px",
+  cardRadius: "4px",
+  cardImageRatio: "4/3",
+  headingCase: "none",
+  headingTracking: "-0.01em",
+  heroLayout: "split",
+  headerLayout: "split",
+  footerTone: "primary",
+  density: "normal",
+} as const;
+
 export const themeConfigSchema = z.object({
   storeName: z.string().max(60),
   colors: z.object({
@@ -71,6 +100,7 @@ export const themeConfigSchema = z.object({
     secondary: hexColorSchema,
   }),
   fontId: storeFontIdSchema,
+  style: themeStyleSchema.default({ ...DEFAULT_THEME_STYLE }),
   announcement: z.object({
     enabled: z.boolean(),
     text: z.string().max(140),

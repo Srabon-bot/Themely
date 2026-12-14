@@ -44,40 +44,113 @@ export function getStoreFont(id: ThemeConfig["fontId"]): StoreFont {
   return STORE_FONTS.find((font) => font.id === id) ?? fallback;
 }
 
+/**
+ * Five vibes, not five recolors (docs/07 v2 briefs, ADR-019):
+ * each changes palette, paper, type voice, shapes, image ratio,
+ * hero/header layouts, footer tone, and density together.
+ * Contrast pairs are locked by presets.test.ts (AA on both).
+ */
 export const THEME_PRESETS: ThemePreset[] = [
   {
-    id: "editorial",
-    label: "Editorial",
-    primary: "#1e4d3b",
-    secondary: "#c08a3e",
+    id: "heritage-loom",
+    label: "Heritage Loom",
+    primary: "#7e1d3a",
+    secondary: "#c9a227",
     fontId: "editorial-serif",
+    style: {
+      paper: "#fffbf0",
+      buttonRadius: "10px",
+      cardRadius: "4px",
+      cardImageRatio: "4/3",
+      headingCase: "none",
+      headingTracking: "-0.01em",
+      heroLayout: "split",
+      headerLayout: "split",
+      footerTone: "primary",
+      density: "normal",
+    },
   },
   {
-    id: "minimal",
-    label: "Minimal",
+    id: "monochrome-gallery",
+    label: "Monochrome Gallery",
     primary: "#111827",
     secondary: "#e5e7eb",
     fontId: "minimal-sans",
+    style: {
+      paper: "#ffffff",
+      buttonRadius: "2px",
+      cardRadius: "0px",
+      cardImageRatio: "1/1",
+      headingCase: "none",
+      headingTracking: "-0.02em",
+      heroLayout: "centered",
+      headerLayout: "centered",
+      footerTone: "light",
+      density: "airy",
+    },
   },
   {
-    id: "bold",
-    label: "Bold",
+    id: "street-bold",
+    label: "Street Bold",
     primary: "#c2410c",
-    secondary: "#fbe3c5",
+    secondary: "#facc15",
     fontId: "modern-geometric",
+    style: {
+      paper: "#fff6e5",
+      buttonRadius: "999px",
+      cardRadius: "18px",
+      cardImageRatio: "1/1",
+      headingCase: "uppercase",
+      headingTracking: "-0.01em",
+      heroLayout: "stacked",
+      headerLayout: "split",
+      footerTone: "dark",
+      density: "dense",
+    },
   },
   {
-    id: "soft-pastel",
-    label: "Soft pastel",
-    primary: "#6d5ca8",
-    secondary: "#f6e7ef",
+    id: "blush-soft",
+    label: "Blush Soft",
+    primary: "#9d4e6b",
+    secondary: "#f9e8ee",
     fontId: "soft-rounded",
+    style: {
+      paper: "#fff9fb",
+      buttonRadius: "999px",
+      cardRadius: "24px",
+      cardImageRatio: "4/5",
+      headingCase: "none",
+      headingTracking: "-0.01em",
+      heroLayout: "centered",
+      headerLayout: "split",
+      footerTone: "light",
+      density: "airy",
+    },
+  },
+  {
+    id: "midnight-jewel",
+    label: "Midnight Jewel",
+    primary: "#1e3a5f",
+    secondary: "#d4af37",
+    fontId: "minimal-sans",
+    style: {
+      paper: "#f4f6fb",
+      buttonRadius: "6px",
+      cardRadius: "8px",
+      cardImageRatio: "4/5",
+      headingCase: "uppercase",
+      headingTracking: "0.06em",
+      heroLayout: "flipped",
+      headerLayout: "centered",
+      footerTone: "primary",
+      density: "normal",
+    },
   },
 ];
 
 /** Fresh deep copy each call so callers can mutate safely. */
 export function createDefaultThemeConfig(): ThemeConfig {
-  // Non-empty literal above; [0] is the Editorial preset by design.
+  // Non-empty literal above; [0] is the Heritage Loom preset by design.
   const editorial: ThemePreset = THEME_PRESETS[0]!;
   return {
     storeName: "Aranya Handloom",
@@ -86,6 +159,7 @@ export function createDefaultThemeConfig(): ThemeConfig {
       secondary: editorial.secondary,
     },
     fontId: editorial.fontId,
+    style: { ...editorial.style },
     announcement: {
       enabled: true,
       text: "Free delivery over ৳2,000 · Handloom festival week",
@@ -133,7 +207,7 @@ export function createDefaultThemeConfig(): ThemeConfig {
   };
 }
 
-/** Apply a preset's colors + font to a config (content preserved). */
+/** Apply a preset's colors + font + style to a config (content preserved). */
 export function applyPreset(
   config: ThemeConfig,
   preset: ThemePreset,
@@ -142,5 +216,6 @@ export function applyPreset(
     ...config,
     colors: { primary: preset.primary, secondary: preset.secondary },
     fontId: preset.fontId,
+    style: { ...preset.style },
   };
 }
