@@ -23,6 +23,11 @@ export type FieldDef =
       field: string;
       placeholder?: string;
     })
+  | (BaseFieldDef & {
+      kind: "url";
+      field: string;
+      placeholder?: string;
+    })
   | (BaseFieldDef & { kind: "color"; field: string })
   | (BaseFieldDef & { kind: "toggle"; field: string })
   | (BaseFieldDef & {

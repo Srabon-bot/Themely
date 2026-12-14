@@ -171,6 +171,11 @@ this becomes the spine of `06-interview-notes.md` and the README
 - Verified: typecheck/lint/33 tests/build pass; HTTP smoke test
   shows announcement, hero CTA, product, and copyright in SSR;
   built CSS contains `container-type:inline-size`.
+- Follow-up fix (same gate): URL/store-name typing — local-draft
+  UrlField/ListField/ImageField URL inputs commit only safe URLs
+  (intermediate typing no longer rejected), and storeName schema
+  dropped its per-keystroke trim (multi-word names now type
+  correctly; regression test added, 34 tests total).
 - Next: STOP for Slice 5 verification, then Slice 6 (device-mode
   animation polish/reduced-motion check) and Slice 7 bonuses in
   plan order (shortcuts, drag reorder, export/import).

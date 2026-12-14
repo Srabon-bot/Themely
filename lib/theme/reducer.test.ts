@@ -33,6 +33,13 @@ describe("field/set", () => {
     expect(s1.past[0]?.storeName).toBe(s0.present.storeName);
   });
 
+  it("preserves spaces while typing a multi-word store name", () => {
+    let s = setup();
+    s = themeHistoryReducer(s, setField({ value: "Rina ", coalesceKey: "storeName", at: 1000 }));
+    s = themeHistoryReducer(s, setField({ value: "Rina Boutique", coalesceKey: "storeName", at: 1200 }));
+    expect(s.present.storeName).toBe("Rina Boutique");
+  });
+
   it("normalizes 3-digit and uppercase hex colors", () => {
     const s0 = setup();
     const s1 = themeHistoryReducer(

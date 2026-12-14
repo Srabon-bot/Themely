@@ -20,6 +20,7 @@ import { SelectField } from "./SelectField";
 import { TextField } from "./TextField";
 import { TextareaField } from "./TextareaField";
 import { ToggleField } from "./ToggleField";
+import { UrlField } from "./UrlField";
 
 /**
  * Renders one FieldDef through the matching field component and
@@ -45,6 +46,16 @@ export function DynamicField({ def }: { def: FieldDef }) {
     case "textarea":
       return (
         <TextareaField
+          label={def.label}
+          help={def.help}
+          placeholder={def.placeholder}
+          value={typeof value === "string" ? value : ""}
+          onCommit={(v) => dispatchField(def.tab, def.field, v, coalesceKey)}
+        />
+      );
+    case "url":
+      return (
+        <UrlField
           label={def.label}
           help={def.help}
           placeholder={def.placeholder}

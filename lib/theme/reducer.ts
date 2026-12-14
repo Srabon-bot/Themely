@@ -91,7 +91,9 @@ function applyFieldSet(
   switch (tab) {
     case "general": {
       if (field === "storeName") {
-        const r = z.string().trim().max(60).safeParse(value);
+        // No trim transform: trimming per keystroke would eat the
+        // space between words while typing. Display trims instead.
+        const r = z.string().max(60).safeParse(value);
         if (!r.success) return config;
         next.storeName = r.data;
       } else if (field === "primaryColor") {

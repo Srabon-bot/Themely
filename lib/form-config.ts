@@ -133,7 +133,7 @@ export const TAB_FORMS: TabFormDef[] = [
             placeholder: "Shop now",
           },
           {
-            kind: "text",
+            kind: "url",
             tab: "hero",
             field: "buttonUrl",
             label: "Button URL",

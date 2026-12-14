@@ -9,6 +9,7 @@ import {
   ImageFileError,
   processImageFile,
 } from "@/lib/theme/image-file";
+import { isSafeUrl } from "@/lib/theme/schema";
 import { cn } from "cn";
 
 export interface ImageFieldProps {
@@ -48,6 +49,15 @@ export function ImageField({
   const [notice, setNotice] = useState<string | null>(null);
   const [imageError, setImageError] = useState(false);
   const [prevSrc, setPrevSrc] = useState<string | null>(null);
+  const [urlDraft, setUrlDraft] = useState(urlValue);
+  const [prevUrlValue, setPrevUrlValue] = useState(urlValue);
+
+  if (urlValue !== prevUrlValue) {
+    setPrevUrlValue(urlValue);
+    setUrlDraft(urlValue);
+  }
+  const urlInvalid = urlDraft.trim() !== "" && !isSafeUrl(urlDraft);
+  const helpId = `${inputId}-help`;
 
   const src = dataUrlValue ?? objectUrl ?? (urlValue || null);
 
@@ -98,13 +108,22 @@ export function ImageField({
         <Input
           id={inputId}
           type="text"
-          value={urlValue}
+          value={urlDraft}
           spellCheck={false}
           autoComplete="off"
           placeholder="https://… or /images/…"
           aria-label={`${label} URL`}
+          aria-invalid={urlInvalid || undefined}
+          aria-describedby={helpId}
           className="font-mono text-[13px]"
-          onChange={(e) => onUrlChange(e.currentTarget.value)}
+          onChange={(e) => {
+            const v = e.currentTarget.value;
+            setUrlDraft(v);
+            if (isSafeUrl(v)) onUrlChange(v);
+          }}
+          onBlur={() => {
+            if (!isSafeUrl(urlDraft)) setUrlDraft(urlValue);
+          }}
         />
         <input
           id={fileId}
@@ -154,11 +173,16 @@ export function ImageField({
       ) : null}
 
       {notice ? (
-        <FieldDescription role="status" className="text-warning-text">
+        <FieldDescription id={helpId} role="status" className="text-warning-text">
           {notice}
         </FieldDescription>
+      ) : urlInvalid ? (
+        <FieldDescription id={helpId} className="text-danger-strong">
+          Use a URL starting with http://, https://, or / — the preview keeps
+          the last valid image.
+        </FieldDescription>
       ) : help ? (
-        <FieldDescription>{help}</FieldDescription>
+        <FieldDescription id={helpId}>{help}</FieldDescription>
       ) : null}
     </Field>
   );
