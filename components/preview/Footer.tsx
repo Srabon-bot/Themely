@@ -27,10 +27,10 @@ export function Footer() {
   return (
     <footer
       data-preview-section="footer"
-      className="bg-[#141414] px-5 pt-10 pb-6 text-[#fafaf9] @md:px-10"
+      className="bg-[#141414] px-5 pt-10 pb-6 text-[#fafaf9] @min-[48rem]:px-10"
       style={{ fontFamily: `var(${font.bodyVar})` }}
     >
-      <div className="grid gap-8 @md:grid-cols-[1.2fr_1fr]">
+      <div className="grid gap-8 @min-[48rem]:grid-cols-[1.2fr_1fr]">
         <div>
           <p
             className="text-xl font-semibold"

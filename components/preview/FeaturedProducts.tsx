@@ -22,13 +22,13 @@ export function FeaturedProducts() {
     <section
       id="featured"
       data-preview-section="featured"
-      className="px-5 py-10 @md:px-10 @md:py-14"
+      className="px-5 py-10 @min-[48rem]:px-10 @min-[48rem]:py-14"
       style={{ fontFamily: `var(${font.bodyVar})` }}
     >
       <div className="flex items-end gap-4">
         <div>
           <h2
-            className="text-[26px] leading-[1.15] font-semibold @md:text-[32px]"
+            className="text-[26px] leading-[1.15] font-semibold @min-[48rem]:text-[32px]"
             style={{
               color: "var(--store-primary)",
               fontFamily: `var(${font.headingVar})`,
@@ -57,7 +57,7 @@ export function FeaturedProducts() {
           </p>
         </div>
       ) : (
-        <ul className="mt-6 grid grid-cols-2 gap-3 @md:grid-cols-3 @md:gap-4 @lg:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-2 gap-3 @min-[48rem]:grid-cols-3 @min-[48rem]:gap-4 @min-[64rem]:grid-cols-4">
           {products.map((product) => (
             <li key={product.id}>
               <ProductCard product={product} fontId={config.fontId} />

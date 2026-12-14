@@ -17,6 +17,10 @@ import { HeroSection } from "./HeroSection";
  * queries, not the editor viewport (ADR-009). Fixed frame order:
  * announcement → header → movable hero/featured → footer
  * (ADR-010); disabled sections are absent from the DOM.
+ * Sections use explicit @min-[48rem]/@min-[64rem] container
+ * variants: Tailwind v4's named container breakpoints (@md/@lg)
+ * are a compact 28rem/32rem scale, not the viewport scale (QA
+ * finding: tablet frame incorrectly got desktop columns).
  */
 const PREVIEW_TABS: Record<string, TabId> = {
   header: "header",

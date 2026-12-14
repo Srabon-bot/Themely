@@ -33,7 +33,7 @@ export function Header() {
       className="sticky top-0 z-10 border-b border-black/5 bg-[#fffbf4]/95 px-5 py-3.5"
       style={{ fontFamily: `var(${font.bodyVar})` }}
     >
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col gap-1 @min-[48rem]:flex-row @min-[48rem]:items-center @min-[48rem]:justify-between @min-[48rem]:gap-4">
         <p className="flex min-w-0 items-center gap-2.5">
           {logoSrc && !logoError ? (
             // eslint-disable-next-line @next/next/no-img-element -- user-supplied logo URL (ADR-013)
@@ -69,7 +69,7 @@ export function Header() {
 
         <nav
           aria-label={`${config.storeName} pages`}
-          className="editor-scroll -mr-1 flex max-w-[55%] items-center gap-5 overflow-x-auto py-1 whitespace-nowrap"
+          className="editor-scroll -mr-1 flex max-w-full items-center gap-5 overflow-x-auto py-1 whitespace-nowrap @min-[48rem]:max-w-[55%]"
         >
           {config.header.navItems.map((item) => (
             <a

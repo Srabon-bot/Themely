@@ -29,21 +29,21 @@ export function HeroSection() {
   return (
     <section
       data-preview-section="hero"
-      className="grid @md:grid-cols-[1.05fr_0.95fr]"
+      className="grid @min-[48rem]:grid-cols-[1.05fr_0.95fr]"
       style={{
         backgroundColor: "var(--store-secondary)",
         color: "var(--store-on-secondary)",
         fontFamily: `var(${font.bodyVar})`,
       }}
     >
-      <div className="order-2 flex flex-col justify-center px-5 py-10 @md:order-1 @md:px-10 @md:py-16">
+      <div className="order-2 flex flex-col justify-center px-5 py-10 @min-[48rem]:order-1 @min-[48rem]:px-10 @min-[48rem]:py-16">
         <h1
-          className="max-w-[16ch] text-[32px] leading-[1.12] font-semibold text-balance @md:text-[44px] @lg:text-[52px]"
+          className="max-w-[16ch] text-[32px] leading-[1.12] font-semibold text-balance @min-[48rem]:text-[44px] @min-[64rem]:text-[52px]"
           style={{ fontFamily: `var(${font.headingVar})` }}
         >
           {config.hero.heading}
         </h1>
-        <p className="mt-4 max-w-[48ch] text-[15px] leading-[1.6] text-pretty @md:text-base">
+        <p className="mt-4 max-w-[48ch] text-[15px] leading-[1.6] text-pretty @min-[48rem]:text-base">
           {config.hero.subheading}
         </p>
         <div className="mt-6">
@@ -62,7 +62,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="relative order-1 h-52 @md:order-2 @md:h-auto @md:min-h-80">
+      <div className="relative order-1 h-52 @min-[48rem]:order-2 @min-[48rem]:h-auto @min-[48rem]:min-h-80">
         {showImage ? (
           // eslint-disable-next-line @next/next/no-img-element -- user-supplied hero URL (ADR-013)
           <img
