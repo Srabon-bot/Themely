@@ -1,0 +1,54 @@
+# 05 — Devlog
+
+Running log. One entry per meaningful slice: date, commit(s),
+what changed, how verified, next. Keep entries factual and short;
+this becomes the spine of `06-interview-notes.md` and the README
+"How I built this".
+
+```text
+## YYYY-MM-DD — <slice title>
+- Commits: <hashes>
+- Changed:
+- Verified:
+- Next:
+```
+
+## 2026-12-14 — Repo bootstrap + prompt revision
+
+- Commits: `70b5b91` first commit (README), `8735cd9` docs(prompts)
+- Changed: initialized Themely on GitHub (`main`), revised the
+  master prompt with the Must-field checklist, draft/saved model,
+  freeze timeline, reordered bonuses, ship checklist.
+  (Prompt/DOCX files themselves are local-only per ADR-001.)
+- Verified: remote public, `main` tracking; prompt field grep.
+- Next: Phase 1 research.
+
+## 2026-12-14 — Phase 1 research (Gate 1 approved)
+
+- Commits: `42e30b2` chore(git) ignore local files,
+  `67d0fe1` docs(research)
+- Changed: `requirements.md` extracted from DOCX (verified:
+  alphanumeric sequence identical, 2,777 chars); `docs/00-research.md`
+  — skills audit (load per phase; no installs needed), library
+  trade-offs and recommendations, environment facts (Node 24, npm;
+  pnpm/bun absent; gh + Vercel authed as Srabon-bot/srabon-bot).
+- Verified: character-identical extraction script; `npm view`
+  version checks; live `gh`/`vercel whoami`.
+- Decisions pending at gate: reorder scope, upload persistence.
+- Next: Phase 2 docs.
+
+## 2026-12-14 — Phase 2 pre-dev docs (Gate 2 pending)
+
+- Commits: see git log for this slice.
+- Changed: `01-requirements.md` (all DOCX items as checkboxes +
+  approved-decision clash check: no clashes found),
+  `02-architecture.md` (types, reducer/history/coalescing, dynamic
+  renderer config, scoped theming + container-query device frame,
+  a11y architecture from the `better-accessibility` skill),
+  `03-decisions.md` (ADR-001…016), `04-plan.md` (≤45m tasks to the
+  freeze timeline), `AGENTS.md`. Upload decision upgraded to
+  hybrid object-URL preview + downscaled data-URL persistence
+  (ADR-011) to satisfy both the preview bonus and browser storage.
+- Verified: every DOCX Must/Bonus item from `requirements.md`
+  appears in `01-requirements.md`; ADRs cross-reference the plan.
+- Next: STOP — Gate 2 approval, then Phase 3 design system.
