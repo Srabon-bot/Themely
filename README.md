@@ -56,7 +56,7 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `npm run dev` | Development server |
 | `npm run build && npm run start` | Production build / serve |
-| `npm test` | Vitest unit tests (38 tests: reducer, history, persistence, color, URLs, shortcuts, image validation) |
+| `npm test` | Vitest unit tests (43 tests: reducer, history, persistence, presets/contrast, color, URLs, shortcuts, image validation) |
 | `npm run typecheck` | `next typegen && tsc --noEmit` (strict) |
 | `npm run lint` | ESLint (Next core-web-vitals + TypeScript) |
 
@@ -102,19 +102,19 @@ Full rationale lives in [`docs/02-architecture.md`](docs/02-architecture.md) and
 
 ## Testing & QA
 
-- **Unit (committed):** `npm test` — 38 Vitest tests for the reducer/history/coalescing, persistence parsing and quota tolerance, color contrast, URL safety, shortcuts, and image validation.
+- **Unit (committed):** `npm test` — 43 Vitest tests for the reducer/history/coalescing, persistence parsing and quota tolerance, preset contrast locks, color contrast, URL safety, shortcuts, and image validation.
 - **Browser QA gate:** before polish, the app was driven like a real user with Playwright (pinned 1.65.1) — full journeys across every tab/field, device frames, uploads, export/import, keyboard/mouse reorder, persistence cycles — plus axe WCAG scans (5 states, 0 violations). It found and fixed 11 issues (4 major), documented with screenshots in [`docs/08-qa-report.md`](docs/08-qa-report.md). The repo commits the resulting [`verify-themely` skill](.opencode/skills/verify-themely/SKILL.md) so any future agent can re-run the same verification; the throwaway harness itself was intentionally kept outside the repo.
 
 ### Final QA results
 
-Final pass on the shipped build (14 Dec 2026, specs re-run after every fix):
+Final pass on the shipped build (14 Dec 2026; branch re-run after Presets v2):
 
-- **Unit:** 38/38 Vitest tests pass (`npm test`).
-- **Browser journeys:** 3/3 Playwright specs pass — full desktop dogfood (every tab/field, presets, popovers, uploads, reorder by mouse/keyboard/buttons, export/import, click-to-edit), persistence cycle, and responsive editor at 390px/768px with no horizontal overflow. 28 step screenshots reviewed.
-- **Accessibility:** axe (WCAG 2.0/2.1 A + AA) — 0 violations across 5 states (initial, color popover, footer, discard dialog, mobile editor).
+- **Unit:** 43/43 Vitest tests pass (`npm test`), including a contrast lock over every preset palette.
+- **Browser journeys:** 4/4 Playwright specs pass — full desktop dogfood (every tab/field, mobile burger menu, popovers, uploads, reorder by mouse/keyboard/buttons, export/import, click-to-edit), persistence cycle, responsive editor at 390px/768px with no horizontal overflow, and a five-preset tour asserting each vibe's paper, radii, heading case, and hero photo. 36 step screenshots captured and reviewed.
+- **Accessibility:** axe (WCAG 2.0/2.1 A + AA) — 0 violations across 10 states (5 editor states + all 5 presets, incl. the dark Midnight Jewel).
 - **Console/network:** no page errors; only failures are the deliberate invalid-image probes.
-- **Lighthouse (live deployment, single run):** Performance **98**, Accessibility **100**, Best Practices **100**, SEO **100** — LCP 1.2s, CLS 0, TBT 130ms.
-- **Defects found & fixed by QA:** 11 total (4 major) — see [`docs/08-qa-report.md`](docs/08-qa-report.md).
+- **Lighthouse (local production build, single run):** Performance **95**, Accessibility **100**, Best Practices **100**, SEO **100** — LCP 0.8s, CLS 0.001, TBT 260ms. (Live main-branch run earlier: 98/100/100/100.)
+- **Defects found & fixed by QA:** 11 on main (4 major) plus preset-gallery contrast and stacked-hero ordering on the branch — see [`docs/08-qa-report.md`](docs/08-qa-report.md).
 
 ## How I built this
 

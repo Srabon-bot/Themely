@@ -81,3 +81,30 @@ history); Save/draft reload cycle; export download parses and
 matches state, import round-trips, invalid import leaves state
 untouched with an error notice; responsive editor 390/768 with
 no horizontal overflow (asserted).
+
+## Branch addendum: preset v2 + Vestia rebrand (run11, 14 Dec 2026)
+
+Full gate re-run on `feat/style-presets-v2` after presets v2.1
+(separated palettes, dark Midnight Jewel, per-preset hero photos,
+burger menu) and the Vestia clothing & accessories rebrand:
+
+- **Specs 4/4 pass** (dogfood incl. burger open/Escape-focus/
+  link-close steps, persistence, responsive, preset tour with
+  computed paper/radius/case/hero-image asserts per preset).
+- **Axe:** 0 violations — 5 dogfood states + 5 preset states.
+  This caught and fixed dark-card gallery text contrast and
+  motivated the `--store-ink` threading for the dark preset.
+- **Console:** no page errors; 3 `ERR_NAME_NOT_RESOLVED` entries
+  from deliberate invalid-image probes/external hosts.
+- **Unit:** 43/43 (preset contrast lock incl. dark pairs,
+  schema migration, social-seed regression).
+- **Lighthouse (local production build, single run):**
+  Performance 95, Accessibility 100, Best Practices 100,
+  SEO 100 — LCP 0.8s, CLS 0.001, TBT 260ms.
+- **Visual:** preset contact sheet reviewed — five presets read
+  as five different shops (maroon/gold split, grayscale centered
+  gallery, acid-lime stacked street, lilac centered blush,
+  dark navy/emerald jewel). Known nit: Blush hero photo's red
+  bags sit slightly off-palette; accepted as fashion content.
+- Mobile top-bar nit from above partially addressed (icon-only
+  device labels <420px; now 3 rows at 390px).

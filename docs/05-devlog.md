@@ -350,5 +350,11 @@ this becomes the spine of `06-interview-notes.md` and the README
   gained a burger menu under 48rem. Verified: unit 43/43,
   harness run10 specs 4/4 (incl. burger flow + preset tour with
   dark-paper/image asserts), axe clean per preset.
+- Full QA re-run on the branch (run11): specs 4/4 (incl. burger
+  flow + preset tour computed asserts), axe 0 violations across
+  dogfood + preset states, console clean except deliberate
+  probes, Lighthouse local 95/100/100/100 (LCP 0.8s, CLS .001).
+  README numbers updated to 43 tests / 4 specs; docs/08 addendum
+  records the branch pass.
 - Next: STOP — candidate approves v2.1 screenshots/preview URL,
   then merge branch → main and re-verify production.
