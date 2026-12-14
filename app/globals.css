@@ -172,6 +172,7 @@
   .editor-scroll {
     scrollbar-width: thin;
     scrollbar-color: var(--color-input-border) transparent;
+    overscroll-behavior: contain;
   }
 
   .editor-scroll::-webkit-scrollbar {

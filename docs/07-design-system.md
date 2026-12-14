@@ -238,8 +238,9 @@ high on desktop rows.
   above, help 12px ink-secondary below, gap 6px. Placeholder is
   never a label. Selects are Radix/native-styled with visible
   chevron; numbers use `tabular-nums` stepping.
-- **Toggles (Switch):** 40×24 track, knob 18px; off = surface +
-  input-border, on = accent + white knob; whole 40px row is the
+- **Toggles (Switch):** 40×24 track, knob 18px; off = surface-subtle +
+  input-border with a bordered/shadowed white knob (white-on-white
+  was invisible — QA-12), on = accent + white knob; whole 40px row is the
   hit target with its label; Space toggles (Radix); disabled 50%.
 - **Color picker:** 40×36 swatch button (native
   `<input type="color">` styled as the swatch, `aria-label` =

@@ -20,7 +20,7 @@ export function ProductCard({
   const [imageError, setImageError] = useState(false);
 
   return (
-    <article className="group/card overflow-hidden rounded-card border border-black/8 bg-white shadow-[0_2px_10px_rgb(10_10_10/0.04)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-panel">
+    <article className="group/card overflow-hidden rounded-card border border-black/8 bg-white shadow-[0_2px_10px_rgb(10_10_10/0.04)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-panel motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="relative aspect-[4/3] overflow-hidden bg-surface-subtle">
         {imageError ? (
           <div

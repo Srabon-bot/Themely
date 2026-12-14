@@ -173,6 +173,7 @@ export function TopBar({
               key={id}
               type="button"
               aria-pressed={device === id}
+              aria-label={label}
               onClick={() => onDeviceChange(id)}
               className={cn(
                 "inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3",
@@ -182,7 +183,7 @@ export function TopBar({
               )}
             >
               <Icon aria-hidden="true" className="size-4" />
-              {label}
+              <span className="hidden min-[420px]:inline">{label}</span>
             </button>
           ))}
         </div>
