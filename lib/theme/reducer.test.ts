@@ -86,6 +86,28 @@ describe("field/set", () => {
     ]);
   });
 
+  it("accepts a new social link with an empty URL but rejects a bare scheme", () => {
+    const s0 = setup();
+    const item = { id: "social-new", platform: "tiktok" as const, url: "" };
+    const s1 = themeHistoryReducer(
+      s0,
+      setField({ tab: "footer", field: "socialLinks", value: [...s0.present.footer.socialLinks, item] }),
+    );
+    expect(s1.present.footer.socialLinks).toHaveLength(3);
+    // Regression: seeding a new link with url "https://" failed the
+    // safe-URL schema (no host) and silently rejected the whole add.
+    expect(
+      themeHistoryReducer(
+        s0,
+        setField({
+          tab: "footer",
+          field: "socialLinks",
+          value: [...s0.present.footer.socialLinks, { ...item, url: "https://" }],
+        }),
+      ),
+    ).toBe(s0);
+  });
+
   it("rejects out-of-range product counts", () => {
     const s0 = setup();
     expect(

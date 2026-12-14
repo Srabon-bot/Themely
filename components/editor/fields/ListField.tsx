@@ -202,7 +202,7 @@ export function ListField({ variant, items, onChange }: ListFieldProps) {
     } else if (socialLinks) {
       onChange([
         ...socialLinks,
-        { id: createId("social"), platform: "facebook", url: "https://" },
+        { id: createId("social"), platform: "facebook", url: "" },
       ]);
     }
   }
