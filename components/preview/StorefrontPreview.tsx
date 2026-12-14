@@ -59,14 +59,16 @@ export function StorefrontPreview() {
     "--store-card-radius": config.style.cardRadius,
     "--store-heading-case": config.style.headingCase,
     "--store-heading-tracking": config.style.headingTracking,
+    "--store-ink": config.style.ink,
     backgroundColor: "var(--store-bg)",
+    color: "var(--store-ink)",
   } as CSSProperties;
 
   return (
     <div
       style={vars}
       onClick={handlePreviewClick}
-      className="editor-scroll h-full overflow-y-auto text-[#141414] [container-type:inline-size]"
+      className="editor-scroll h-full overflow-y-auto [container-type:inline-size]"
     >
       {config.announcement.enabled ? <AnnouncementBar /> : null}
       <Header />

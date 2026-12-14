@@ -37,9 +37,11 @@ export function HeroSection() {
 
   const copyOrder = isCentered
     ? "order-1"
-    : isFlipped
-      ? "order-2 @min-[48rem]:order-2"
-      : "order-2 @min-[48rem]:order-1";
+    : isStacked
+      ? "order-2"
+      : isFlipped
+        ? "order-2 @min-[48rem]:order-2"
+        : "order-2 @min-[48rem]:order-1";
   const imageOrder = isCentered
     ? "order-2"
     : isFlipped
@@ -114,6 +116,11 @@ export function HeroSection() {
             src={imageSrc}
             alt=""
             onError={() => setImageError(true)}
+            style={
+              config.style.heroImageTreatment === "grayscale"
+                ? { filter: "grayscale(1) contrast(1.06)" }
+                : undefined
+            }
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (

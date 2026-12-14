@@ -29,7 +29,7 @@ export function ProductCard({
 
   return (
     <article
-      style={{ borderRadius: "var(--store-card-radius)" }}
+      style={{ borderRadius: "var(--store-card-radius)", color: "#141414" }}
       className="group/card overflow-hidden border border-black/8 bg-white shadow-[0_2px_10px_rgb(10_10_10/0.04)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-panel motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className={`relative overflow-hidden bg-surface-subtle ${RATIO_CLASS[imageRatio]}`}>
@@ -72,7 +72,12 @@ export function ProductCard({
         ) : null}
       </div>
       <div className="p-3.5">
-        <p className="text-xs text-[#141414]/55">{product.category}</p>
+        <p
+          className="text-xs"
+          style={{ color: "color-mix(in srgb, currentColor 62%, transparent)" }}
+        >
+          {product.category}
+        </p>
         <h3 className="mt-1 line-clamp-2 min-h-10 text-sm leading-snug font-medium">
           {product.name}
         </h3>
@@ -84,7 +89,10 @@ export function ProductCard({
             {formatBdt(product.price)}
           </span>
           {product.compareAtPrice ? (
-            <span className="text-xs text-[#141414]/50 tabular-nums line-through">
+            <span
+              className="text-xs tabular-nums line-through"
+              style={{ color: "color-mix(in srgb, currentColor 55%, transparent)" }}
+            >
               {formatBdt(product.compareAtPrice)}
             </span>
           ) : null}

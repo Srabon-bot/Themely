@@ -60,13 +60,20 @@ export function FeaturedProducts() {
       </div>
 
       {products.length === 0 ? (
-        <div className="mt-6 flex flex-col items-center rounded-card border border-dashed border-black/15 px-6 py-10 text-center">
+        <div
+          className="mt-6 flex flex-col items-center rounded-card border border-dashed px-6 py-10 text-center"
+          style={{ borderColor: "color-mix(in srgb, currentColor 22%, transparent)" }}
+        >
           <PackageOpen
             aria-hidden="true"
-            className="size-8 text-[#141414]/40"
+            style={{ color: "color-mix(in srgb, currentColor 45%, transparent)" }}
+            className="size-8"
           />
           <p className="mt-3 text-sm font-medium">No products to show yet</p>
-          <p className="mt-1 max-w-[36ch] text-[13px] leading-relaxed text-[#141414]/60">
+          <p
+            className="mt-1 max-w-[36ch] text-[13px] leading-relaxed"
+            style={{ color: "color-mix(in srgb, currentColor 65%, transparent)" }}
+          >
             Nothing is selected, or the display count is zero. Pick products
             in the Featured Products settings.
           </p>

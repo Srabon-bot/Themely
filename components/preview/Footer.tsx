@@ -30,7 +30,7 @@ export function Footer() {
     ...(tone === "primary"
       ? { backgroundColor: "var(--store-primary)", color: "var(--store-on-primary)" }
       : tone === "light"
-        ? { backgroundColor: "var(--store-bg)", color: "#141414" }
+        ? { backgroundColor: "var(--store-bg)", color: "var(--store-ink)" }
         : { backgroundColor: "#141414", color: "#fafaf9" }),
   };
   const muted = (pct: number): CSSProperties => ({
