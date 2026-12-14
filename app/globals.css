@@ -105,8 +105,27 @@
     color: var(--color-ink);
   }
 
+  /* Alert dialog enter: fade + slight scale from nothing-exists (never scale(0)) */
+  [data-slot="alert-dialog-content"] {
+    transition:
+      opacity 220ms var(--ease-out),
+      transform 220ms var(--ease-out);
+  }
+
+  @starting-style {
+    [data-slot="alert-dialog-overlay"] {
+      opacity: 0;
+    }
+
+    [data-slot="alert-dialog-content"] {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.97);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .device-frame {
+    .device-frame,
+    [data-slot="alert-dialog-content"] {
       transition: none !important;
     }
   }
