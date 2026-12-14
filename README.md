@@ -105,7 +105,7 @@ Full rationale lives in [`docs/02-architecture.md`](docs/02-architecture.md) and
 
 ## How I built this
 
-I built Themely with an AI coding agent (OpenCode, Muse Ember) as a pair programmer, working in gated phases — research → pre-dev docs/ADRs → design system → small verified build slices → a dedicated QA gate — with screenshots and a browser check at every gate. The agent wrote most of the code and docs; I set the architecture constraints (hooks-based reducer state, draft/saved persistence model, config-driven forms, scoped theming), reviewed every slice, and directed the fixes the QA pass surfaced (toggle state styling, container-breakpoint scale, draft-flush race, dead social-add). Architecture decisions and trade-offs are recorded as ADRs in `docs/03-decisions.md` and expanded in `docs/06-interview-notes.md` — I can walk through any of them.
+I built Themely with an AI coding agent (OpenCode, Muse Ember) as a pair programmer, working in gated phases — research → pre-dev docs/ADRs → design system → small verified build slices → a dedicated QA gate — with screenshots and a browser check at every gate. The agent wrote most of the code and docs; I set the architecture constraints (hooks-based reducer state, draft/saved persistence model, config-driven forms, scoped theming), reviewed every slice, and directed the fixes the QA pass surfaced (toggle state styling, container-breakpoint scale, draft-flush race, dead social-add). Architecture decisions and trade-offs are recorded as ADRs in `docs/03-decisions.md` — I can walk through any of them.
 
 ## Scope & limitations
 
