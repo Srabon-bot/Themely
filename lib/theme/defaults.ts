@@ -105,7 +105,7 @@ export function createDefaultThemeConfig(): ThemeConfig {
       subheading:
         "Jamdani and khadi from Narayanganj looms, in small batches — fair to weavers, made to last.",
       backgroundImageUrl:
-        "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=1600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1600&auto=format&fit=crop",
       buttonText: "Shop the weave",
       buttonUrl: "#featured",
     },

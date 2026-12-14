@@ -59,7 +59,7 @@ export function SettingsPanel() {
             key={id}
             value={id}
             aria-label={label}
-            className="group-data-vertical/tabs:justify-center min-h-11 min-w-[68px] flex-col gap-1 px-1 py-2 text-center text-[11px] leading-[1.1] break-words data-active:bg-accent-soft data-active:text-accent-strong data-active:shadow-none lg:min-h-14 lg:w-full"
+            className="group-data-vertical/tabs:justify-center min-h-11 min-w-[68px] flex-col gap-1 whitespace-normal px-1 py-2 text-center text-[11px] leading-[1.1] break-words data-active:bg-accent-soft data-active:text-accent-strong data-active:shadow-none lg:min-h-14 lg:w-full"
           >
             <Icon aria-hidden="true" />
             <span className="max-w-full">{label}</span>
