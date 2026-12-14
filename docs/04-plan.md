@@ -28,14 +28,14 @@ dynamic renderer, device transitions.
 Load skills: `frontend-design`, `emil-design-eng`,
 `better-colors`, `better-typography`.
 
-- [ ] Derive editor + store palettes, verify contrast pairs (≤45m)
-- [ ] `docs/07-design-system.md`: type scale, spacing, radius,
+- [x] Derive editor + store palettes, verify contrast pairs (≤45m)
+- [x] `docs/07-design-system.md`: type scale, spacing, radius,
       shadows, motion, layout widths (380px panel, 768/390 frames),
       component states (≤45m)
-- [ ] Tailwind v4 `@theme` tokens + base styles in `globals.css` (≤45m)
-- [ ] `next/font` setup: editor fonts + 4 store pairings (≤30m)
-- [ ] Design block appended to `AGENTS.md` (≤15m)
-- [ ] Optional `/styleguide` throwaway page (≤45m, first cut)
+- [x] Tailwind v4 `@theme` tokens + base styles in `globals.css` (≤45m)
+- [x] `next/font` setup: editor fonts + 4 store pairings (≤30m)
+- [x] Design block appended to `AGENTS.md` (≤15m)
+- [x] Optional `/styleguide` throwaway page (≤45m, first cut)
 - [ ] **Gate 3:** user approves design system → Phase 4
 
 ## Milestone 3 — Scaffold + state (14–15 Dec)

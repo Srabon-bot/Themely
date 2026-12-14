@@ -68,5 +68,8 @@ this becomes the spine of `06-interview-notes.md` and the README
   `AGENTS.md`. Loaded skills: frontend-design, emil-design-eng,
   better-colors, better-typography.
 - Verified: contrast computed by script (14 Dec 2026); scaffold
-  typecheck/lint/build pass.
+  typecheck/lint/build pass. Styleguide at `/styleguide` (tokens,
+  type scale, controls, sample store card) — throwaway, removed
+  before shipping. Typecheck/lint/build pass after tokens, fonts,
+  and styleguide commits.
 - Next: STOP — Gate 3 approval, then Phase 4 Slice 2 (state).
