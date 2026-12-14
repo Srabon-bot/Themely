@@ -77,12 +77,12 @@ describe("field/set", () => {
       setField({
         tab: "featured",
         field: "selectedProductIds",
-        value: ["khadi-stole", "nope", "khadi-stole", "sylhet-green-tea"],
+        value: ["essential-crew-tees", "nope", "essential-crew-tees", "round-sunglasses"],
       }),
     );
     expect(s1.present.featured.selectedProductIds).toEqual([
-      "khadi-stole",
-      "sylhet-green-tea",
+      "essential-crew-tees",
+      "round-sunglasses",
     ]);
   });
 
@@ -181,7 +181,7 @@ describe("config/replace + reorder", () => {
     const applied = applyPreset(s.present, bold);
     s = themeHistoryReducer(s, { type: "config/replace", config: applied, history: "push" });
     expect(s.present.colors.primary).toBe(bold.primary);
-    expect(s.present.storeName).toBe("Aranya Handloom");
+    expect(s.present.storeName).toBe("Vestia");
     s = themeHistoryReducer(s, { type: "history/undo" });
     expect(s.present.colors.primary).not.toBe(bold.primary);
   });

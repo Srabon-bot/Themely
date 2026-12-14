@@ -127,7 +127,7 @@ export const THEME_PRESETS: ThemePreset[] = [
     secondary: "#f3eaf7",
     fontId: "soft-rounded",
     heroImageUrl:
-      "https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1600&auto=format&fit=crop",
     style: {
       paper: "#fbf8ff",
       ink: "#141414",
@@ -173,7 +173,7 @@ export function createDefaultThemeConfig(): ThemeConfig {
   // Non-empty literal above; [0] is the Heritage Loom preset by design.
   const editorial: ThemePreset = THEME_PRESETS[0]!;
   return {
-    storeName: "Aranya Handloom",
+    storeName: "Vestia",
     colors: {
       primary: editorial.primary,
       secondary: editorial.secondary,
@@ -182,7 +182,7 @@ export function createDefaultThemeConfig(): ThemeConfig {
     style: { ...editorial.style },
     announcement: {
       enabled: true,
-      text: "Free delivery over ৳2,000 · Handloom festival week",
+      text: "Free delivery over ৳2,000 · New season drop",
     },
     header: {
       logoUrl: "",
@@ -195,32 +195,32 @@ export function createDefaultThemeConfig(): ThemeConfig {
     },
     hero: {
       enabled: true,
-      heading: "Woven stories, dyed by hand",
+      heading: "The new uniform for every day",
       subheading:
-        "Jamdani and khadi from Narayanganj looms, in small batches — fair to weavers, made to last.",
+        "Versatile clothing and accessories in breathable fabrics — designed in Dhaka to mix, match, and last beyond one season.",
       backgroundImageUrl: editorial.heroImageUrl,
-      buttonText: "Shop the weave",
+      buttonText: "Shop new arrivals",
       buttonUrl: "#featured",
     },
     featured: {
       enabled: true,
-      heading: "This week's loom picks",
+      heading: "New season picks",
       productCount: 4,
       selectedProductIds: [
-        "jamdani-three-piece",
-        "khadi-stole",
-        "sylhet-green-tea",
-        "nakshikantha-throw",
+        "essential-crew-tees",
+        "tailored-straight-jeans",
+        "summer-floral-dress",
+        "canvas-backpack",
       ],
     },
     footer: {
       description:
-        "Aranya Handloom works directly with weaver families in Narayanganj and Sylhet tea gardens.",
+        "Vestia makes everyday clothing and accessories in small batches — honest fabrics, fair prices, and free exchanges within 7 days.",
       socialLinks: [
         { id: "social-facebook", platform: "facebook", url: "https://facebook.com" },
         { id: "social-instagram", platform: "instagram", url: "https://instagram.com" },
       ],
-      copyrightText: "© 2026 Aranya Handloom. All rights reserved.",
+      copyrightText: "© 2026 Vestia. All rights reserved.",
     },
     sectionOrder: ["hero", "featured"],
   };

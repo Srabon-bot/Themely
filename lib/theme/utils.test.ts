@@ -35,8 +35,8 @@ describe("isSafeUrl", () => {
 
 describe("products + money", () => {
   it("resolves selected ids in order, skipping stale ones", () => {
-    const resolved = resolveSelectedProducts(["khadi-stole", "gone", "sylhet-green-tea"]);
-    expect(resolved.map((p) => p.id)).toEqual(["khadi-stole", "sylhet-green-tea"]);
+    const resolved = resolveSelectedProducts(["essential-crew-tees", "gone", "round-sunglasses"]);
+    expect(resolved.map((p) => p.id)).toEqual(["essential-crew-tees", "round-sunglasses"]);
   });
   it("formats BDT with lakh grouping", () => {
     expect(formatBdt(950)).toBe("৳950");

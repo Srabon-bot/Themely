@@ -33,7 +33,7 @@ export const TAB_FORMS: TabFormDef[] = [
             tab: "general",
             field: "storeName",
             label: "Store name",
-            placeholder: "e.g. Aranya Handloom",
+            placeholder: "e.g. Vestia",
           },
           { kind: "fontSelect", tab: "general", label: "Font selection" },
         ],
