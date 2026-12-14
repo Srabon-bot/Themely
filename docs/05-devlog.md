@@ -271,3 +271,26 @@ this becomes the spine of `06-interview-notes.md` and the README
   crops in both states, unit suite 38/38.
 - Next: final build/public checks + Lighthouse spot-check, push,
   then the candidate submits the Google Form (16 Dec afternoon).
+
+## 2026-12-14 — Final big QA + README restructure (STOP pending)
+
+- Changed: toggle checked-state bug root-caused (Radix emits
+  `data-state`, not `data-checked`; switch + checkbox variants
+  fixed, computed-style verified both states) plus overscroll
+  containment, reduced-motion card hover, icon-only device
+  labels <420px. Re-ran the full QA suite on the final build
+  (run6: specs 3/3, axe 5×0, console clean except deliberate
+  probes). Lighthouse against the live deployment (single run):
+  Performance 98, Accessibility 100, Best Practices 100,
+  SEO 100 (LCP 1.2s, CLS 0). README restructured: dedicated
+  Screenshots section (no stray image rows in Features/Design),
+  copy fixes (neutral palette wording, “real theme editors”),
+  short “Final QA results” subsection with the numbers above,
+  and “How I built this” rewritten as a forward-deployed
+  narrative (field constraints → thin live slice → dogfood loop
+  → evidence). Interview notes untracked per candidate request
+  (kept local, gitignored; README mention removed).
+- Verified: specs 3/3 run6; typecheck/lint/38 tests/build clean;
+  screenshots reviewed (toggle on/off crops, mobile top bar).
+- Next: candidate submits the Google Form with repo + live links
+  (deadline 16 Dec 23:59; target afternoon of 16th).

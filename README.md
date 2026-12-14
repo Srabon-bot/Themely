@@ -11,7 +11,13 @@ instantly in a live storefront preview on the right, in Desktop,
 Tablet, and Mobile frames. There is no backend: everything runs on
 mock data and browser storage, exactly as the brief requires.
 
+## Screenshots
+
 ![Themely editor on desktop](docs/screenshots/desktop-loaded.png)
+
+![Mobile preview frame](docs/screenshots/device-mobile.png) ![Tablet preview frame](docs/screenshots/device-tablet.png)
+
+![Discard confirmation dialog](docs/screenshots/discard-dialog.png) ![Color picker popover](docs/screenshots/color-popover.png)
 
 ## Features
 
@@ -29,15 +35,13 @@ mock data and browser storage, exactly as the brief requires.
 **Bonus challenges (all six implemented)**
 
 - Undo/redo — buttons and Ctrl/Cmd+Z / Shift+Z / Ctrl+Y, with per-field edit coalescing.
-- Drag-and-drop section reordering (hero ↔ featured) with keyboard grip controls and ↑/↓ button alternatives. Header, announcement, and footer are fixed frame, like desktop theme editors.
+- Drag-and-drop section reordering (hero ↔ featured) with keyboard grip controls and ↑/↓ button alternatives. Header, announcement, and footer are fixed frame, like real theme editors.
 - Image upload preview from the local file picker (no upload API) for logo and hero background.
 - Reusable dynamic form renderer — tabs are data (`lib/form-config.ts`), new field = config entry.
 - Smooth device-frame transitions (320ms morph, instant under reduced motion).
 - Confirmation dialog before discarding changes, wired to a Shopify-style Save/Discard model.
 
 Extras beyond the brief: style presets, JSON export/import, click-preview-to-edit, editable announcement text.
-
-![Mobile preview frame](docs/screenshots/device-mobile.png) ![Tablet preview frame](docs/screenshots/device-tablet.png)
 
 ## Quick start
 
@@ -92,20 +96,37 @@ Full rationale lives in [`docs/02-architecture.md`](docs/02-architecture.md) and
 
 ## Design decisions
 
-- Calm light editor in the spirit of modern merchant dashboards: warm-neutral greys (aligned after inspecting qubegrid.com's live system cues), one teal accent, Geist + DM Sans, hairline borders, soft long shadows, no gradients or glass.
+- Calm light editor in the spirit of modern merchant dashboards: neutral greys (aligned after inspecting qubegrid.com's live system cues), one teal accent, Geist + DM Sans, hairline borders, soft long shadows, no gradients or glass.
 - The sample storefront is a separate design — a fictional Bangladeshi handloom & tea brand (“Aranya Handloom”, ৳ pricing) — so the preview reads as a real shop, not a wireframe. Presets: Editorial (default), Minimal, Bold, Soft pastel.
 - Accessibility is architectural, not patched on: Radix primitives for tabs/selects/dialogs/popovers, labelled controls, visible focus rings, keyboard alternatives for every drag, `role="status"` save announcements, reduced-motion support. See [`docs/07-design-system.md`](docs/07-design-system.md).
-
-![Discard confirmation dialog](docs/screenshots/discard-dialog.png) ![Color picker popover](docs/screenshots/color-popover.png)
 
 ## Testing & QA
 
 - **Unit (committed):** `npm test` — 38 Vitest tests for the reducer/history/coalescing, persistence parsing and quota tolerance, color contrast, URL safety, shortcuts, and image validation.
 - **Browser QA gate:** before polish, the app was driven like a real user with Playwright (pinned 1.65.1) — full journeys across every tab/field, device frames, uploads, export/import, keyboard/mouse reorder, persistence cycles — plus axe WCAG scans (5 states, 0 violations). It found and fixed 11 issues (4 major), documented with screenshots in [`docs/08-qa-report.md`](docs/08-qa-report.md). The repo commits the resulting [`verify-themely` skill](.opencode/skills/verify-themely/SKILL.md) so any future agent can re-run the same verification; the throwaway harness itself was intentionally kept outside the repo.
 
+### Final QA results
+
+Final pass on the shipped build (14 Dec 2026, specs re-run after every fix):
+
+- **Unit:** 38/38 Vitest tests pass (`npm test`).
+- **Browser journeys:** 3/3 Playwright specs pass — full desktop dogfood (every tab/field, presets, popovers, uploads, reorder by mouse/keyboard/buttons, export/import, click-to-edit), persistence cycle, and responsive editor at 390px/768px with no horizontal overflow. 28 step screenshots reviewed.
+- **Accessibility:** axe (WCAG 2.0/2.1 A + AA) — 0 violations across 5 states (initial, color popover, footer, discard dialog, mobile editor).
+- **Console/network:** no page errors; only failures are the deliberate invalid-image probes.
+- **Lighthouse (live deployment, single run):** Performance **98**, Accessibility **100**, Best Practices **100**, SEO **100** — LCP 1.2s, CLS 0, TBT 130ms.
+- **Defects found & fixed by QA:** 11 total (4 major) — see [`docs/08-qa-report.md`](docs/08-qa-report.md).
+
 ## How I built this
 
-I built Themely with an AI coding agent (OpenCode, Muse Ember) as a pair programmer, working in gated phases — research → pre-dev docs/ADRs → design system → small verified build slices → a dedicated QA gate — with screenshots and a browser check at every gate. The agent wrote most of the code and docs; I set the architecture constraints (hooks-based reducer state, draft/saved persistence model, config-driven forms, scoped theming), reviewed every slice, and directed the fixes the QA pass surfaced (toggle state styling, container-breakpoint scale, draft-flush race, dead social-add). Architecture decisions and trade-offs are recorded as ADRs in `docs/03-decisions.md` — I can walk through any of them.
+I approached Themely the way a forward-deployed engineer would: embed in the merchant's workflow first, prototype against real constraints, and let evidence — not demos — close each loop.
+
+**Start from the field constraints.** The brief's real problem isn't “make a settings page”; it's a store owner customizing their own live shop, under time pressure, with instant confidence that what they see is what publishes. So before any UI I extracted the requirements into a checklist, researched the stack against this environment, and locked the load-bearing decisions in writing (ADRs in `docs/03-decisions.md`): hooks-based reducer state instead of a store library, a Shopify-style draft/saved persistence model, config-driven forms, and container-query device frames — each with its rejected alternative recorded.
+
+**Ship thin, then iterate in slices.** The shell went live on Vercel before any feature existed, then grew in vertical slices — state core, editor shell, forms, preview sections, device morph, bonuses — each verified in a real browser before the next began. That kept the riskiest unknowns (hydration-safe storage, scoped theming, drag reorder) in front of me while they were still cheap to change.
+
+**Dogfood like the customer, fix at the root.** For the QA gate I generated this repo's own `verify-themely` skill and drove the app as a merchant would: every tab, invalid inputs, broken images, reloads, keyboard-only paths. It surfaced 11 defects the builds never could — a dead “add” button, a draft lost to a debounce race, tablet frames taking desktop layout from the wrong breakpoint scale, toggles whose checked state never rendered. Each was reproduced first, root-caused, fixed, and re-proven (see `docs/08-qa-report.md`).
+
+**AI with handrails.** An AI coding agent (OpenCode, Muse Ember) wrote most of the code and docs inside those gates; I owned the constraints, reviewed every slice, and made the final calls. Nothing ships on “it compiled” — every claim in this repo traces to a commit, a test, or a screenshot, and I can walk through any decision in the ADR log.
 
 ## Scope & limitations
 
