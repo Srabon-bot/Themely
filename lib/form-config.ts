@@ -18,6 +18,14 @@ export const TAB_FORMS: TabFormDef[] = [
         fields: [{ kind: "presets", tab: "general", label: "Presets" }],
       },
       {
+        title: "Section order",
+        description:
+          "Drag to reorder the hero and featured sections. Header and footer stay fixed.",
+        fields: [
+          { kind: "sectionOrder", tab: "general", label: "Section order" },
+        ],
+      },
+      {
         title: "Store identity",
         fields: [
           {
@@ -36,6 +44,12 @@ export const TAB_FORMS: TabFormDef[] = [
         fields: [
           { kind: "color", tab: "general", field: "primaryColor", label: "Primary color" },
           { kind: "color", tab: "general", field: "secondaryColor", label: "Secondary color" },
+        ],
+      },
+      {
+        title: "Theme data",
+        fields: [
+          { kind: "themeData", tab: "general", label: "Export or import theme JSON" },
         ],
       },
     ],
@@ -283,7 +297,10 @@ export function getFieldValue(config: ThemeConfig, def: FieldDef): unknown {
   if (def.kind === "image") {
     return readField(config, { ...def, kind: "text", field: def.urlField });
   }
-  if (def.kind === "presets") {
+  if (def.kind === "sectionOrder") {
+    return config.sectionOrder;
+  }
+  if (def.kind === "presets" || def.kind === "themeData") {
     return null;
   }
   return readField(config, def);

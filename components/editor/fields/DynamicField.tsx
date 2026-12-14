@@ -8,6 +8,8 @@ import type {
   StoreFontId,
 } from "@/lib/theme/types";
 import type { FieldDef } from "@/types/form";
+import { SectionOrderList } from "../SectionOrderList";
+import { ThemeDataControls } from "../ThemeDataControls";
 import { useTheme } from "../ThemeProvider";
 import { ColorField } from "./ColorField";
 import { FontSelectField } from "./FontSelectField";
@@ -115,6 +117,10 @@ export function DynamicField({ def }: { def: FieldDef }) {
       );
     case "presets":
       return <PresetGallery />;
+    case "sectionOrder":
+      return <SectionOrderList />;
+    case "themeData":
+      return <ThemeDataControls />;
     case "image":
       return (
         <ImageField

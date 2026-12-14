@@ -54,7 +54,9 @@ export type FieldDef =
     })
   | (BaseFieldDef & { kind: "productPicker" })
   | (BaseFieldDef & { kind: "fontSelect" })
-  | (BaseFieldDef & { kind: "presets" });
+  | (BaseFieldDef & { kind: "presets" })
+  | (BaseFieldDef & { kind: "sectionOrder" })
+  | (BaseFieldDef & { kind: "themeData" });
 
 export interface FieldGroupDef {
   title: string;

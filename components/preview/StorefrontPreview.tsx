@@ -1,8 +1,9 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 import { useTheme } from "@/components/editor/ThemeProvider";
 import { readableTextColor } from "@/lib/theme/color";
+import type { TabId } from "@/lib/theme/types";
 import { getStoreFont } from "@/lib/theme/defaults";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { FeaturedProducts } from "./FeaturedProducts";
@@ -17,8 +18,27 @@ import { HeroSection } from "./HeroSection";
  * announcement → header → movable hero/featured → footer
  * (ADR-010); disabled sections are absent from the DOM.
  */
+const PREVIEW_TABS: Record<string, TabId> = {
+  header: "header",
+  hero: "hero",
+  featured: "featured",
+  footer: "footer",
+};
+
 export function StorefrontPreview() {
-  const { config } = useTheme();
+  const { config, setActiveTab } = useTheme();
+
+  // Click-preview-to-edit (bonus): clicking a section jumps the
+  // panel to that section's tab. Mouse enhancement only — tabs
+  // remain the keyboard path; preview links stay inert.
+  function handlePreviewClick(event: MouseEvent<HTMLDivElement>) {
+    const section = (event.target as HTMLElement).closest(
+      "[data-preview-section]",
+    );
+    const tab = section?.getAttribute("data-preview-section");
+    const mapped = tab ? PREVIEW_TABS[tab] : undefined;
+    if (mapped) setActiveTab(mapped);
+  }
   const font = getStoreFont(config.fontId);
   const onPrimary = readableTextColor(config.colors.primary);
   const onSecondary = readableTextColor(config.colors.secondary);
@@ -35,6 +55,7 @@ export function StorefrontPreview() {
   return (
     <div
       style={vars}
+      onClick={handlePreviewClick}
       className="editor-scroll h-full overflow-y-auto bg-[#fffbf4] text-[#141414] [container-type:inline-size]"
     >
       {config.announcement.enabled ? <AnnouncementBar /> : null}

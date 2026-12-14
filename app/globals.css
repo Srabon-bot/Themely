@@ -144,10 +144,24 @@
       border-radius 320ms var(--ease-in-out);
   }
 
+  /* Click-preview-to-edit affordance (mouse enhancement only) */
+  @media (hover: hover) and (pointer: fine) {
+    [data-preview-section] {
+      cursor: pointer;
+      transition: box-shadow 150ms var(--ease-out);
+    }
+
+    [data-preview-section]:hover {
+      box-shadow: inset 0 0 0 2px
+        color-mix(in srgb, var(--store-primary) 60%, transparent);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .device-frame,
     [data-slot="alert-dialog-content"],
-    [data-slot="popover-content"] {
+    [data-slot="popover-content"],
+    [data-preview-section] {
       transition: none !important;
     }
   }

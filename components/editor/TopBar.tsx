@@ -83,8 +83,8 @@ export function TopBar({
             size="icon"
             onClick={undo}
             disabled={!canUndo}
-            aria-label="Undo"
-            title="Undo"
+            aria-label="Undo (Control Z)"
+            title="Undo (Ctrl+Z)"
           >
             <Undo2 data-icon="inline-start" aria-hidden="true" />
           </Button>
@@ -94,8 +94,8 @@ export function TopBar({
             size="icon"
             onClick={redo}
             disabled={!canRedo}
-            aria-label="Redo"
-            title="Redo"
+            aria-label="Redo (Control Shift Z)"
+            title="Redo (Ctrl+Shift+Z)"
           >
             <Redo2 data-icon="inline-start" aria-hidden="true" />
           </Button>

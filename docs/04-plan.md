@@ -83,11 +83,13 @@ Load skills: `frontend-design`, `emil-design-eng`,
 
 - [x] Device-mode animation (motion, reduced-motion-safe) (≤30m)
       — CSS width/border-radius morph on existing tokens (see devlog)
-- [ ] Undo/redo UI buttons + Ctrl/Cmd+Z / Shift+Redo (≤30m)
-- [ ] Discard AlertDialog wired to saved snapshot (≤30m)
-- [ ] SectionOrderList: dnd-kit + up/down buttons (≤45m)
-- [ ] Presets apply (colors+font), export/import JSON (≤45m)
-- [ ] Click-preview-to-edit (≤45m, cuttable)
+- [x] Undo/redo UI buttons + Ctrl/Cmd+Z / Shift+Redo (≤30m)
+- [x] Discard AlertDialog wired to saved snapshot (≤30m)
+      — pulled forward into the Slice 3 shell
+- [x] SectionOrderList: dnd-kit + up/down buttons (≤45m)
+- [x] Presets apply (colors+font), export/import JSON (≤45m)
+      — presets in Slice 4, export/import in Slice 7
+- [x] Click-preview-to-edit (≤45m, cuttable)
 
 ## Milestone 8 — Polish + ship (16 Dec)
 

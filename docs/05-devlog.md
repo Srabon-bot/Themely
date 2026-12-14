@@ -202,3 +202,27 @@ this becomes the spine of `06-interview-notes.md` and the README
   expected (container breakpoints flip mid-animation).
 - Next: STOP for Slice 6 verification, then Slice 7 bonuses:
   undo/redo shortcuts, drag reorder, export/import, click-to-edit.
+
+## 2026-12-14 — Phase 4 Slice 7: bonuses (STOP pending)
+
+- Changed: (1) Undo/redo keyboard shortcuts in ThemeProvider
+  (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl+Y; ignored in form fields so
+  native text undo wins; pure mapping + tests in
+  `lib/theme/shortcuts.ts`, 37 tests total). (2) Section reorder
+  in General tab: dnd-kit SortableContext (Pointer + Keyboard
+  sensors, grip-button handle) with visible up/down button
+  alternatives per WCAG 2.5.7 (ADR-010). (3) Export/import JSON
+  in General tab: download current draft; import zod-validates
+  then replaces as an undoable edit with status/error notices.
+  (4) Click-preview-to-edit: preview sections carry
+  `data-preview-section`; wrapper click maps to the settings tab
+  (announcement/header→Header, hero, featured, footer) with a
+  hover inset-ring affordance in globals.css (mouse enhancement
+  only; tabs remain the keyboard path). Discard dialog and
+  presets were already delivered in Slices 3–4.
+- Verified: typecheck/lint/37 tests/build pass; fresh-server
+  smoke test HTTP 200 with Section order + Export controls and
+  five `data-preview-section` hooks in SSR HTML.
+- Next: STOP for Slice 7 verification, then Milestone 8:
+  polish (a11y pass, states sweep), README + interview notes,
+  remove /styleguide, final public checks, submit form.

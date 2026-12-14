@@ -26,6 +26,7 @@ import {
   themeHistoryReducer,
   type ThemeAction,
 } from "@/lib/theme/reducer";
+import { getHistoryShortcut, isEditableTarget } from "@/lib/theme/shortcuts";
 import type { TabId, ThemeConfig } from "@/lib/theme/types";
 
 /**
@@ -161,6 +162,25 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const undo = useCallback(() => dispatch({ type: "history/undo" }), []);
   const redo = useCallback(() => dispatch({ type: "history/redo" }), []);
+
+  // Keyboard history shortcuts. Ignored while typing in a form
+  // field so native text undo keeps working there; keyboard
+  // actions are instant (no animation per design rules).
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (isEditableTarget(event.target)) return;
+      const shortcut = getHistoryShortcut(event);
+      if (shortcut === "undo") {
+        event.preventDefault();
+        undo();
+      } else if (shortcut === "redo") {
+        event.preventDefault();
+        redo();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [undo, redo]);
 
   const save = useCallback(() => {
     const ok = saveThemeConfig(window.localStorage, SAVED_STORAGE_KEY, config);
