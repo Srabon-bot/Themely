@@ -100,6 +100,10 @@ Full rationale lives in [`docs/02-architecture.md`](docs/02-architecture.md) and
 - The sample storefront is a separate design — a fictional clothing & accessories brand (“Vestia”, ৳ pricing) — so the preview reads as a real shop, not a wireframe. Five presets, each a different vibe (palette, paper, type, shapes, hero/header layouts, footer tone, density, and its own hero photo): Heritage Loom (default), Monochrome Gallery, Street Bold, Blush Soft, Midnight Jewel (dark).
 - Accessibility is architectural, not patched on: Radix primitives for tabs/selects/dialogs/popovers, labelled controls, visible focus rings, keyboard alternatives for every drag, `role="status"` save announcements, reduced-motion support. See [`docs/07-design-system.md`](docs/07-design-system.md).
 
+### Presets v2: five shops in one editor
+
+The first presets only swapped two colors, so every storefront still looked like the same shop repainted. Treating this like a field build, we rebuilt them on a branch as full style systems — researched against QubeGrid's niche-led templates (fashion, eyewear, jewellery, streetwear), Bangladeshi handloom palettes, and modern preset systems (Concourse/Masthead) that differ on layout, shapes, ratios, and density, not just hue. Each preset now changes palette, paper, type voice, button/card shapes, image ratio, hero/header layouts, footer tone, and density together; hues were separated (acid lime, lilac, a truly dark champagne/emerald Jewel), each vibe got its own screenshot-chosen hero photo, and the mobile preview gained a burger menu. A five-preset screenshot tour with computed-style assertions and axe scans per preset proved the separation before merge — the result reads as five different shops from the same content, which is exactly what a theme picker is for (ADRs 019–020).
+
 ## Testing & QA
 
 - **Unit (committed):** `npm test` — 43 Vitest tests for the reducer/history/coalescing, persistence parsing and quota tolerance, preset contrast locks, color contrast, URL safety, shortcuts, and image validation.

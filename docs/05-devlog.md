@@ -358,3 +358,18 @@ this becomes the spine of `06-interview-notes.md` and the README
   records the branch pass.
 - Next: STOP — candidate approves v2.1 screenshots/preview URL,
   then merge branch → main and re-verify production.
+
+## 2026-12-14 — Merged presets v2 branch to main (production verified)
+
+- Changed: fast-forward merged `feat/style-presets-v2` (9f89aac)
+  into `main` and pushed; Vercel production redeployed and was
+  verified serving the Vestia/Heritage Loom default (home 200,
+  `/styleguide` 404, icon 200). README gained a short
+  forward-deployed story of the theme rework (recolor-only →
+  researched five-vibe style systems → screenshot/axe proof →
+  merge) under Design decisions; ADR-020 marked merged.
+- Verified: live production HTML contains "Heritage Loom" and
+  the new hero copy; branch QA run11 numbers carry over (same
+  code merged unchanged).
+- Next: candidate submits the Google Form (repo + live links in
+  README) — target 16 Dec afternoon, deadline 23:59.

@@ -314,3 +314,6 @@ approved conditionally on DOCX compatibility (verified in
   Heritage's); CSS-filter-only differentiation without palette
   separation; hiding the mobile nav row without a burger
   (content reachable only past a scroll edge).
+- **Status:** merged to `main` 14 Dec 2026 (fast-forward after
+  branch QA run11 + screenshot approval); production verified
+  serving Heritage Loom/Vestia.
