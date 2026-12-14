@@ -40,14 +40,16 @@ Load skills: `frontend-design`, `emil-design-eng`,
 
 ## Milestone 3 — Scaffold + state (14–15 Dec)
 
-- [ ] `create-next-app` (App Router, TS strict, Tailwind v4) (≤30m)
-- [ ] Lint/format config; scripts typecheck/lint/test/build (≤30m)
+- [x] `create-next-app` (App Router, TS strict, Tailwind v4) (≤30m)
+      — pulled forward into Phase 3, verified by build
+- [x] Lint/format config; scripts typecheck/lint/test/build (≤30m)
 - [ ] shadcn init + primitives: button/input/label/tabs/switch/
-      select/popover/alert-dialog/badge (≤45m)
-- [ ] Types + zod schemas + defaults + mock products (≤45m)
-- [ ] Reducer + history wrapper + coalescing, unit tests (≤45m)
-- [ ] Persistence (draft/saved, dirty) + color/equality helpers,
-      unit tests (≤45m)
+      select/popover/alert-dialog/badge (≤45m) — Slice 3 shell
+- [x] Types + zod schemas + defaults + mock products (≤45m)
+- [x] Reducer + history wrapper + coalescing, unit tests (≤45m)
+- [x] Persistence (draft/saved, dirty) + color/equality helpers,
+      unit tests (≤45m) — hydration-safe provider hook lands with
+      the Slice 3 shell that mounts it
 
 ## Milestone 4 — Editor shell + early deploy (15 Dec)
 

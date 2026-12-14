@@ -87,3 +87,22 @@ this becomes the spine of `06-interview-notes.md` and the README
   5.13:1); typecheck/lint/build pass.
 - Next: Phase 4 Slice 2 — types, zod schema, reducer/history,
   persistence, mock data, tests.
+
+## 2026-12-14 — Phase 4 Slice 2: state core (STOP pending)
+
+- Changed: `ThemeConfig` types for every §0.1 field; zod schemas
+  (safe URLs, hex, data-URL caps, whole-config parse); pure
+  reducer + history wrapper with per-field coalescing (caller
+  timestamps, ADR-006) and discard-clear semantics (ADR-005);
+  versioned draft/saved persistence helpers with throwing-storage
+  tolerance; color luminance/contrast + readable-text helper;
+  deep-equal; defaults + 4 presets + font catalog; 8 mock
+  handloom/tea products + BDT formatting. Added zod, vitest, and
+  vite (Vitest 5 peer; installed with `--legacy-peer-deps` due to
+  the template's eslint-10 peer conflict — lint still passes).
+- Verified: 31/31 Vitest tests pass (reducer/history/coalescing,
+  persistence fallback, color, URLs, money); typecheck, lint,
+  build pass. No UI yet — hydration provider hook arrives in
+  Slice 3 with the shell that mounts it.
+- Next: STOP for verification, then Slice 3 (shadcn primitives,
+  editor shell, provider, early Vercel deploy).
