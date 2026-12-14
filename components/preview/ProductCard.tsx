@@ -9,19 +9,30 @@ import type { Product, ThemeConfig } from "@/lib/theme/types";
  * Product card (Slice 5): photo with designed fallback tile,
  * tag badge, ৳ pricing with tabular figures.
  */
+const RATIO_CLASS: Record<ThemeConfig["style"]["cardImageRatio"], string> = {
+  "4/3": "aspect-[4/3]",
+  "1/1": "aspect-square",
+  "4/5": "aspect-[4/5]",
+};
+
 export function ProductCard({
   product,
   fontId,
+  imageRatio = "4/3",
 }: {
   product: Product;
   fontId: ThemeConfig["fontId"];
+  imageRatio?: ThemeConfig["style"]["cardImageRatio"];
 }) {
   const font = getStoreFont(fontId);
   const [imageError, setImageError] = useState(false);
 
   return (
-    <article className="group/card overflow-hidden rounded-card border border-black/8 bg-white shadow-[0_2px_10px_rgb(10_10_10/0.04)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-panel motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-      <div className="relative aspect-[4/3] overflow-hidden bg-surface-subtle">
+    <article
+      style={{ borderRadius: "var(--store-card-radius)" }}
+      className="group/card overflow-hidden border border-black/8 bg-white shadow-[0_2px_10px_rgb(10_10_10/0.04)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-panel motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+    >
+      <div className={`relative overflow-hidden bg-surface-subtle ${RATIO_CLASS[imageRatio]}`}>
         {imageError ? (
           <div
             aria-hidden="true"
@@ -53,6 +64,7 @@ export function ProductCard({
             style={{
               backgroundColor: "var(--store-primary)",
               color: "var(--store-on-primary)",
+              borderRadius: "var(--store-button-radius)",
             }}
           >
             {product.tag}

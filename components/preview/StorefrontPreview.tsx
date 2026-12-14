@@ -54,13 +54,19 @@ export function StorefrontPreview() {
     "--store-on-secondary": onSecondary,
     "--store-font-heading": `var(${font.headingVar})`,
     "--store-font-body": `var(${font.bodyVar})`,
+    "--store-bg": config.style.paper,
+    "--store-button-radius": config.style.buttonRadius,
+    "--store-card-radius": config.style.cardRadius,
+    "--store-heading-case": config.style.headingCase,
+    "--store-heading-tracking": config.style.headingTracking,
+    backgroundColor: "var(--store-bg)",
   } as CSSProperties;
 
   return (
     <div
       style={vars}
       onClick={handlePreviewClick}
-      className="editor-scroll h-full overflow-y-auto bg-[#fffbf4] text-[#141414] [container-type:inline-size]"
+      className="editor-scroll h-full overflow-y-auto text-[#141414] [container-type:inline-size]"
     >
       {config.announcement.enabled ? <AnnouncementBar /> : null}
       <Header />

@@ -18,11 +18,24 @@ export function FeaturedProducts() {
     config.featured.selectedProductIds,
   ).slice(0, config.featured.productCount);
 
+  const densityPad =
+    config.style.density === "airy"
+      ? "py-14 @min-[48rem]:py-20"
+      : config.style.density === "dense"
+        ? "py-8 @min-[48rem]:py-10"
+        : "py-10 @min-[48rem]:py-14";
+  const gridGap =
+    config.style.density === "airy"
+      ? "gap-4 @min-[48rem]:gap-6"
+      : config.style.density === "dense"
+        ? "gap-2.5"
+        : "gap-3 @min-[48rem]:gap-4";
+
   return (
     <section
       id="featured"
       data-preview-section="featured"
-      className="px-5 py-10 @min-[48rem]:px-10 @min-[48rem]:py-14"
+      className={`px-5 @min-[48rem]:px-10 ${densityPad}`}
       style={{ fontFamily: `var(${font.bodyVar})` }}
     >
       <div className="flex items-end gap-4">
@@ -32,6 +45,8 @@ export function FeaturedProducts() {
             style={{
               color: "var(--store-primary)",
               fontFamily: `var(${font.headingVar})`,
+              textTransform: "var(--store-heading-case)",
+              letterSpacing: "var(--store-heading-tracking)",
             }}
           >
             {config.featured.heading}
@@ -57,10 +72,14 @@ export function FeaturedProducts() {
           </p>
         </div>
       ) : (
-        <ul className="mt-6 grid grid-cols-2 gap-3 @min-[48rem]:grid-cols-3 @min-[48rem]:gap-4 @min-[64rem]:grid-cols-4">
+        <ul className={`mt-6 grid grid-cols-2 ${gridGap} @min-[48rem]:grid-cols-3 @min-[64rem]:grid-cols-4`}>
           {products.map((product) => (
             <li key={product.id}>
-              <ProductCard product={product} fontId={config.fontId} />
+              <ProductCard
+                product={product}
+                fontId={config.fontId}
+                imageRatio={config.style.cardImageRatio}
+              />
             </li>
           ))}
         </ul>
