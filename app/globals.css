@@ -1,1 +1,120 @@
 @import "tailwindcss";
+
+/*
+ * Themely editor design tokens (docs/07-design-system.md).
+ * Semantic tokens only — components never hardcode hex.
+ * Storefront colors/fonts are NOT defined here; they exist only as
+ * --store-* variables scoped to the preview wrapper (ADR-007).
+ */
+@theme {
+  /* Surfaces */
+  --color-app: #faf8f4;
+  --color-canvas: #ece7dc;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f4f1ea;
+  --color-surface-hover: #efeae1;
+
+  /* Text */
+  --color-ink: #211d18;
+  --color-ink-secondary: #60584c;
+  --color-ink-muted: #756e61;
+
+  /* One accent: deep teal */
+  --color-accent: #0e7c66;
+  --color-accent-hover: #0a5f4f;
+  --color-accent-active: #084c3f;
+  --color-accent-strong: #0b5c4b;
+  --color-accent-soft: #e4f0eb;
+
+  /* Boundaries */
+  --color-border: #e4ddcf;
+  --color-border-strong: #cfc7b4;
+  --color-input-border: #9a927e;
+  --color-input-border-hover: #857e6d;
+
+  /* Status (measured pairs documented in 07-design-system.md) */
+  --color-danger: #b3261e;
+  --color-danger-strong: #9e2018;
+  --color-danger-bg: #fef3f2;
+  --color-danger-border: #e5a49d;
+  --color-warning-text: #7c5200;
+  --color-warning-bg: #fff6db;
+  --color-warning-border: #e3c26f;
+  --color-success: #146c43;
+  --color-success-strong: #125c39;
+  --color-success-bg: #eaf4ee;
+  --color-overlay: rgb(28 24 18 / 0.44);
+
+  /* Fonts (variables supplied by next/font in app/layout.tsx) */
+  --font-sans: var(--font-dm-sans), var(--font-geist-sans),
+    ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), var(--font-dm-sans),
+    ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Radius */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 12px;
+  --radius-frame: 12px;
+  --radius-frame-tablet: 16px;
+  --radius-frame-mobile: 20px;
+
+  /* Depth: hairline border + soft long shadow */
+  --shadow-panel: 0 1px 2px rgb(33 29 24 / 0.04), 0 8px 24px rgb(33 29 24 / 0.06);
+  --shadow-popover: 0 4px 8px rgb(33 29 24 / 0.06), 0 16px 40px rgb(33 29 24 / 0.12);
+  --shadow-dialog: 0 4px 8px rgb(33 29 24 / 0.07), 0 16px 40px rgb(33 29 24 / 0.14);
+  --shadow-frame: 0 2px 4px rgb(33 29 24 / 0.06), 0 24px 64px rgb(33 29 24 / 0.14);
+}
+
+@layer base {
+  html {
+    /* Focused fields must clear the sticky 52px top bar */
+    scroll-padding-top: 64px;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-app);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .device-frame {
+      transition: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Thin, quiet scrollbar for the settings panel / preview scrollers */
+  .editor-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-input-border) transparent;
+  }
+
+  .editor-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .editor-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--color-input-border);
+    border-radius: 999px;
+  }
+
+  .editor-scroll::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+}
