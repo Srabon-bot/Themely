@@ -90,23 +90,58 @@ color-alone: dirty always pairs the warning tint with dot + text
 
 Store colors are separate from editor tokens. At runtime they exist
 only as `--store-primary`, `--store-secondary`,
-`--store-on-primary` (computed), `--store-font-heading`,
-`--store-font-body` on the preview wrapper (ADR-007). The fixed
-storefront base (paper `#FFFBF4`, surface `#FFFFFF`, ink `#141414`)
-is part of the sample-brand design, not user tokens.
+`--store-on-primary` (computed), `--store-on-secondary` (computed),
+`--store-font-heading`, `--store-font-body`, `--store-bg`,
+`--store-button-radius`, `--store-card-radius`, and
+`--store-heading-case` on the preview wrapper (ADR-007/019). The
+storefront ink (`#141414`) and card surface (`#FFFFFF`) stay fixed
+across presets so every preset keeps AA pairings; paper, shapes,
+case, layouts, and footer tone vary per preset (v2 direction
+briefs below, designed with frontend-design + taste-skill dials +
+Impeccable critique; ui-ux-pro-max palette searches were run and
+rejected as too generic for these briefs — palettes instead ground
+in QubeGrid's niche-led templates (Vellora/Optica/Kairo/Bella/
+Stride), BD handloom references, and 2026 preset-system patterns
+(Concourse/Masthead dimensions tables).
 `on-primary`/`on-secondary` below is whichever of white/ink the
-Phase 4 luminance helper computes — measured here to prove a
-passing choice exists for every preset:
+luminance helper computes — measured here to prove a passing
+choice exists for every preset:
 
-| Preset | Primary | Secondary | Font pairing | White on primary | Ink on secondary |
+**V2 direction briefs** (one signature per preset; anti-default
+review per frontend-design: no renamed recolors — each changes
+palette, paper, type voice, shapes, image ratio, hero/header
+layout, footer tone, and density together):
+
+- **Heritage Loom** (default) — Jamdani maroon + gold on ivory;
+  Playfair serif warmth, woven-sharp cards, maroon footer.
+  Signature: the loom — craft, not commerce chrome.
+- **Monochrome Gallery** — black/white/pure-white silence;
+  centered logo over nav, square everything, wide air, light
+  footer. Signature: negative space does the selling.
+- **Street Bold** — burnt orange + acid butter on sand;
+  uppercase Poppins, pill buttons, chunky cards, photo-first
+  stacked hero, dense grid. Signature: broadsheet loudness.
+- **Blush Soft** — rose-plum on blush pink-white; Quicksand
+  roundness everywhere (24px cards, tall 4:5 images), centered
+  hero, light footer. Signature: softness as the brand.
+- **Midnight Jewel** — navy + champagne on cool white;
+  uppercase wide-tracked Manrope, centered header, flipped
+  split hero, navy footer. Signature: jewellery-case restraint.
+
+| Preset | Primary / Secondary / Paper | Font | Buttons / Cards (ratio) | Hero / Header / Footer / Case | White on primary · Ink on secondary |
 |---|---|---|---|---|---|
-| **Editorial** (default) | `#1E4D3B` deep green | `#C08A3E` ochre | `editorial-serif` | 9.63:1 ✅ | 5.54:1 ✅ |
-| **Minimal** | `#111827` near-black | `#E5E7EB` mist | `minimal-sans` | 17.74:1 ✅ | 13.53:1 ✅ |
-| **Bold** | `#C2410C` burnt orange | `#FBE3C5` sand | `modern-geometric` | 5.18:1 ✅ | 13.48:1 ✅ |
-| **Soft pastel** | `#6D5CA8` lavender | `#F6E7EF` blush | `soft-rounded` | 5.61:1 ✅ | 14.04:1 ✅ |
+| **Heritage Loom** | `#7E1D3A` / `#C9A227` / `#FFFBF0` | editorial-serif | 10px / 4px (4:3) | split / split / primary / normal −0.01em | 9.89:1 ✅ · 7.62:1 ✅ |
+| **Monochrome Gallery** | `#111827` / `#E5E7EB` / `#FFFFFF` | minimal-sans | 2px / 0px (1:1) | centered / centered / light / normal −0.02em | 17.74:1 ✅ · 13.53:1 ✅ |
+| **Street Bold** | `#C2410C` / `#FACC15` / `#FFF6E5` | modern-geometric | pill / 18px (1:1) | stacked / split / dark / **uppercase** −0.01em | 5.18:1 ✅ · 12.03:1 ✅ |
+| **Blush Soft** | `#9D4E6B` / `#F9E8EE` / `#FFF9FB` | soft-rounded | pill / 24px (4:5) | centered / split / light / normal −0.01em | 5.62:1 ✅ · 15.62:1 ✅ |
+| **Midnight Jewel** | `#1E3A5F` / `#D4AF37` / `#F4F6FB` | minimal-sans | 6px / 8px (4:5) | flipped / centered / primary / **uppercase** +0.06em | 11.50:1 ✅ · 8.76:1 ✅ |
 
-Presets apply primary + secondary + font only (content preserved),
-as an undoable draft change (ADR-005/Phase 4).
+Density: Gallery/Blush = airy, Heritage/Midnight = normal,
+Street = dense. Presets apply colors + font + full style object
+(content preserved), as an undoable draft change (ADR-005/019).
+Style fields live in `ThemeConfig.style` (schema-defaulted for
+pre-v2 drafts) so manual color/font edits after applying a preset
+keep its shapes/layouts — presets are starting points, not locks.
 
 ## 2. Typography
 
