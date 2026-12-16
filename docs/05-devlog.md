@@ -420,3 +420,20 @@ this becomes the spine of `06-interview-notes.md` and the README
   ~30s after deploy: home 200 with Panel T mark in SSR,
   `/icon.svg` serving the new white Panel T on teal,
   `/styleguide` 404. Branch deleted locally/remotely.
+
+## 2026-12-16 — Impeccable critique + audit (dual-agent)
+
+- Changed: judged the full app with Impeccable (web-researched
+  best-in-class judge skill, ~127k stars): isolated Assessments
+  A (design review) + B (63-rule detector, rendered URL scans at
+  1280/390, live overlay, axe) + parent Anthropic
+  frontend-design tell-audit. Critique 21/40 (Acceptable),
+  technical audit 14/20 (Good): engineering core strong, UX
+  completeness lagging. 56 findings (0 P0, 5 P1, 33 P2, 18 P3)
+  in `.impeccable/critique/` snapshot; parent independently
+  re-verified F1/F2/F26/F32 geometry and both contrast ratios
+  (4.06:1 compare-at, 4.495:1 footer — axe passed both).
+- Verified: detector overlay injected live (2 labels, 0 page
+  errors); nested-cards warning dismissed as false positive.
+- Next: candidate picks fix scope; P1s are shallow (CSS
+  geometry, copy, alpha values). Submission deadline today.
