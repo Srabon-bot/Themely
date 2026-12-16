@@ -22,6 +22,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
+import { ThemelyMark } from "./ThemelyMark";
 import { useTheme } from "./ThemeProvider";
 
 export type DeviceMode = "desktop" | "tablet" | "mobile";
@@ -61,9 +62,9 @@ export function TopBar({
       <div className="flex min-w-0 items-center gap-2.5">
         <span
           aria-hidden="true"
-          className="flex size-8 shrink-0 items-center justify-center rounded-control bg-accent font-display text-sm font-semibold text-white"
+          className="flex size-8 shrink-0 items-center justify-center rounded-control bg-accent text-white"
         >
-          T
+          <ThemelyMark className="size-5" />
         </span>
         <div className="min-w-0">
           <p className="truncate font-display text-[15px] leading-tight font-medium tracking-[-0.02em] text-ink">

@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Themely</title>
   <rect width="64" height="64" rx="14" fill="#0E7C66"/>
-  <path d="M18 20h28v8H36v20h-8V28H18z" fill="#FFFFFF"/>
+  <g transform="translate(6.4 6.2) scale(0.2)" fill="#FFFFFF">
+    <rect x="28" y="54" width="76" height="34" rx="9"/>
+    <rect x="152" y="54" width="76" height="34" rx="9"/>
+    <rect x="110" y="54" width="36" height="150" rx="9"/>
+  </g>
 </svg>

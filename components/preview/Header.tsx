@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import { useTheme } from "@/components/editor/ThemeProvider";
 import { getStoreFont } from "@/lib/theme/defaults";
 import { inertPreviewClick, safePreviewHref } from "./safe-link";
+import { VestiaMark } from "./VestiaMark";
 
 function storeInitials(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
@@ -16,9 +17,10 @@ function storeInitials(name: string): string {
 }
 
 /**
- * Storefront header: logo (or initials fallback) + nav (ADR-010
- * fixed frame). Below the 48rem container breakpoint the nav
- * collapses behind a burger disclosure (ADR-020).
+ * Storefront header: logo (Woven V mark for the Vestia brand,
+ * initials fallback for any other store name — ADR-021) + nav
+ * (ADR-010 fixed frame). Below the 48rem container breakpoint
+ * the nav collapses behind a burger disclosure (ADR-020).
  */
 export function Header() {
   const { config } = useTheme();
@@ -81,6 +83,14 @@ export function Header() {
               onError={() => setLogoError(true)}
               className="h-9 w-auto max-w-36 shrink-0 rounded-control object-contain"
             />
+          ) : config.storeName.trim().toLowerCase() === "vestia" ? (
+            <span
+              aria-hidden="true"
+              className="flex shrink-0 items-center"
+              style={{ color: "var(--store-primary)" }}
+            >
+              <VestiaMark className="h-9 w-auto" />
+            </span>
           ) : (
             <span
               aria-hidden="true"

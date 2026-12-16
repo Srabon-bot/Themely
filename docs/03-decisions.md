@@ -317,3 +317,33 @@ approved conditionally on DOCX compatibility (verified in
 - **Status:** merged to `main` 14 Dec 2026 (fast-forward after
   branch QA run11 + screenshot approval); production verified
   serving Heritage Loom/Vestia.
+
+## ADR-021 — Brand marks: Panel T (Themely) + Woven V (Vestia)
+
+- **Decision:** two designed mono marks, built fast-track with the
+  `logo-design` skill (briefs + rejected concepts in
+  `assets/logo-concepts/`, masters in `assets/logo-final/`):
+  Themely = **Panel T** (split crossbar = two editor panels,
+  preview stem) as a `currentColor` component in the TopBar accent
+  tile and as white-on-teal in `app/icon.svg`; Vestia = **Woven V**
+  (one thread, one break where the right arm passes under) as a
+  monoline `currentColor` component. The Vestia mark renders as
+  the preview header fallback (color `--store-primary`, so it
+  tracks every preset including dark Jewel) only while the store
+  name is Vestia — other names keep the generic initials fallback,
+  and an uploaded logo (ADR-013) overrides both.
+- **Why:** the placeholders (letter tile, favicon T, initials
+  circle) read as unfinished in the two most-screen-shot surfaces
+  (browser tab, editor top bar, store header). Panel T encodes
+  "what you edit is what publishes" and stays legible at 16px;
+  Woven V is clothing-specific without drawing a garment. Both
+  audit 99–100/100 with the skill's SVG auditor and were picked
+  by the candidate from 3-concept sheets per brand.
+- **Rejected:** Frame T / Slanted T and Folded V / Thread Loop V
+  (built and scored, kept in `assets/logo-concepts/`); a Vestia
+  mark for every store name (wrong identity after a rename — the
+  initials fallback is the generic default); filled-outline
+  conversion of the Woven V strokes (deliberate monoline variant —
+  in-browser `currentColor` strokes scale with the viewBox; the
+  library's monoline technique); live text inside either mark
+  (wordmarks stay HTML text beside the symbol).
