@@ -31,5 +31,5 @@ Preconditions:
 
 - Typing a store name with spaces is the regression case for per-keystroke trimming — assert the rendered name, not the draft.
 - The hex field commits on every valid keystroke; assert preview colour stability mid-type for invalid text.
-- Preset buttons toggle via `aria-pressed`; a preset matching current colors+font+style reads pressed on load (Heritage Loom).
+- Preset buttons toggle via `aria-pressed`; a preset matching current colors+font+style reads pressed on load (Maroon Heritage).
 - Presets apply the full style object (paper, radii, image ratio, heading case/tracking, hero/header layouts, footer tone, density) — assert computed styles (CTA/card radius, heading transform), not just colors (QA-03/ADR-019).

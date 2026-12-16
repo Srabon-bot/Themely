@@ -492,3 +492,28 @@ this becomes the spine of `06-interview-notes.md` and the README
   known nested-cards false positive (both viewports).
 - Next: push + verify production; candidate submits the
   Google Form before 23:59.
+
+## 2026-12-16 — Maroon Heritage rename + page-scroll fix (user-reported)
+
+- Changed: preset "Heritage Loom" → "Maroon Heritage"
+  (id/label/type union/schema comment, docs/07 brief+table,
+  README list, verify-skill mention); Vestia copy fixes —
+  font-picker sample and hero placeholder now use the live
+  clothing heading (handloom-era leftovers from the rebrand).
+  History in devlog/ADRs intentionally untouched. Also fixed
+  a user-reported bug: at desktop widths the document was
+  page-scrollable (panel content propagated scrollable
+  overflow to the viewport, docH 1518px at every viewport),
+  so wheel-over-canvas scrolled the whole page leaving an
+  empty void under the frame. Fix: html/body overflow hidden
+  ≥64rem + the desktop root is `fixed inset-0`, so document
+  height equals the viewport and only inner scrollers scroll.
+- Verified: typecheck/lint/43 tests/build clean; evaluator
+  dogfood spec 9/9 (fresh-load defaults incl. no handloom
+  text, scroll repro at 1920/1440/1280 — docH == vh, page
+  scrollY stays 0, preview scrolls internally; rename/colors/
+  tabs walk/devices/persistence/reorder/keyboard/320px);
+  full harness regression 26/26 after harness preset-name
+  update; detector clean except known false positive;
+  screenshots recaptured (Maroon Heritage card + clothing
+  font sample visible).
