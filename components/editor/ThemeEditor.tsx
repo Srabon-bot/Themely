@@ -92,7 +92,7 @@ export function ThemeEditor() {
             <div
               ref={frameRef}
               className={cn(
-                "device-frame mx-auto h-[38dvh] w-full max-w-full overflow-hidden bg-surface shadow-frame lg:h-auto lg:min-h-0 lg:flex-1",
+                "device-frame mx-auto h-[34dvh] w-full max-w-full overflow-hidden bg-surface shadow-frame sm:h-[38dvh] lg:h-auto lg:min-h-0 lg:flex-1",
                 DEVICE_RADIUS[device],
               )}
               style={{ width: DEVICE_WIDTHS[device] }}
