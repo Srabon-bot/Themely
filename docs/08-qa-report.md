@@ -107,3 +107,23 @@ burger menu) and the Vestia clothing & accessories rebrand:
   bags sit slightly off-palette; accepted as fashion content.
 - Mobile top-bar nit from above partially addressed (icon-only
   device labels <420px; now 3 rows at 390px).
+
+## Addendum — 16 Dec 2026 health check (post-critique build)
+
+- DOCX completeness: all 34 brief items verified in code
+  (scripted checks over form-config/schema/reducer/preview);
+  requirements.md re-verified identical to the DOCX
+  (2,777 alphanumeric chars). Repo clean, main == origin.
+- Gate: typecheck/lint clean, unit 43/43, build clean.
+- Browser: Playwright 18/18 (logo marks, 56-fix verifications,
+  axe-detail, overflow). Overflow offenders 0 at 320/390/1440.
+  Axe: 0 violations, 0 incomplete after making the preview
+  scroller a labelled keyboard-focusable region (the prior
+  scrollable-region incomplete is resolved; dnd-kit
+  aria-describedby incomplete already fixed in the 56-fix pass).
+- Impeccable detector (1280x800 + 390x844): only the known
+  nested-cards false positive; both contrast groups clean.
+- Lighthouse local (simulated mobile throttling): Perf 85,
+  A11y 100, BP 100, SEO 100; CLS 0, TBT 190ms, LCP 3.9s
+  simulated (remote hero photo). Earlier desktop-run numbers
+  (95/0.8s) superseded by this measured run.

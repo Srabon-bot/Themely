@@ -68,6 +68,9 @@ export function StorefrontPreview() {
     <div
       style={vars}
       onClick={handlePreviewClick}
+      tabIndex={0}
+      role="region"
+      aria-label="Storefront preview"
       className="editor-scroll h-full overflow-y-auto [container-type:inline-size]"
     >
       {config.announcement.enabled ? <AnnouncementBar /> : null}

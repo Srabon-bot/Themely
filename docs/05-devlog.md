@@ -472,3 +472,23 @@ this becomes the spine of `06-interview-notes.md` and the README
   reviewed). Verify-skill feature maps updated.
 - Next: push main (Vercel prod), verify live, candidate
   submits the Google Form before 23:59.
+
+## 2026-12-16 — Health check + full QA + README refresh
+
+- Changed: post-crash (VS Code) integrity check — tree clean,
+  main == origin, DOCX/prompts gitignored. Scripted DOCX
+  completeness audit (34/34 items present; extraction
+  re-verified identical). Fixed one residual axe incomplete:
+  preview scroller is now a labelled keyboard-focusable
+  region. README updated: repo tree (assets/, types/,
+  .opencode/, favicon), corrupt-draft + Ctrl+S + import
+  confirmation wording, Final QA results with today's
+  health-check numbers (Lighthouse mobile-throttled:
+  85/100/100/100, CLS 0 — supersedes the earlier desktop
+  95 claim). Screenshots recaptured on the final build.
+- Verified: typecheck/lint/43 tests/build clean; Playwright
+  18/18; axe 0 violations + 0 incomplete; overflow 0
+  offenders at 320/390/1440; Impeccable detector clean except
+  known nested-cards false positive (both viewports).
+- Next: push + verify production; candidate submits the
+  Google Form before 23:59.
