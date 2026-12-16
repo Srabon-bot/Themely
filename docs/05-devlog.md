@@ -437,3 +437,38 @@ this becomes the spine of `06-interview-notes.md` and the README
   errors); nested-cards warning dismissed as false positive.
 - Next: candidate picks fix scope; P1s are shallow (CSS
   geometry, copy, alpha values). Submission deadline today.
+
+## 2026-12-16 — Apply all 56 critique findings (P1→P3)
+
+- Changed: candidate approved fixing every finding. P1s:
+  rail tabs 162px→56px (flex-1 scoped to horizontal —
+  specificity tie diagnosed live), picker prices back inside
+  the panel (fieldset min-w-0), preset photo-replacement
+  warning copy, contrast alphas (compare-at 55→68%, footer
+  muted 60→72%), preview sticky at viewport bottom <lg.
+  P2s: identity-first General order, counters on capped
+  fields, blank-content fallbacks, broken-image error box,
+  blur-revert notices x4 fields, draft status states
+  (restored/corrupt/external), import confirm dialog +
+  field-level zod errors, Ctrl+S, bulk select + order
+  badges, click-to-edit hint, inert preview links
+  tabIndex -1, disabled-section fieldsets, stacked labelled
+  list rows, 16px mobile inputs, 24px checkboxes, associated
+  list errors, footer focus ring by tone, sr-only h1,
+  neutral disabled Save, device switch moved to canvas,
+  measured-width frame caption, reduced-motion coverage.
+  P3s + Help popover (H10): rounded preset cards, human font
+  labels, dialog focus ring, live-region notice box,
+  per-preset font preload off, ResizeObserver menu close,
+  text-balance/pretty. DOCX re-verified: every Must field,
+  bonus, and deliverable intact (requirements.md source).
+- Verified: typecheck/lint/43 tests/build clean; Playwright
+  16/16 (logo + fixes specs: geometry re-measured, Ctrl+S,
+  import confirmation, blank fallbacks, axe 0, console
+  clean); Impeccable detector re-scan: both contrast groups
+  and both heading advisories gone, only the known
+  nested-cards false positive remains. Screenshots
+  recaptured (desktop/tablet/mobile + picker/Jewel/320
+  reviewed). Verify-skill feature maps updated.
+- Next: push main (Vercel prod), verify live, candidate
+  submits the Google Form before 23:59.

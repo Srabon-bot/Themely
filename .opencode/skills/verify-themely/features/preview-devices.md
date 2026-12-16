@@ -10,7 +10,7 @@ The preview frame morphs between Desktop, Tablet, and Mobile widths; the storefr
 
 ## How to get to it (user POV)
 
-- Use the `Desktop` / `Tablet` / `Mobile` segmented control in the top bar.
+- Use the `Desktop` / `Tablet` / `Mobile` segmented control above the preview frame on the canvas (labels always visible; below `lg` the canvas sticks to the viewport bottom while you scroll the form).
 - Click any storefront section in the preview.
 
 ## Driving it with playwright-cli
@@ -19,7 +19,7 @@ Preconditions:
 
 - Baseline state at a wide browser viewport (≥1440px); scroll the preview part-way to record its scroll position.
 
-- **Morph.** Click `Mobile`: the frame animates to 390px, the caption reads "Mobile frame · 390px", hero stacks (photo top), grid goes 2 columns. Screenshot mid-morph (~100ms after click) and settled.
+- **Morph.** Click `Mobile`: the frame animates to 390px, the caption reads "Mobile frame: 390px" (measured frame width, all modes), hero stacks (photo top), grid goes 2 columns. Screenshot mid-morph (~100ms after click) and settled.
 - **Interrupt.** Click `Desktop`, then `Tablet` mid-animation: the frame retargets smoothly with no jump or freeze.
 - **Container vs viewport.** At the wide viewport, resize the *browser* narrower: the editor stacks but the storefront keeps its frame-driven layout until the frame width itself crosses breakpoints.
 - **Reduced motion.** Emulate reduced motion (`playwright-cli set-reduced-motion reduce` in a spec context / OS setting): device switches snap instantly with no width animation.
