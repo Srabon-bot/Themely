@@ -33,6 +33,8 @@ function SortableRow({
   enabled,
   isFirst,
   isLast,
+  index,
+  total,
   lifted,
   onMove,
   onToggleLift,
@@ -41,6 +43,8 @@ function SortableRow({
   enabled: boolean;
   isFirst: boolean;
   isLast: boolean;
+  index: number;
+  total: number;
   lifted: boolean;
   onMove: (direction: 1 | -1) => void;
   onToggleLift: () => void;
@@ -89,10 +93,11 @@ function SortableRow({
         type="button"
         {...attributes}
         {...listeners}
+        aria-describedby="section-order-status"
         aria-pressed={lifted}
         aria-label={`Drag to reorder ${label}`}
         onKeyDown={handleGripKeyDown}
-        className="flex size-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-control text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:cursor-grabbing"
+        className="flex size-10 shrink-0 cursor-grab touch-none items-center justify-center rounded-control text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none active:cursor-grabbing"
       >
         <GripVertical aria-hidden="true" className="size-4" />
       </button>
@@ -102,12 +107,14 @@ function SortableRow({
         </span>
         <span className="block text-xs text-ink-muted">
           {enabled ? "Visible in preview" : "Hidden in preview"}
+          {` · ${index + 1} of ${total}`}
         </span>
       </span>
       <Button
         type="button"
         variant="ghost"
-        size="icon-sm"
+        size="icon"
+        className="size-10"
         aria-label={`Move ${label} up`}
         disabled={isFirst}
         onClick={() => onMove(-1)}
@@ -117,7 +124,8 @@ function SortableRow({
       <Button
         type="button"
         variant="ghost"
-        size="icon-sm"
+        size="icon"
+        className="size-10"
         aria-label={`Move ${label} down`}
         disabled={isLast}
         onClick={() => onMove(1)}
@@ -192,6 +200,8 @@ export function SectionOrderList() {
               enabled={enabled(id)}
               isFirst={index === 0}
               isLast={index === order.length - 1}
+              index={index}
+              total={order.length}
               lifted={liftedId === id}
               onMove={(direction) => move(id, direction)}
               onToggleLift={() =>
@@ -201,7 +211,7 @@ export function SectionOrderList() {
           ))}
         </div>
       </SortableContext>
-      <p role="status" className="sr-only">
+      <p id="section-order-status" role="status" className="sr-only">
         {liftedId
           ? `${SECTION_LABELS[liftedId]} lifted. Use the arrow keys to move it, Space to drop.`
           : ""}

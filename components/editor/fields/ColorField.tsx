@@ -45,6 +45,7 @@ export function ColorField({ label, help, value, onCommit }: ColorFieldProps) {
   const helpId = `${id}-help`;
   const [draft, setDraft] = useState(value);
   const [prevValue, setPrevValue] = useState(value);
+  const [reverted, setReverted] = useState(false);
 
   // External changes (preset, undo, import) resync the draft.
   if (value !== prevValue) {
@@ -59,6 +60,7 @@ export function ColorField({ label, help, value, onCommit }: ColorFieldProps) {
   function commit(raw: string) {
     const hex = normalizeHex(raw);
     setDraft(raw);
+    setReverted(false);
     if (hex) onCommit(hex);
   }
 
@@ -79,7 +81,7 @@ export function ColorField({ label, help, value, onCommit }: ColorFieldProps) {
                 className="size-5 shrink-0 rounded-[5px] border border-black/10"
                 style={{ backgroundColor: value }}
               />
-              <span className="font-mono text-xs tabular-nums">{value.toUpperCase()}</span>
+              <span className="font-mono text-xs tabular-nums">{value.toLowerCase()}</span>
             </Button>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-60">
@@ -101,7 +103,7 @@ export function ColorField({ label, help, value, onCommit }: ColorFieldProps) {
                       onCommit(hex);
                     }}
                     className={cn(
-                      "flex size-9 items-center justify-center rounded-control border border-black/10 transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                      "flex size-9 items-center justify-center rounded-control border border-black/10 transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none",
                       isSelected && "ring-2 ring-accent ring-offset-2 ring-offset-surface",
                     )}
                     style={{ backgroundColor: hex }}
@@ -144,12 +146,19 @@ export function ColorField({ label, help, value, onCommit }: ColorFieldProps) {
           className="font-mono tabular-nums"
           onChange={(e) => commit(e.currentTarget.value)}
           onBlur={() => {
-            if (!normalizeHex(draft)) setDraft(value);
+            if (!normalizeHex(draft)) {
+              setDraft(value);
+              setReverted(true);
+            }
           }}
         />
       </div>
       <FieldDescription id={helpId} className={cn(invalid && "text-danger-strong")}>
-        {invalid ? "Enter a valid hex color, for example #1E4D3B." : help}
+        {invalid
+          ? "Enter a valid hex color, for example #1E4D3B."
+          : reverted
+            ? "Reverted to last valid value."
+            : help}
       </FieldDescription>
     </Field>
   );

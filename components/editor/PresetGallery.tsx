@@ -59,8 +59,9 @@ export function PresetGallery() {
             }
             style={{ backgroundColor: preset.style.paper, color: preset.style.ink }}
             className={cn(
-              "flex flex-col gap-2 overflow-hidden p-3 text-left transition-shadow duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-              index === THEME_PRESETS.length - 1 && "col-span-2",
+              "flex flex-col gap-2 overflow-hidden rounded-card p-3 text-left transition-shadow duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none",
+              index === THEME_PRESETS.length - 1 &&
+                "col-span-2 mx-auto w-[calc(50%-0.25rem)]",
               selected
                 ? "ring-2 ring-accent ring-offset-2 ring-offset-surface"
                 : "border border-black/10 hover:shadow-panel",
@@ -108,10 +109,10 @@ export function PresetGallery() {
                 Shop
               </span>
               <span
-                className="font-mono text-[11px]"
-                style={{ color: "color-mix(in srgb, currentColor 65%, transparent)" }}
+                className="text-[11px]"
+                style={{ color: "color-mix(in srgb, currentColor 72%, transparent)" }}
               >
-                {preset.fontId}
+                {presetFont.label}
               </span>
             </span>
           </button>

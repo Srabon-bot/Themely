@@ -49,7 +49,7 @@ export function FeaturedProducts() {
               letterSpacing: "var(--store-heading-tracking)",
             }}
           >
-            {config.featured.heading}
+            {config.featured.heading.trim() || "Featured products"}
           </h2>
           <span
             aria-hidden="true"

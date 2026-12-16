@@ -78,7 +78,7 @@ export function ProductCard({
         >
           {product.category}
         </p>
-        <h3 className="mt-1 line-clamp-2 min-h-10 text-sm leading-snug font-medium">
+        <h3 className="mt-1 line-clamp-2 min-h-10 text-sm leading-snug font-medium text-balance">
           {product.name}
         </h3>
         <p className="mt-2 flex items-baseline gap-2">
@@ -91,7 +91,7 @@ export function ProductCard({
           {product.compareAtPrice ? (
             <span
               className="text-xs tabular-nums line-through"
-              style={{ color: "color-mix(in srgb, currentColor 55%, transparent)" }}
+              style={{ color: "color-mix(in srgb, currentColor 68%, transparent)" }}
             >
               {formatBdt(product.compareAtPrice)}
             </span>

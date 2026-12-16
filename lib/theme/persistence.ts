@@ -11,6 +11,8 @@ import type { ThemeConfig } from "./types";
 
 export const DRAFT_STORAGE_KEY = "themely-theme-draft-v1";
 export const SAVED_STORAGE_KEY = "themely-theme-saved-v1";
+/** Raw bytes of an unreadable draft, kept aside before autosave overwrites (F36). */
+export const CORRUPT_DRAFT_BACKUP_KEY = "themely-theme-draft-corrupt-v1";
 
 type StorageLike = Pick<Storage, "getItem" | "setItem">;
 

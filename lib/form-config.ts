@@ -13,19 +13,6 @@ export const TAB_FORMS: TabFormDef[] = [
     label: "General",
     groups: [
       {
-        title: "Style presets",
-        description: "Start from a palette and font pairing, then make it yours.",
-        fields: [{ kind: "presets", tab: "general", label: "Presets" }],
-      },
-      {
-        title: "Section order",
-        description:
-          "Drag to reorder the hero and featured sections. Header and footer stay fixed.",
-        fields: [
-          { kind: "sectionOrder", tab: "general", label: "Section order" },
-        ],
-      },
-      {
         title: "Store identity",
         fields: [
           {
@@ -34,6 +21,7 @@ export const TAB_FORMS: TabFormDef[] = [
             field: "storeName",
             label: "Store name",
             placeholder: "e.g. Vestia",
+            maxLength: 60,
           },
           { kind: "fontSelect", tab: "general", label: "Font selection" },
         ],
@@ -44,6 +32,20 @@ export const TAB_FORMS: TabFormDef[] = [
         fields: [
           { kind: "color", tab: "general", field: "primaryColor", label: "Primary color" },
           { kind: "color", tab: "general", field: "secondaryColor", label: "Secondary color" },
+        ],
+      },
+      {
+        title: "Style presets",
+        description:
+          "Start from a palette and font pairing, then make it yours. Applying a preset also replaces your hero photo — Undo restores it.",
+        fields: [{ kind: "presets", tab: "general", label: "Presets" }],
+      },
+      {
+        title: "Section order",
+        description:
+          "Drag to reorder the hero and featured sections. Header and footer stay fixed.",
+        fields: [
+          { kind: "sectionOrder", tab: "general", label: "Section order" },
         ],
       },
       {
@@ -73,6 +75,7 @@ export const TAB_FORMS: TabFormDef[] = [
             field: "announcementText",
             label: "Announcement text",
             placeholder: "Free delivery over ৳2,000",
+            maxLength: 140,
           },
         ],
       },
@@ -117,6 +120,7 @@ export const TAB_FORMS: TabFormDef[] = [
             field: "heading",
             label: "Heading",
             placeholder: "Woven stories, dyed by hand",
+            maxLength: 120,
           },
           {
             kind: "textarea",
@@ -124,6 +128,7 @@ export const TAB_FORMS: TabFormDef[] = [
             field: "subheading",
             label: "Subheading",
             placeholder: "A sentence or two about what you sell.",
+            maxLength: 240,
           },
         ],
       },
@@ -145,6 +150,7 @@ export const TAB_FORMS: TabFormDef[] = [
             field: "buttonText",
             label: "Button text",
             placeholder: "Shop now",
+            maxLength: 40,
           },
           {
             kind: "url",
@@ -177,6 +183,7 @@ export const TAB_FORMS: TabFormDef[] = [
             field: "heading",
             label: "Section heading",
             placeholder: "Featured products",
+            maxLength: 80,
           },
           {
             kind: "number",
@@ -216,6 +223,7 @@ export const TAB_FORMS: TabFormDef[] = [
             field: "description",
             label: "Footer description",
             placeholder: "A line or two about your store.",
+            maxLength: 300,
           },
           {
             kind: "text",
@@ -223,6 +231,7 @@ export const TAB_FORMS: TabFormDef[] = [
             field: "copyrightText",
             label: "Copyright text",
             placeholder: "© 2026 Your Store. All rights reserved.",
+            maxLength: 120,
           },
         ],
       },

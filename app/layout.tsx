@@ -42,22 +42,27 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
 });
 
+/* Non-default pairings load on demand when their preset/font is
+   applied instead of preloading every store font upfront (F48). */
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["600", "700", "800"],
+  preload: false,
 });
 
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["600", "700"],
+  preload: false,
 });
 
 const quicksand = Quicksand({
   variable: "--font-quicksand",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
+  preload: false,
 });
 
 export const metadata: Metadata = {

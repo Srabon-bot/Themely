@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { Upload, X } from "lucide-react";
+import { ImageOff, TriangleAlert, Upload, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -49,6 +49,7 @@ export function ImageField({
   const [notice, setNotice] = useState<string | null>(null);
   const [imageError, setImageError] = useState(false);
   const [prevSrc, setPrevSrc] = useState<string | null>(null);
+  const [reverted, setReverted] = useState(false);
   const [urlDraft, setUrlDraft] = useState(urlValue);
   const [prevUrlValue, setPrevUrlValue] = useState(urlValue);
 
@@ -104,7 +105,7 @@ export function ImageField({
   return (
     <Field>
       <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Input
           id={inputId}
           type="text"
@@ -115,14 +116,18 @@ export function ImageField({
           aria-label={`${label} URL`}
           aria-invalid={urlInvalid || undefined}
           aria-describedby={helpId}
-          className="font-mono text-[13px]"
+          className="min-w-0 flex-1 basis-full font-mono text-base sm:text-[13px]"
           onChange={(e) => {
             const v = e.currentTarget.value;
             setUrlDraft(v);
+            setReverted(false);
             if (isSafeUrl(v)) onUrlChange(v);
           }}
           onBlur={() => {
-            if (!isSafeUrl(urlDraft)) setUrlDraft(urlValue);
+            if (!isSafeUrl(urlDraft)) {
+              setUrlDraft(urlValue);
+              setReverted(true);
+            }
           }}
         />
         <input
@@ -149,7 +154,12 @@ export function ImageField({
         </label>
       </div>
 
-      {src && !imageError ? (
+      {src && imageError ? (
+        <div className="flex items-center gap-2 rounded-control border border-danger-border bg-danger-bg px-2.5 py-2 text-xs text-danger-strong">
+          <ImageOff aria-hidden="true" className="size-4 shrink-0" />
+          This image couldn&rsquo;t load — check the URL.
+        </div>
+      ) : src ? (
         <div className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element -- local object URL / user URL, arbitrary source (ADR-013) */}
           <img
@@ -172,15 +182,24 @@ export function ImageField({
         </div>
       ) : null}
 
+      <span role="status" className="sr-only">
+        {notice ?? ""}
+      </span>
       {notice ? (
-        <FieldDescription id={helpId} role="status" className="text-warning-text">
-          {notice}
-        </FieldDescription>
+        <div
+          id={helpId}
+          className="flex items-start gap-2 rounded-control border border-warning-border bg-warning-bg px-2.5 py-2 text-xs text-warning-text"
+        >
+          <TriangleAlert aria-hidden="true" className="mt-px size-3.5 shrink-0" />
+          <span>{notice}</span>
+        </div>
       ) : urlInvalid ? (
         <FieldDescription id={helpId} className="text-danger-strong">
           Use a URL starting with http://, https://, or / — the preview keeps
           the last valid image.
         </FieldDescription>
+      ) : reverted ? (
+        <FieldDescription id={helpId}>Reverted to last valid URL.</FieldDescription>
       ) : help ? (
         <FieldDescription id={helpId}>{help}</FieldDescription>
       ) : null}

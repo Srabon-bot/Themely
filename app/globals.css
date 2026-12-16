@@ -161,9 +161,18 @@
     .device-frame,
     [data-slot="alert-dialog-content"],
     [data-slot="popover-content"],
-    [data-preview-section] {
+    [data-preview-section],
+    [data-slot="button"],
+    [data-slot="switch-thumb"] {
       transition: none !important;
     }
+  }
+
+  /* Dialogs focus programmatically (not :focus-visible): keep the
+     initial focus target visible with the same accent ring (F45). */
+  [role="alertdialog"] button:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 

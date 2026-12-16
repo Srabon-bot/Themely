@@ -25,6 +25,7 @@ export function UrlField({ label, help, value, placeholder, onCommit }: UrlField
   const helpId = `${id}-help`;
   const [draft, setDraft] = useState(value);
   const [prevValue, setPrevValue] = useState(value);
+  const [reverted, setReverted] = useState(false);
 
   if (value !== prevValue) {
     setPrevValue(value);
@@ -45,20 +46,26 @@ export function UrlField({ label, help, value, placeholder, onCommit }: UrlField
         autoComplete="off"
         aria-invalid={invalid || undefined}
         aria-describedby={helpId}
-        className="font-mono text-[13px]"
+        className="font-mono text-base sm:text-[13px]"
         onChange={(e) => {
           const v = e.currentTarget.value;
           setDraft(v);
+          setReverted(false);
           if (isSafeUrl(v)) onCommit(v);
         }}
         onBlur={() => {
-          if (!isSafeUrl(draft)) setDraft(value);
+          if (!isSafeUrl(draft)) {
+            setDraft(value);
+            setReverted(true);
+          }
         }}
       />
       <FieldDescription id={helpId} className={cn(invalid && "text-danger-strong")}>
         {invalid
           ? "Use a URL starting with http://, https://, or / — the preview keeps the last valid link."
-          : help}
+          : reverted
+            ? "Reverted to last valid link."
+            : help}
       </FieldDescription>
     </Field>
   );

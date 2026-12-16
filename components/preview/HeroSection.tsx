@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { useTheme } from "@/components/editor/ThemeProvider";
 import { getStoreFont } from "@/lib/theme/defaults";
 import { inertPreviewClick, safePreviewHref } from "./safe-link";
@@ -82,31 +81,35 @@ export function HeroSection() {
             letterSpacing: "var(--store-heading-tracking)",
           }}
         >
-          {config.hero.heading}
+          {config.hero.heading.trim() || "Your headline"}
         </h1>
-        <p
-          className={`mt-4 max-w-[48ch] text-[15px] leading-[1.6] text-pretty @min-[48rem]:text-base ${
-            isCentered ? "mx-auto" : ""
-          }`}
-        >
-          {config.hero.subheading}
-        </p>
-        <div className="mt-6">
-          <a
-            href={safePreviewHref(config.hero.buttonUrl)}
-            onClick={inertPreviewClick}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-opacity duration-150 hover:opacity-90"
-            style={{
-              backgroundColor: "var(--store-primary)",
-              color: "var(--store-on-primary)",
-              borderRadius: "var(--store-button-radius)",
-              textTransform: "var(--store-heading-case)",
-            }}
+        {config.hero.subheading.trim() ? (
+          <p
+            className={`mt-4 max-w-[48ch] text-[15px] leading-[1.6] text-pretty @min-[48rem]:text-base ${
+              isCentered ? "mx-auto" : ""
+            }`}
           >
-            {config.hero.buttonText}
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </a>
-        </div>
+            {config.hero.subheading}
+          </p>
+        ) : null}
+        {config.hero.buttonText.trim() ? (
+          <div className="mt-6">
+            <a
+              href={safePreviewHref(config.hero.buttonUrl)}
+              onClick={inertPreviewClick}
+              tabIndex={-1}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-opacity duration-150 hover:opacity-90"
+              style={{
+                backgroundColor: "var(--store-primary)",
+                color: "var(--store-on-primary)",
+                borderRadius: "var(--store-button-radius)",
+                textTransform: "var(--store-heading-case)",
+              }}
+            >
+              {config.hero.buttonText}
+            </a>
+          </div>
+        ) : null}
       </div>
 
       <div className={`relative ${imageOrder} ${imageHeight}`}>

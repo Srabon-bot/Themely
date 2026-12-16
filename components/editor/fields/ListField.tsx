@@ -35,9 +35,14 @@ function createId(prefix: string): string {
     `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+const ROW_LABEL_CLASS = "text-[11px] font-medium text-ink-secondary";
+const URL_INPUT_CLASS = "font-mono text-base sm:text-[13px]";
+const ERROR_TEXT = "Use a URL starting with http://, https://, or /.";
+
 /**
  * URL draft state for one row: intermediate typing stays local;
  * only safe URLs commit (same pattern as UrlField/ColorField).
+ * A blur-revert is announced inline instead of vanishing (F14).
  */
 function useUrlDraft(
   committed: string,
@@ -45,6 +50,7 @@ function useUrlDraft(
 ) {
   const [draft, setDraft] = useState(committed);
   const [prev, setPrev] = useState(committed);
+  const [reverted, setReverted] = useState(false);
   if (committed !== prev) {
     setPrev(committed);
     setDraft(committed);
@@ -53,12 +59,17 @@ function useUrlDraft(
   return {
     draft,
     invalid,
+    reverted,
     onChange: (v: string) => {
       setDraft(v);
+      setReverted(false);
       if (isSafeUrl(v)) onCommit(v);
     },
     onBlur: () => {
-      if (!isSafeUrl(draft)) setDraft(committed);
+      if (!isSafeUrl(draft)) {
+        setDraft(committed);
+        setReverted(true);
+      }
     },
   };
 }
@@ -77,39 +88,57 @@ function NavRow({
   onRemove: () => void;
 }) {
   const url = useUrlDraft(item.url, onUrl);
+  const labelId = `nav-${item.id}-label`;
+  const urlId = `nav-${item.id}-url`;
+  const errorId = `${urlId}-error`;
   return (
-    <div>
+    <div className="flex flex-col gap-1.5 rounded-control border border-border bg-surface p-2.5">
       <div className="flex items-start gap-2">
-        <Input
-          value={item.label}
-          placeholder="Label"
-          aria-label={`Navigation item ${index + 1} label`}
-          onChange={(e) => onLabel(e.currentTarget.value)}
-        />
-        <Input
-          value={url.draft}
-          placeholder="#shop or https://…"
-          aria-label={`Navigation item ${index + 1} URL`}
-          aria-invalid={url.invalid || undefined}
-          className="font-mono text-[13px]"
-          onChange={(e) => url.onChange(e.currentTarget.value)}
-          onBlur={url.onBlur}
-        />
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <label htmlFor={labelId} className={ROW_LABEL_CLASS}>
+            Label
+          </label>
+          <Input
+            id={labelId}
+            value={item.label}
+            placeholder="Label"
+            aria-label={`Navigation item ${index + 1} label`}
+            onChange={(e) => onLabel(e.currentTarget.value)}
+          />
+        </div>
         <Button
           type="button"
           variant="ghost"
           size="icon"
-          className="shrink-0 text-ink-secondary hover:text-danger"
+          className="mt-5 shrink-0 text-ink-secondary hover:text-danger"
           aria-label={`Remove navigation item ${item.label || index + 1}`}
           onClick={onRemove}
         >
           <Trash2 data-icon="inline-start" aria-hidden="true" />
         </Button>
       </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor={urlId} className={ROW_LABEL_CLASS}>
+          URL
+        </label>
+        <Input
+          id={urlId}
+          value={url.draft}
+          placeholder="#shop or https://…"
+          aria-label={`Navigation item ${index + 1} URL`}
+          aria-invalid={url.invalid || undefined}
+          aria-describedby={url.invalid ? errorId : undefined}
+          className={URL_INPUT_CLASS}
+          onChange={(e) => url.onChange(e.currentTarget.value)}
+          onBlur={url.onBlur}
+        />
+      </div>
       {url.invalid ? (
-        <p className="mt-1 text-xs text-danger-strong">
-          Use a URL starting with http://, https://, or /.
+        <p id={errorId} className="text-xs text-danger-strong">
+          {ERROR_TEXT}
         </p>
+      ) : url.reverted ? (
+        <p className="text-xs text-ink-muted">Reverted to last valid URL.</p>
       ) : null}
     </div>
   );
@@ -131,53 +160,71 @@ function SocialRow({
   const url = useUrlDraft(item.url, onUrl);
   const label =
     PLATFORMS.find((p) => p.value === item.platform)?.label ?? item.platform;
+  const platformId = `social-${item.id}-platform`;
+  const urlId = `social-${item.id}-url`;
+  const errorId = `${urlId}-error`;
   return (
-    <div>
+    <div className="flex flex-col gap-1.5 rounded-control border border-border bg-surface p-2.5">
       <div className="flex items-start gap-2">
-        <Select
-          value={item.platform}
-          onValueChange={(v) => onPlatform(v as SocialPlatform)}
-        >
-          <SelectTrigger
-            aria-label={`Social link ${index + 1} platform`}
-            className="w-32 shrink-0"
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <label htmlFor={platformId} className={ROW_LABEL_CLASS}>
+            Platform
+          </label>
+          <Select
+            value={item.platform}
+            onValueChange={(v) => onPlatform(v as SocialPlatform)}
           >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              {PLATFORMS.map((platform) => (
-                <SelectItem key={platform.value} value={platform.value}>
-                  {platform.label}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-        <Input
-          value={url.draft}
-          placeholder="https://…"
-          aria-label={`Social link ${index + 1} URL`}
-          aria-invalid={url.invalid || undefined}
-          className="font-mono text-[13px]"
-          onChange={(e) => url.onChange(e.currentTarget.value)}
-          onBlur={url.onBlur}
-        />
+            <SelectTrigger
+              id={platformId}
+              aria-label={`Social link ${index + 1} platform`}
+              className="w-full"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {PLATFORMS.map((platform) => (
+                  <SelectItem key={platform.value} value={platform.value}>
+                    {platform.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </div>
         <Button
           type="button"
           variant="ghost"
           size="icon"
-          className="shrink-0 text-ink-secondary hover:text-danger"
+          className="mt-5 shrink-0 text-ink-secondary hover:text-danger"
           aria-label={`Remove ${label.toLowerCase()} link`}
           onClick={onRemove}
         >
           <Trash2 data-icon="inline-start" aria-hidden="true" />
         </Button>
       </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor={urlId} className={ROW_LABEL_CLASS}>
+          URL
+        </label>
+        <Input
+          id={urlId}
+          value={url.draft}
+          placeholder="https://…"
+          aria-label={`Social link ${index + 1} URL`}
+          aria-invalid={url.invalid || undefined}
+          aria-describedby={url.invalid ? errorId : undefined}
+          className={URL_INPUT_CLASS}
+          onChange={(e) => url.onChange(e.currentTarget.value)}
+          onBlur={url.onBlur}
+        />
+      </div>
       {url.invalid ? (
-        <p className="mt-1 text-xs text-danger-strong">
-          Use a URL starting with http://, https://, or /.
+        <p id={errorId} className="text-xs text-danger-strong">
+          {ERROR_TEXT}
         </p>
+      ) : url.reverted ? (
+        <p className="text-xs text-ink-muted">Reverted to last valid URL.</p>
       ) : null}
     </div>
   );
@@ -214,8 +261,12 @@ export function ListField({ variant, items, onChange }: ListFieldProps) {
   return (
     <div className="flex flex-col gap-2">
       {items.length === 0 ? (
-        <div className="rounded-control border border-dashed border-input-border px-3 py-4 text-center text-[13px] text-ink-secondary">
-          {emptyText}
+        <div className="flex flex-col items-center gap-2.5 rounded-control border border-dashed border-input-border px-3 py-4 text-center">
+          <p className="text-[13px] text-ink-secondary">{emptyText}</p>
+          <Button type="button" variant="outline" size="sm" onClick={add}>
+            <Plus data-icon="inline-start" aria-hidden="true" />
+            Add item
+          </Button>
         </div>
       ) : null}
 
@@ -266,18 +317,20 @@ export function ListField({ variant, items, onChange }: ListFieldProps) {
         />
       ))}
 
-      <div>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={items.length >= MAX_ITEMS}
-          onClick={add}
-        >
-          <Plus data-icon="inline-start" aria-hidden="true" />
-          {isNav ? "Add navigation item" : "Add social link"}
-        </Button>
-      </div>
+      {items.length > 0 ? (
+        <div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={items.length >= MAX_ITEMS}
+            onClick={add}
+          >
+            <Plus data-icon="inline-start" aria-hidden="true" />
+            {isNav ? "Add navigation item" : "Add social link"}
+          </Button>
+        </div>
+      ) : null}
     </div>
   );
 }

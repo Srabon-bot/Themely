@@ -26,12 +26,12 @@ const TAB_COMPONENTS: Record<TabId, ComponentType> = {
   footer: FooterTab,
 };
 
-const TABS: { id: TabId; label: string; Icon: LucideIcon }[] = [
-  { id: "general", label: "General", Icon: SlidersHorizontal },
-  { id: "header", label: "Header", Icon: PanelTop },
-  { id: "hero", label: "Hero Section", Icon: Image },
-  { id: "featured", label: "Featured Products", Icon: ShoppingBag },
-  { id: "footer", label: "Footer", Icon: PanelBottom },
+const TABS: { id: TabId; label: string; short: string; Icon: LucideIcon }[] = [
+  { id: "general", label: "General", short: "General", Icon: SlidersHorizontal },
+  { id: "header", label: "Header", short: "Header", Icon: PanelTop },
+  { id: "hero", label: "Hero Section", short: "Hero", Icon: Image },
+  { id: "featured", label: "Featured Products", short: "Products", Icon: ShoppingBag },
+  { id: "footer", label: "Footer", short: "Footer", Icon: PanelBottom },
 ];
 
 /**
@@ -52,17 +52,18 @@ export function SettingsPanel() {
       <TabsList
         variant="line"
         aria-label="Theme settings sections"
-        className="group-data-horizontal/tabs:h-auto min-h-14 w-full shrink-0 gap-1 overflow-x-auto border-b border-border bg-surface p-2 lg:h-auto lg:w-[76px] lg:min-h-0 lg:flex-col lg:overflow-visible lg:border-r-0 lg:border-b-0"
+        className="group-data-horizontal/tabs:h-auto grid min-h-14 w-full shrink-0 grid-cols-5 gap-1 border-b border-border bg-surface p-2 min-[420px]:flex min-[420px]:overflow-x-auto lg:h-auto lg:w-[76px] lg:min-h-0 lg:flex-col lg:justify-start lg:overflow-visible lg:border-r-0 lg:border-b-0"
       >
-        {TABS.map(({ id, label, Icon }) => (
+        {TABS.map(({ id, label, short, Icon }) => (
           <TabsTrigger
             key={id}
             value={id}
             aria-label={label}
-            className="group-data-vertical/tabs:justify-center min-h-11 min-w-[68px] flex-col gap-1 whitespace-normal px-1 py-2 text-center text-[11px] leading-[1.1] break-words data-active:bg-accent-soft data-active:text-accent-strong data-active:shadow-none lg:min-h-14 lg:w-full"
+            className="group-data-vertical/tabs:justify-center min-h-11 min-w-0 flex-col gap-1 whitespace-normal px-1 py-2 text-center text-[11px] leading-[1.1] break-words data-active:bg-accent-soft data-active:text-accent-strong data-active:shadow-none min-[420px]:min-w-[68px] lg:min-h-14 lg:w-full"
           >
             <Icon aria-hidden="true" />
-            <span className="max-w-full">{label}</span>
+            <span className="hidden max-w-full min-[420px]:block">{label}</span>
+            <span className="max-w-full whitespace-nowrap min-[420px]:hidden">{short}</span>
           </TabsTrigger>
         ))}
       </TabsList>
@@ -72,9 +73,9 @@ export function SettingsPanel() {
           const Panel = TAB_COMPONENTS[id];
           return (
             <TabsContent key={id} value={id}>
-              <h2 className="mb-4 font-display text-[15px] leading-[1.35] font-medium tracking-[-0.02em] text-ink">
+              <p className="mb-4 font-display text-[17px] leading-[1.3] font-semibold tracking-[-0.02em] text-ink">
                 {label}
-              </h2>
+              </p>
               <Panel />
             </TabsContent>
           );

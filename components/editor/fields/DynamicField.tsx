@@ -41,6 +41,7 @@ export function DynamicField({ def }: { def: FieldDef }) {
           label={def.label}
           help={def.help}
           placeholder={def.placeholder}
+          maxLength={def.maxLength}
           value={typeof value === "string" ? value : ""}
           onCommit={(v) => dispatchField(def.tab, def.field, v, coalesceKey)}
         />
@@ -51,6 +52,7 @@ export function DynamicField({ def }: { def: FieldDef }) {
           label={def.label}
           help={def.help}
           placeholder={def.placeholder}
+          maxLength={def.maxLength}
           value={typeof value === "string" ? value : ""}
           onCommit={(v) => dispatchField(def.tab, def.field, v, coalesceKey)}
         />
@@ -163,8 +165,7 @@ export function DynamicField({ def }: { def: FieldDef }) {
             }
           />
           <FieldDescription>
-            {selectedIds.length} selected
-            {def.help ? ` · ${def.help}` : ""}
+            {def.help ?? "Tick products to show them, in the order selected."}
           </FieldDescription>
         </Field>
       );

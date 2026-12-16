@@ -49,14 +49,14 @@ export function Footer() {
             className="text-xl font-semibold"
             style={{ fontFamily: `var(${font.headingVar})` }}
           >
-            {config.storeName}
+            {config.storeName.trim() || "Your store"}
           </p>
           <p className="mt-3 max-w-[46ch] text-sm leading-relaxed" style={muted(72)}>
             {config.footer.description}
           </p>
         </div>
         <div>
-          <p className="text-[13px] font-medium" style={muted(60)}>
+          <p className="text-[13px] font-medium" style={muted(72)}>
             Follow us
           </p>
           {config.footer.socialLinks.length > 0 ? (
@@ -66,9 +66,14 @@ export function Footer() {
                   <a
                     href={safePreviewHref(link.url)}
                     onClick={inertPreviewClick}
-                    aria-label={`${config.storeName} on ${PLATFORM_LABELS[link.platform]}`}
+                    tabIndex={-1}
+                    aria-label={`${config.storeName.trim() || "Your store"} on ${PLATFORM_LABELS[link.platform]}`}
                     style={{ borderColor: "color-mix(in srgb, currentColor 25%, transparent)" }}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                      tone === "light"
+                        ? "focus-visible:outline-[var(--store-primary)]"
+                        : "focus-visible:outline-white"
+                    } ${
                       tone === "primary"
                         ? "hover:bg-white/15"
                         : "hover:bg-(--store-primary) hover:text-(--store-on-primary)"
@@ -81,7 +86,7 @@ export function Footer() {
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm" style={muted(60)}>
+            <p className="mt-3 text-sm" style={muted(72)}>
               No social links yet.
             </p>
           )}
@@ -89,7 +94,7 @@ export function Footer() {
       </div>
       <p
         className="mt-8 border-t pt-4 text-xs"
-        style={{ ...muted(60), borderColor: "color-mix(in srgb, currentColor 15%, transparent)" }}
+        style={{ ...muted(72), borderColor: "color-mix(in srgb, currentColor 15%, transparent)" }}
       >
         {config.footer.copyrightText}
       </p>

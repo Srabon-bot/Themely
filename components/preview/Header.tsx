@@ -27,6 +27,8 @@ export function Header() {
   const font = getStoreFont(config.fontId);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const displayName = config.storeName.trim() || "Your store";
   const mobileNavId = useId().replace(/:/g, "");
   const [logoError, setLogoError] = useState(false);
   const [prevLogoSrc, setPrevLogoSrc] = useState<string | null>(null);
@@ -38,17 +40,22 @@ export function Header() {
   }
 
   // Close the mobile menu when the frame widens past the breakpoint.
+  // Driven by the header's own width (ResizeObserver), never the
+  // editor viewport — preview layout follows the container (F49).
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 48rem)");
-    const onChange = (e: MediaQueryListEvent) => {
-      if (e.matches) setMenuOpen(false);
-    };
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
+    const el = headerRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (entry && entry.contentRect.width >= 768) setMenuOpen(false);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <header
+      ref={headerRef}
       data-preview-section="header"
       onKeyDown={(e) => {
         if (e.key === "Escape" && menuOpen) {
@@ -111,21 +118,24 @@ export function Header() {
               fontFamily: `var(${font.headingVar})`,
             }}
           >
-            {config.storeName}
+            {displayName}
           </span>
         </p>
 
         <nav
-          aria-label={`${config.storeName} pages`}
+          aria-label={`${displayName} pages`}
           className={`editor-scroll -mr-1 hidden max-w-full items-center gap-5 overflow-x-auto py-1 whitespace-nowrap @min-[48rem]:flex ${
             config.style.headerLayout === "centered" ? "justify-center" : "@min-[48rem]:max-w-[55%]"
           }`}
         >
-          {config.header.navItems.map((item) => (
+          {config.header.navItems
+            .filter((item) => item.label.trim())
+            .map((item) => (
             <a
               key={item.id}
               href={safePreviewHref(item.url)}
               onClick={inertPreviewClick}
+              tabIndex={-1}
               style={{ color: "color-mix(in srgb, currentColor 82%, transparent)" }}
               className="text-[13px] font-medium transition-opacity duration-150 hover:opacity-100"
             >
@@ -158,10 +168,13 @@ export function Header() {
           className="mt-3 flex flex-col border-t pt-2 @min-[48rem]:hidden"
           style={{ borderColor: "color-mix(in srgb, currentColor 12%, transparent)" }}
         >
-          {config.header.navItems.map((item) => (
+          {config.header.navItems
+            .filter((item) => item.label.trim())
+            .map((item) => (
             <a
               key={item.id}
               href={safePreviewHref(item.url)}
+              tabIndex={-1}
               onClick={(e) => {
                 inertPreviewClick(e);
                 setMenuOpen(false);

@@ -17,11 +17,14 @@ export type FieldDef =
       kind: "text";
       field: string;
       placeholder?: string;
+      /** Schema length cap; rendered as maxLength + counter (F11). */
+      maxLength?: number;
     })
   | (BaseFieldDef & {
       kind: "textarea";
       field: string;
       placeholder?: string;
+      maxLength?: number;
     })
   | (BaseFieldDef & {
       kind: "url";
