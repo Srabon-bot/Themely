@@ -30,7 +30,13 @@ export function NumberField({ label, help, value, min, max, step = 1, onCommit }
   if (value !== prevValue) {
     setPrevValue(value);
     setDraft(String(value));
-    setClamped(false);
+    // Keep the clamp notice when this sync is the echo of our own
+    // clamped commit (draft still out of range); clear it for
+    // genuinely external changes (undo/preset/import).
+    const cur = Number(draft);
+    const draftOutOfRange =
+      draft.trim() !== "" && Number.isFinite(cur) && (cur < min || cur > max);
+    if (!draftOutOfRange) setClamped(false);
   }
 
   const parsed = draft.trim() === "" ? null : Number(draft);
