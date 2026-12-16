@@ -27,7 +27,7 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "700"],
 });
 
-/* Store pairings (docs/07-design-system.md §2). Loaded for the
+/* Store pairings (docs/06-design-system.md §2). Loaded for the
    preview only; the active pairing is applied via --store-font-*
    variables on the preview wrapper. */
 const playfairDisplay = Playfair_Display({

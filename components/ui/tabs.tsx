@@ -8,7 +8,7 @@ import { Tabs as TabsPrimitive } from "radix-ui";
 /*
  * shadcn Tabs (Radix), restyled to Themely tokens. Used as the
  * 64px icon rail (vertical) on desktop and a horizontal strip on
- * narrow screens (docs/07-design-system.md §4-5).
+ * narrow screens (docs/06-design-system.md §4-5).
  */
 function Tabs({
   className,

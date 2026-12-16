@@ -49,7 +49,7 @@ hooks/
    context + pure lib functions over hook sprawl)
 types/
   form.ts               FieldDef discriminated union
-docs/                   00-research … 07-design-system, this file
+docs/                   00-research … 06-design-system, this file
 ```
 
 ## Types (`lib/theme/types.ts`)

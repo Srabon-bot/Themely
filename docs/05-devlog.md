@@ -2,7 +2,7 @@
 
 Running log. One entry per meaningful slice: date, commit(s),
 what changed, how verified, next. Keep entries factual and short;
-this becomes the spine of `06-interview-notes.md` and the README
+this becomes the spine of `09-interview-notes.md` and the README
 "How I built this".
 
 ```text
@@ -530,3 +530,19 @@ this becomes the spine of `06-interview-notes.md` and the README
   640/768/1024/1440 (1 row, 53px header).
 - Verified: topbar-check spec + dogfood/responsive/logo/
   fixes regression 26/26; lint/build clean.
+
+## 2026-12-16 — Docs renumbered 00–07 (notes local-only)
+
+- Changed: `07-design-system.md` → `06-design-system.md`,
+  `08-qa-report.md` → `07-qa-report.md` (git mv), so the
+  public sequence is continuous 00–07 with no gap where the
+  gitignored interview notes sit. Live references updated
+  (README, AGENTS, code comments, docs/02+04, QA report);
+  dated devlog/ADR entries keep their original filenames as
+  history. Interview notes stay local-only as
+  `09-interview-notes.md` (gitignore updated). Also this
+  round: topbar deliberate two-row layout below sm
+  (fda66d2), number-field clamp notice survives own-commit
+  sync (43915f8), Maroon Heritage rename (38282bb).
+- Verified: grep — no stale 07-design/08-qa refs in live
+  files; docs listing continuous; notes ignored+untracked.

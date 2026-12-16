@@ -29,7 +29,7 @@ Load skills: `frontend-design`, `emil-design-eng`,
 `better-colors`, `better-typography`.
 
 - [x] Derive editor + store palettes, verify contrast pairs (≤45m)
-- [x] `docs/07-design-system.md`: type scale, spacing, radius,
+- [x] `docs/06-design-system.md`: type scale, spacing, radius,
       shadows, motion, layout widths (380px panel, 768/390 frames),
       component states (≤45m)
 - [x] Tailwind v4 `@theme` tokens + base styles in `globals.css` (≤45m)
@@ -97,7 +97,7 @@ Load skills: `frontend-design`, `emil-design-eng`,
 - [x] Generate `.opencode/skills/verify-themely/` + feature map; prove on persistence journey
 - [x] Playwright harness (pinned 1.65.1, cached Chromium) — desktop dogfood journey
 - [x] Responsive (390/768) + axe WCAG scans per state (5 scans, 0 violations)
-- [x] Findings QA-01…11 fixed (see `docs/08-qa-report.md`); specs 3/3 + unit 38/38 green
+- [x] Findings QA-01…11 fixed (see `docs/07-qa-report.md`); specs 3/3 + unit 38/38 green
 - [x] Maintain pass: feature-map Gotchas updated with proven lessons
 
 ## Milestone 8 — Polish + ship (16 Dec)

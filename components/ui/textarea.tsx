@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "cn";
 
-/* shadcn Textarea, restyled to Themely tokens (docs/07 §5). */
+/* shadcn Textarea, restyled to Themely tokens (docs/06 §5). */
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
   return (
     <textarea

@@ -57,7 +57,7 @@ export function contrastRatio(a: string, b: string): number {
 /**
  * Whichever of white/ink reads better on `background`.
  * Measured: every preset primary passes ≥5:1 with its winner
- * (docs/07-design-system.md).
+ * (docs/06-design-system.md).
  */
 export function readableTextColor(background: string): HexColor {
   const onWhite = contrastRatio(WHITE, background);

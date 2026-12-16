@@ -4,7 +4,7 @@ import { cn } from "cn";
 import { Slot } from "radix-ui";
 
 /*
- * shadcn Badge, restyled to Themely status tokens (docs/07 §5).
+ * shadcn Badge, restyled to Themely status tokens (docs/06 §5).
  * Warning/success variants pair tint + text + (caller dot icon),
  * never color alone.
  */

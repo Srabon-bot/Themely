@@ -5,7 +5,7 @@ import { cn } from "cn";
 import { Switch as SwitchPrimitive } from "radix-ui";
 
 /* shadcn Switch (Radix), sized to the design spec: 40×24 track,
-   18px thumb, accent when on (docs/07 §5). Radix emits
+   18px thumb, accent when on (docs/06 §5). Radix emits
    data-state, not data-checked — variants must use
    data-[state=checked]: (QA-12: checked styles never matched). */
 function Switch({

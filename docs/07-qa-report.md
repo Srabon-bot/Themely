@@ -54,7 +54,7 @@ lessons (maintain pass).
   Discard, Save, device control): functional and labelled, but
   tall. Candidate: icon-only device control under 420px.
 - Disabled primary buttons at 50% opacity read pale-mint; the
-  adjacent status text carries the reason (by design, docs/07).
+  adjacent status text carries the reason (by design, docs/06).
 - Product 4 image (white pillow on mustard) reads as bedding —
   plausible home textile, not changed.
 - Axe is a floor, not a certificate: keyboard tasks (tabs, grip

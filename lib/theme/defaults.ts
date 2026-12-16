@@ -8,7 +8,7 @@ import type {
  * Default config, store font catalog, and presets.
  * Presets change colors + font only (content preserved, ADR-005
  * application rules in docs/02-architecture.md). Values mirror
- * docs/07-design-system.md §1–2 (measured contrasts there).
+ * docs/06-design-system.md §1–2 (measured contrasts there).
  */
 
 export const STORE_FONTS: StoreFont[] = [
@@ -45,7 +45,7 @@ export function getStoreFont(id: ThemeConfig["fontId"]): StoreFont {
 }
 
 /**
- * Five vibes, not five recolors (docs/07 v2 briefs, ADR-019):
+ * Five vibes, not five recolors (docs/06 v2 briefs, ADR-019):
  * each changes palette, paper, type voice, shapes, image ratio,
  * hero/header layouts, footer tone, and density together.
  * Contrast pairs are locked by presets.test.ts (AA on both).

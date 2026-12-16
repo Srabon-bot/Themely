@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "cn";
 
-/* shadcn Input, restyled to Themely tokens (docs/07 §5): h-9,
+/* shadcn Input, restyled to Themely tokens (docs/06 §5): h-9,
    rounded-control, input-border, accent border + halo on focus.
    16px text on mobile prevents iOS input zoom; 14px ≥sm. */
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {

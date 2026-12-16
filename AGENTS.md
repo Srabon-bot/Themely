@@ -81,7 +81,7 @@ record the resulting decisions.
 - Motion is opt-in under `prefers-reduced-motion: no-preference`.
   Editor reflows at 320px; inputs 16px; no `user-scalable=no`.
 
-## Design rules (locked in `docs/07-design-system.md`, Phase 3)
+## Design rules (locked in `docs/06-design-system.md`, Phase 3)
 
 - Tokens only in feature components: no hardcoded hex/rgb/oklch
   literals. Editor colors are semantic Tailwind tokens
@@ -94,7 +94,7 @@ record the resulting decisions.
   primary/secondary/fonts exist only as `--store-*` variables on
   the preview wrapper, never `:root`, never editor tokens.
 - Depth = hairline border + soft long shadow (tokens in
-  `docs/07-design-system.md` §3). No gradients, no glassmorphism,
+  `docs/06-design-system.md` §3). No gradients, no glassmorphism,
   no emoji icons. Lucide icons only.
 - Every interactive element defines hover, `:focus-visible`
   (2px accent ring, offset 2px), disabled, and keyboard

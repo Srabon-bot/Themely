@@ -48,7 +48,7 @@ types/               Form-renderer type definitions
 assets/              Logo system: logo-concepts/ (briefs, 3 concepts/brand) +
                      logo-final/ (Panel T + Woven V production masters)
 docs/                Requirements, architecture, ADRs, plan, devlog,
-                     design system (07), QA report (08), screenshots/
+                     design system (06), QA report (07), screenshots/
 requirements.md      The assessment brief, extracted verbatim from the DOCX
 ```
 
@@ -61,14 +61,14 @@ requirements.md      The assessment brief, extracted verbatim from the DOCX
 ## Design decisions
 
 - Calm light editor: neutral greys aligned to qubegrid.com's live system cues, one teal accent (`#0E7C66`), Geist + DM Sans, hairline borders, soft shadows, no gradients/glass. The preview storefront is a separate fictional clothing & accessories brand, “Vestia” (৳ pricing), so it reads as a real shop.
-- Accessibility is architectural: Radix primitives, labelled controls, visible focus, keyboard alternatives for every drag, reduced-motion support. Spec: [`docs/07-design-system.md`](docs/07-design-system.md).
+- Accessibility is architectural: Radix primitives, labelled controls, visible focus, keyboard alternatives for every drag, reduced-motion support. Spec: [`docs/06-design-system.md`](docs/06-design-system.md).
 
 **Presets v2 — five shops in one editor.** The first presets only swapped two colors, so every storefront looked like the same shop repainted. Treating this like a field build, we rebuilt them on a branch as full style systems — researched against QubeGrid's niche templates (fashion, eyewear, jewellery, streetwear), Bangladeshi handloom palettes, and modern preset systems that differ on layout, shapes, ratios, and density. Each preset now changes palette, paper, type voice, shapes, hero/header layouts, footer tone, density, and hero photo together (Maroon Heritage maroon/gold, Monochrome Gallery B&W, Street Bold acid-lime, Blush Soft lilac, Midnight Jewel dark navy/emerald), proven by a screenshot tour with computed-style and axe assertions per preset before merge (ADRs 019–020).
 
 ## Testing & QA
 
 - **Unit (committed):** 43 Vitest tests — reducer/history/coalescing, persistence + quota tolerance, preset contrast locks, URL safety, shortcuts, image validation.
-- **Browser QA gate:** the app was driven like a real user with Playwright (pinned 1.65.1) across every tab/field, uploads, reorder modes, export/import, persistence cycles, and responsive viewports; axe scans per state. Findings (11 on main + preset fixes on the branch) are documented with evidence in [`docs/08-qa-report.md`](docs/08-qa-report.md); verification was driven by a locally-kept `verify-themely` skill (feature map + recipes; harness itself kept outside the repo).
+- **Browser QA gate:** the app was driven like a real user with Playwright (pinned 1.65.1) across every tab/field, uploads, reorder modes, export/import, persistence cycles, and responsive viewports; axe scans per state. Findings (11 on main + preset fixes on the branch) are documented with evidence in [`docs/07-qa-report.md`](docs/07-qa-report.md); verification was driven by a locally-kept `verify-themely` skill (feature map + recipes; harness itself kept outside the repo).
 
 ### Final QA results
 

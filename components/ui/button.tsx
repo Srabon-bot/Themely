@@ -5,7 +5,7 @@ import { Slot } from "radix-ui";
 
 /*
  * shadcn Button (radix-nova), restyled to Themely tokens
- * (docs/07-design-system.md §5): h-9 controls, rounded-control,
+ * (docs/06-design-system.md §5): h-9 controls, rounded-control,
  * 2px accent focus outline, specific-property transitions.
  */
 const buttonVariants = cva(
