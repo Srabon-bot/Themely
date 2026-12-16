@@ -119,7 +119,7 @@ export const TAB_FORMS: TabFormDef[] = [
             tab: "hero",
             field: "heading",
             label: "Heading",
-            placeholder: "Woven stories, dyed by hand",
+            placeholder: "The new uniform for everyday",
             maxLength: 120,
           },
           {

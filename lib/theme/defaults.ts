@@ -52,8 +52,8 @@ export function getStoreFont(id: ThemeConfig["fontId"]): StoreFont {
  */
 export const THEME_PRESETS: ThemePreset[] = [
   {
-    id: "heritage-loom",
-    label: "Heritage Loom",
+    id: "maroon-heritage",
+    label: "Maroon Heritage",
     primary: "#7e1d3a",
     secondary: "#c9a227",
     fontId: "editorial-serif",
@@ -170,7 +170,7 @@ export const THEME_PRESETS: ThemePreset[] = [
 
 /** Fresh deep copy each call so callers can mutate safely. */
 export function createDefaultThemeConfig(): ThemeConfig {
-  // Non-empty literal above; [0] is the Heritage Loom preset by design.
+  // Non-empty literal above; [0] is the Maroon Heritage preset by design.
   const editorial: ThemePreset = THEME_PRESETS[0]!;
   return {
     storeName: "Vestia",

@@ -52,7 +52,7 @@ export function ThemeEditor() {
 
   return (
     <ThemeProvider>
-      <div className="flex min-h-dvh flex-col bg-app lg:h-dvh lg:overflow-hidden">
+      <div className="flex min-h-dvh flex-col bg-app lg:fixed lg:inset-0 lg:overflow-hidden">
         <TopBar />
         <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
           <SettingsPanel />

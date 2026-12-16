@@ -59,7 +59,7 @@ export function FontSelectField({ label, help, value, storeName, onCommit }: Fon
           {storeName || "Your store"}
         </p>
         <p className="text-[13px]" style={{ fontFamily: `var(${active.bodyVar})` }}>
-          Woven stories, dyed by hand — ৳1,450
+          The new uniform for everyday — ৳1,450
         </p>
       </div>
       {help ? <FieldDescription>{help}</FieldDescription> : null}

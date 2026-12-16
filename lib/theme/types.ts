@@ -128,7 +128,7 @@ export interface StoreFont {
 
 export interface ThemePreset {
   id:
-    | "heritage-loom"
+    | "maroon-heritage"
     | "monochrome-gallery"
     | "street-bold"
     | "blush-soft"

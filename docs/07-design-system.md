@@ -112,9 +112,11 @@ review per frontend-design: no renamed recolors — each changes
 palette, paper, type voice, shapes, image ratio, hero/header
 layout, footer tone, and density together):
 
-- **Heritage Loom** (default) — Jamdani maroon + gold on ivory;
-  Playfair serif warmth, woven-sharp cards, maroon footer.
-  Signature: the loom — craft, not commerce chrome.
+- **Maroon Heritage** (default) — deep maroon + antique gold on
+  ivory; Playfair serif formality, sharp tailored cards, maroon
+  footer. Signature: old-money tailoring — heritage craft without
+  commerce chrome. (Renamed from "Heritage Loom" Dec 2026 when the
+  demo store became Vestia clothing & accessories.)
 - **Monochrome Gallery** — black/white/pure-white silence;
   centered logo over nav, square everything, wide air, light
   footer. Signature: negative space does the selling.
@@ -130,7 +132,7 @@ layout, footer tone, and density together):
 
 | Preset | Primary / Secondary / Paper | Font | Buttons / Cards (ratio) | Hero / Header / Footer / Case | Computed on-primary · Ink on secondary |
 |---|---|---|---|---|---|
-| **Heritage Loom** | `#7E1D3A` / `#C9A227` / `#FFFBF0` | editorial-serif | 10px / 4px (4:3) | split / split / primary / normal −0.01em | white 9.89:1 ✅ · 7.62:1 ✅ |
+| **Maroon Heritage** | `#7E1D3A` / `#C9A227` / `#FFFBF0` | editorial-serif | 10px / 4px (4:3) | split / split / primary / normal −0.01em | white 9.89:1 ✅ · 7.62:1 ✅ |
 | **Monochrome Gallery** | `#111827` / `#E5E7EB` / `#FFFFFF` | minimal-sans | 2px / 0px (1:1) | centered / centered / light / normal −0.02em | white 17.74:1 ✅ · 13.53:1 ✅ |
 | **Street Bold** | `#C2410C` / `#BEF264` / `#FFF6E5` | modern-geometric | pill / 18px (1:1) | stacked / split / dark / **uppercase** −0.01em | white 5.18:1 ✅ · 14.10:1 ✅ |
 | **Blush Soft** | `#6D5CA8` / `#F3EAF7` / `#FBF8FF` | soft-rounded | pill / 24px (4:5) | centered / split / light / normal −0.01em | white 5.61:1 ✅ · 15.72:1 ✅ |

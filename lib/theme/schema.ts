@@ -81,7 +81,7 @@ export const themeStyleSchema = z.object({
   heroImageTreatment: z.enum(["none", "grayscale"]),
 });
 
-/** Heritage Loom style — fills in when a pre-v2 draft has no style. */
+/** Maroon Heritage style — fills in when a pre-v2 draft has no style. */
 export const DEFAULT_THEME_STYLE = {
   paper: "#fffbf0",
   ink: "#141414",
