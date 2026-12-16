@@ -47,7 +47,6 @@ lib/form-config.ts   Declarative field definitions for all five tabs
 types/               Form-renderer type definitions
 assets/              Logo system: logo-concepts/ (briefs, 3 concepts/brand) +
                      logo-final/ (Panel T + Woven V production masters)
-.opencode/skills/    verify-themely browser-QA skill (feature map + recipes)
 docs/                Requirements, architecture, ADRs, plan, devlog,
                      design system (07), QA report (08), screenshots/
 requirements.md      The assessment brief, extracted verbatim from the DOCX
@@ -69,7 +68,7 @@ requirements.md      The assessment brief, extracted verbatim from the DOCX
 ## Testing & QA
 
 - **Unit (committed):** 43 Vitest tests — reducer/history/coalescing, persistence + quota tolerance, preset contrast locks, URL safety, shortcuts, image validation.
-- **Browser QA gate:** the app was driven like a real user with Playwright (pinned 1.65.1) across every tab/field, uploads, reorder modes, export/import, persistence cycles, and responsive viewports; axe scans per state. Findings (11 on main + preset fixes on the branch) are documented with evidence in [`docs/08-qa-report.md`](docs/08-qa-report.md); the repo also commits the resulting [`verify-themely` skill](.opencode/skills/verify-themely/SKILL.md) for re-running verification (harness itself kept outside the repo).
+- **Browser QA gate:** the app was driven like a real user with Playwright (pinned 1.65.1) across every tab/field, uploads, reorder modes, export/import, persistence cycles, and responsive viewports; axe scans per state. Findings (11 on main + preset fixes on the branch) are documented with evidence in [`docs/08-qa-report.md`](docs/08-qa-report.md); verification was driven by a locally-kept `verify-themely` skill (feature map + recipes; harness itself kept outside the repo).
 
 ### Final QA results
 
@@ -90,7 +89,7 @@ Health check on the final build (16 Dec 2026, after the Impeccable critique fixe
 
 I built Themely like a forward-deployed project: start from the merchant's workflow and the brief's hard constraints (no backend, provable state model, instant preview), ship a thin shell live early, then grow it in verified vertical slices — state core, shell, forms, preview, devices, bonuses — each browser-checked before the next. The riskiest unknowns (hydration-safe storage, scoped theming, drag reorder) surfaced while they were still cheap to change.
 
-Then I dogfooded it like a customer: generated this repo's `verify-themely` skill, drove every flow, and root-caused what surfaced — a dead add-button from an invalid seed URL, a draft lost to a debounce race, desktop layout leaking onto tablet frames, toggles whose checked state never rendered. An AI coding agent (OpenCode) wrote most of the code and docs inside those gates; I owned the constraints, reviewed every slice, and made the final calls. Nothing here rests on “it compiled” — every claim traces to a commit, a test, or a screenshot, and I can walk through any decision in the ADR log.
+Then I dogfooded it like a customer: generated a `verify-themely` skill locally, drove every flow, and root-caused what surfaced — a dead add-button from an invalid seed URL, a draft lost to a debounce race, desktop layout leaking onto tablet frames, toggles whose checked state never rendered. An AI coding agent (OpenCode) wrote most of the code and docs inside those gates; I owned the constraints, reviewed every slice, and made the final calls. Nothing here rests on “it compiled” — every claim traces to a commit, a test, or a screenshot, and I can walk through any decision in the ADR log.
 
 ## Scope & limitations
 
