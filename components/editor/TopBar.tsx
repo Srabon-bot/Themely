@@ -27,8 +27,8 @@ export type DeviceMode = "desktop" | "tablet" | "mobile";
 function StatusBadgeText({ short, full }: { short: string; full: string }) {
   return (
     <>
-      <span className="sm:hidden">{short}</span>
-      <span className="hidden sm:inline">{full}</span>
+      <span className="md:hidden">{short}</span>
+      <span className="hidden md:inline">{full}</span>
     </>
   );
 }
@@ -59,9 +59,9 @@ export function TopBar() {
   const showRestored = draftRestored && isDirty && !canUndo && !externalUpdate;
 
   return (
-    <header className="sticky top-0 z-40 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border bg-surface px-3 py-2 sm:px-4">
+    <header className="sticky top-0 z-40 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-border bg-surface px-3 py-2 sm:px-4">
       <h1 className="sr-only">Themely editor</h1>
-      <div className="flex min-w-0 items-center gap-2.5">
+      <div className="order-1 flex min-w-0 items-center gap-2.5">
         <span
           aria-hidden="true"
           className="flex size-8 shrink-0 items-center justify-center rounded-control bg-accent text-white"
@@ -73,7 +73,7 @@ export function TopBar() {
             Themely
           </p>
           <p
-            className="max-w-40 truncate text-xs leading-tight text-ink-secondary sm:max-w-56"
+            className="hidden max-w-40 truncate text-xs leading-tight text-ink-secondary sm:block sm:max-w-56"
             title={config.storeName || undefined}
           >
             {config.storeName || "Your store"}
@@ -81,8 +81,7 @@ export function TopBar() {
         </div>
       </div>
 
-      <div className="ml-auto flex flex-wrap items-center gap-2">
-        <div className="flex items-center gap-1">
+        <div className="order-4 flex items-center gap-1 sm:order-2 sm:ml-auto">
           <Button
             type="button"
             variant="ghost"
@@ -93,7 +92,7 @@ export function TopBar() {
             title="Undo (Ctrl+Z outside text fields)"
           >
             <Undo2 data-icon="inline-start" aria-hidden="true" />
-            <span className="hidden sm:inline">Undo</span>
+            <span className="hidden md:inline">Undo</span>
           </Button>
           <Button
             type="button"
@@ -105,7 +104,7 @@ export function TopBar() {
             title="Redo (Ctrl+Shift+Z outside text fields)"
           >
             <Redo2 data-icon="inline-start" aria-hidden="true" />
-            <span className="hidden sm:inline">Redo</span>
+            <span className="hidden md:inline">Redo</span>
           </Button>
         </div>
 
@@ -113,7 +112,7 @@ export function TopBar() {
           role="status"
           aria-live="polite"
           aria-label="Save status"
-          className="flex min-w-0 items-center justify-end sm:min-w-36"
+          className="order-2 ml-auto flex min-w-0 items-center justify-end sm:order-3 sm:ml-2 md:min-w-36"
         >
           {storageError ? (
             <Badge
@@ -176,6 +175,7 @@ export function TopBar() {
             <Button
               type="button"
               variant="outline"
+              className="order-5 max-sm:ml-auto sm:order-4"
               disabled={!isDirty || !isLoaded}
             >
               Discard
@@ -200,6 +200,7 @@ export function TopBar() {
 
         <Button
           type="button"
+          className="order-6 sm:order-5"
           variant={isDirty ? "default" : "secondary"}
           onClick={save}
           disabled={!isDirty || !isLoaded}
@@ -217,6 +218,7 @@ export function TopBar() {
               type="button"
               variant="ghost"
               size="icon"
+              className="order-3 sm:order-6"
               aria-label="Help and shortcuts"
               title="Help and shortcuts"
             >
@@ -252,7 +254,6 @@ export function TopBar() {
             </div>
           </PopoverContent>
         </Popover>
-      </div>
     </header>
   );
 }

@@ -517,3 +517,16 @@ this becomes the spine of `06-interview-notes.md` and the README
   update; detector clean except known false positive;
   screenshots recaptured (Maroon Heritage card + clothing
   font sample visible).
+
+## 2026-12-16 — Top bar deliberate two-row layout below sm (user-reported)
+
+- Changed: the top bar's accidental flex-wrap (Save stranded
+  alone on row 2 at narrow widths) replaced with a designed
+  layout — below `sm`: row 1 brand/status/help, row 2
+  Undo·Redo left + Discard·Save right (subtitle hidden);
+  from `sm`: single row with icons-only undo/redo and short
+  status text until `md` (status min-width reserved to `md`
+  so 640px fits one row). Verified at 320/390 (2 rows) and
+  640/768/1024/1440 (1 row, 53px header).
+- Verified: topbar-check spec + dogfood/responsive/logo/
+  fixes regression 26/26; lint/build clean.
