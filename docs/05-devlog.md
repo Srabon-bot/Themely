@@ -415,3 +415,8 @@ this becomes the spine of `06-interview-notes.md` and the README
 - Next: STOP — candidate approves screenshots, then merge
   `feat/logo-design` → main, push (Vercel prod), re-verify live,
   submit the Google Form.
+- Merged: candidate approved the screenshots; fast-forward
+  merged to `main` (`9c484bb`) and pushed. Production verified
+  ~30s after deploy: home 200 with Panel T mark in SSR,
+  `/icon.svg` serving the new white Panel T on teal,
+  `/styleguide` 404. Branch deleted locally/remotely.
