@@ -388,3 +388,30 @@ this becomes the spine of `06-interview-notes.md` and the README
   code merged unchanged).
 - Next: candidate submits the Google Form (repo + live links in
   README) — target 16 Dec afternoon, deadline 23:59.
+
+## 2026-12-16 — Brand marks: Panel T + Woven V (approval pending)
+
+- Commits: `1dd8cca` concept checkpoint, then this wiring commit.
+- Changed: fast-track logo design on `feat/logo-design` (main
+  untouched, still submittable). Briefs + 3 concepts per brand in
+  `assets/logo-concepts/` with greyscale sheets at 64/32/16px;
+  candidate picked Panel T (Themely) + Woven V (Vestia) (ADR-021).
+  Production masters in `assets/logo-final/` (audit: Panel T
+  100/100, Woven V 99/100 monoline, favicon tile 99/100). Wired:
+  `ThemelyMark` (`currentColor`) in the TopBar accent tile,
+  `app/icon.svg` = white Panel T on teal, `VestiaMark` as the
+  preview-header fallback in `--store-primary` while the store
+  name is Vestia (initials tile otherwise; uploaded logos still
+  override). README screenshots recaptured on this build
+  (desktop/tablet/mobile at 1440×900). Verify-skill header map
+  updated (maintain pass).
+- Verified: typecheck/lint/43 tests/build clean; recreated
+  `/tmp/opencode/qa` harness (Playwright 1.65.1, Chromium 1255):
+  logo spec 5/5 — marks present at tile size, Woven V computed
+  color = Heritage maroon, rename → initials + rename back →
+  mark, Jewel preset → champagne `rgb(212,175,55)`, axe 0
+  violations, console clean; all four captures reviewed
+  (incl. Jewel header + mobile burger frame).
+- Next: STOP — candidate approves screenshots, then merge
+  `feat/logo-design` → main, push (Vercel prod), re-verify live,
+  submit the Google Form.
